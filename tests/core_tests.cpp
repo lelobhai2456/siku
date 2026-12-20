@@ -312,6 +312,23 @@ static void test_voice_and_pc_actions() {
     auto ca = actions::match_fast_action("close notepad");
     CHECK(ca.valid && ca.action == "close_app" && ca.target == "notepad", "Close app by name");
 
+    // Regression tests: filenames containing ".com" MUST NOT open Chrome tabs!
+    auto reg1 = actions::match_fast_action("open downloads folder and play Sahiba(KoshalWorld.Com).mp3");
+    CHECK(reg1.valid && reg1.action == "open_folder_and_play" && reg1.target == "downloads" && reg1.content == "sahiba(koshalworld.com).mp3",
+          "Regression: open downloads folder and play mp3 with .Com in name");
+
+    auto reg2 = actions::match_fast_action("open Sahiba(KoshalWorld.Com).mp3");
+    CHECK(reg2.valid && reg2.action == "play_media" && reg2.target == "sahiba(koshalworld.com).mp3",
+          "Regression: open mp3 with .Com in name plays locally");
+
+    auto reg3 = actions::match_fast_action("open downloads folder");
+    CHECK(reg3.valid && reg3.action == "open_folder" && reg3.target == "downloads",
+          "Open downloads folder strips trailing 'folder'");
+
+    auto reg4 = actions::match_fast_action("open example.com");
+    CHECK(reg4.valid && reg4.action == "chrome_url" && reg4.target == "https://example.com",
+          "Real web URL still opens in Chrome");
+
     // SQLite Memory roundtrip test
     wchar_t tmp_dir[MAX_PATH]{};
     GetTempPathW(MAX_PATH, tmp_dir);

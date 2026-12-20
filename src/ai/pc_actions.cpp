@@ -372,10 +372,46 @@ bool set_master_mute(bool mute) {
     return SUCCEEDED(hr);
 }
 
+bool has_local_media_ext(std::string_view lower_name) {
+    static const char* kMedia[] = {
+        ".mp3", ".wav", ".flac", ".m4a", ".ogg", ".wma", ".aac",
+        ".mp4", ".mkv", ".webm", ".avi", ".mov", ".wmv"
+    };
+    return has_any_ext(lower_name, kMedia, std::size(kMedia));
+}
+
+bool has_local_file_ext(std::string_view lower_name) {
+    static const char* kDoc[] = {
+        ".pdf", ".txt", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx",
+        ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".zip", ".rar", ".7z",
+        ".exe", ".msi", ".py", ".cpp", ".c", ".js", ".html", ".css", ".json"
+    };
+    return has_local_media_ext(lower_name) || has_any_ext(lower_name, kDoc, std::size(kDoc));
+}
+
+bool looks_like_web_url(std::string_view s) {
+    if (s.empty()) return false;
+    // Real web URLs don't contain spaces or local file extensions like .mp3/.mp4 (even if filename contains "(site.com)"!)
+    if (s.find(' ') != std::string_view::npos) return false;
+    if (has_local_file_ext(s)) return false;
+    if (starts_with(s, "http://") || starts_with(s, "https://")) return true;
+    static const char* kTlds[] = { ".com", ".org", ".net", ".io", ".dev", ".co", ".in", ".tv", ".me" };
+    for (const char* tld : kTlds) {
+        size_t pos = s.find(tld);
+        if (pos != std::string_view::npos) {
+            size_t after = pos + std::strlen(tld);
+            if (after == s.size() || s[after] == '/') return true;
+        }
+    }
+    return false;
+}
+
 bool launch_browser_url(HWND parent_hwnd, const std::string& browser_exe, const std::string& url) {
+    // Always quote URL argument so Chrome NEVER splits spaces/parentheses into multiple tabs!
     std::wstring wurl = utf8_to_wide(url);
     if (!browser_exe.empty()) {
-        HINSTANCE r = ShellExecuteW(parent_hwnd, L"open", utf8_to_wide(browser_exe).c_str(), wurl.c_str(), nullptr, SW_SHOWNORMAL);
+        std::wstring quoted = L"\"" + wurl + L"\"";
+        HINSTANCE r = ShellExecuteW(parent_hwnd, L"open", utf8_to_wide(browser_exe).c_str(), quoted.c_str(), nullptr, SW_SHOWNORMAL);
         if (reinterpret_cast<INT_PTR>(r) > 32) return true;
     }
     HINSTANCE r = ShellExecuteW(parent_hwnd, L"open", wurl.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
@@ -731,6 +767,24 @@ ActionRequest match_fast_action(std::string_view user_text) {
     if (clean == "scroll up")   return set("hotkey", "pgup");
     if (clean == "pause video" || clean == "resume video") return set("hotkey", "space");
 
+    // === 2.5 COMPOUND "open <folder> (folder) and play/open <file>" ===
+    // Must run BEFORE single "open " / URL checks so filenames like "Sahiba(KoshalWorld.Com).mp3" NEVER open Chrome tabs!
+    {
+        size_t and_play = clean.find(" and play ");
+        size_t and_open = (and_play == std::string::npos) ? clean.find(" and open ") : std::string::npos;
+        size_t sep = (and_play != std::string::npos) ? and_play : and_open;
+        if (sep != std::string::npos && (starts_with(clean, "open ") || starts_with(clean, "go to "))) {
+            size_t head_off = starts_with(clean, "open ") ? 5 : 6;
+            std::string folder = trim_copy(clean.substr(head_off, sep - head_off));
+            if (ends_with(folder, " folder")) folder = trim_copy(folder.substr(0, folder.size() - 7));
+            if (ends_with(folder, " directory")) folder = trim_copy(folder.substr(0, folder.size() - 10));
+            std::string item = trim_copy(clean.substr(sep + 10));
+            if (!folder.empty() && !item.empty() && !map_folder_name(folder).empty()) {
+                return set("open_folder_and_play", folder, item);
+            }
+        }
+    }
+
     // === 3. COMPOUND CHROME / YOUTUBE / PLAY VIDEO & MUSIC ===
     for (const char* p : {
         "start chrome and search for ", "start chrome and search ",
@@ -899,16 +953,24 @@ ActionRequest match_fast_action(std::string_view user_text) {
     }
     if (starts_with(clean, "search for ")) return set("search_web", clean.substr(11));
 
-    // === 7. OPEN ANY APP, WEBSITE, FOLDER ===
+    // === 7. OPEN ANY APP, WEBSITE, FOLDER, OR LOCAL MEDIA FILE ===
     if (starts_with(clean, "open ") || starts_with(clean, "start ") || starts_with(clean, "launch ")) {
         size_t off = starts_with(clean, "open ") ? 5 : (starts_with(clean, "start ") ? 6 : 7);
         std::string target = trim_copy(clean.substr(off));
-        if (target == "desktop" || target == "downloads" || target == "download" ||
-            target == "documents" || target == "docs" || target == "pictures" ||
-            target == "music" || target == "songs" || target == "videos" || target == "movies" || target == "appdata") {
-            return set("open_folder", target);
+        std::string target_no_folder = target;
+        if (ends_with(target_no_folder, " folder")) target_no_folder = trim_copy(target_no_folder.substr(0, target_no_folder.size() - 7));
+
+        if (!map_folder_name(target_no_folder).empty()) {
+            return set("open_folder", target_no_folder);
         }
-        if (starts_with(target, "http://") || starts_with(target, "https://") || contains(target, ".com") || contains(target, ".org") || contains(target, ".io")) {
+        // Check local file/media extensions BEFORE web URL check (handles e.g. "Sahiba(KoshalWorld.Com).mp3"!)
+        if (has_local_media_ext(target)) {
+            return set("play_media", target);
+        }
+        if (has_local_file_ext(target)) {
+            return set("open_file", target);
+        }
+        if (looks_like_web_url(target)) {
             std::string url = starts_with(target, "http") ? target : ("https://" + target);
             return set("chrome_url", url);
         }
@@ -1025,15 +1087,47 @@ ActionResult execute_action(const ActionRequest& req, HWND parent_hwnd) {
         res.summary = res.ok ? ("Opened YouTube in Chrome for " + req.target + ".") : "Could not open YouTube.";
         return res;
     }
+    if (a == "open_folder_and_play") {
+        std::wstring folder_path = map_folder_name(req.target);
+        if (folder_path.empty()) folder_path = utf8_to_wide(req.target);
+        // Open the folder in Explorer
+        ShellExecuteW(parent_hwnd, L"open", folder_path.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+
+        // Search inside that folder first, then standard media folders
+        std::string q = to_lower_ascii(trim_copy(req.content));
+        std::wstring hit = find_file_recursive(folder_path, q, nullptr, 0, false, 2);
+        if (hit.empty()) {
+            std::wstring fallbacks[] = {
+                get_known_folder(FOLDERID_Downloads), get_known_folder(FOLDERID_Music),
+                get_known_folder(FOLDERID_Videos), get_known_folder(FOLDERID_Desktop)
+            };
+            for (const auto& fb : fallbacks) {
+                hit = find_file_recursive(fb, q, nullptr, 0, false, 2);
+                if (!hit.empty()) break;
+            }
+        }
+        if (!hit.empty()) {
+            HINSTANCE r = ShellExecuteW(parent_hwnd, L"open", hit.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+            res.ok = reinterpret_cast<INT_PTR>(r) > 32;
+            res.summary = res.ok ? ("Opened folder and playing: " + wide_to_utf8(hit)) : ("Opened folder, but could not play: " + req.content);
+            return res;
+        }
+        res.summary = "Opened " + req.target + " folder, but could not find file: " + req.content;
+        return res;
+    }
     if (a == "play_video") {
         static const char* kVids[] = { ".mp4", ".mkv", ".webm", ".avi", ".mov", ".wmv" };
         std::string q = to_lower_ascii(req.target);
         std::wstring hit = find_file_recursive(get_known_folder(FOLDERID_Videos), q, kVids, std::size(kVids), false, 2);
-        if (hit.empty()) hit = find_file_recursive(get_known_folder(FOLDERID_Downloads), q, kVids, std::size(kVids), false, 1);
+        if (hit.empty()) hit = find_file_recursive(get_known_folder(FOLDERID_Downloads), q, kVids, std::size(kVids), false, 2);
         if (!hit.empty()) {
             HINSTANCE r = ShellExecuteW(parent_hwnd, L"open", hit.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
             res.ok = reinterpret_cast<INT_PTR>(r) > 32;
             res.summary = res.ok ? ("Playing video: " + wide_to_utf8(hit)) : "Could not play video.";
+            return res;
+        }
+        if (has_local_media_ext(q)) {
+            res.summary = "Could not find local video file: " + req.target;
             return res;
         }
         // Fallback: open YouTube search in Chrome!
@@ -1046,13 +1140,18 @@ ActionResult execute_action(const ActionRequest& req, HWND parent_hwnd) {
         static const char* kAud[] = { ".mp3", ".wav", ".flac", ".m4a", ".ogg", ".wma", ".aac" };
         static const char* kVid[] = { ".mp4", ".mkv", ".webm", ".avi", ".mov" };
         std::string q = to_lower_ascii(req.target);
-        std::wstring hit = find_file_recursive(get_known_folder(FOLDERID_Music), q, kAud, std::size(kAud), false, 2);
+        std::wstring hit = find_file_recursive(get_known_folder(FOLDERID_Downloads), q, nullptr, 0, false, 2);
+        if (hit.empty()) hit = find_file_recursive(get_known_folder(FOLDERID_Music), q, kAud, std::size(kAud), false, 2);
         if (hit.empty() && a == "play_media") hit = find_file_recursive(get_known_folder(FOLDERID_Videos), q, kVid, std::size(kVid), false, 2);
-        if (hit.empty()) hit = find_file_recursive(get_known_folder(FOLDERID_Downloads), q, kAud, std::size(kAud), false, 1);
+        if (hit.empty()) hit = find_file_recursive(get_known_folder(FOLDERID_Desktop), q, kAud, std::size(kAud), false, 2);
         if (!hit.empty()) {
             HINSTANCE r = ShellExecuteW(parent_hwnd, L"open", hit.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
             res.ok = reinterpret_cast<INT_PTR>(r) > 32;
             res.summary = res.ok ? ("Playing: " + wide_to_utf8(hit)) : "Could not play media file.";
+            return res;
+        }
+        if (has_local_media_ext(q)) {
+            res.summary = "Could not find local file: " + req.target;
             return res;
         }
         std::string url = "https://www.youtube.com/results?search_query=" + url_encode(req.target);

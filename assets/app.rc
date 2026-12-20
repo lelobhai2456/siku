@@ -1,5 +1,8 @@
 #include <windows.h>
 
+// Siku Pink & Winter multi-resolution icon
+101 ICON "siku.ico"
+
 // Embed PerMonitorV2 DPI + Common Controls v6 manifest
 CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "app.manifest"
 
