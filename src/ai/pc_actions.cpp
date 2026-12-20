@@ -418,6 +418,32 @@ bool launch_browser_url(HWND parent_hwnd, const std::string& browser_exe, const 
     return reinterpret_cast<INT_PTR>(r) > 32;
 }
 
+// Reliably plays a local audio/video file on Windows 10/11.
+// Windows 11 UWP Media Player (AppX DelegateExecute) can silently fail to auto-play when launched
+// right after Explorer steals focus, so prefer VLC (if installed) -> wmplayer.exe -> default shell handler.
+bool launch_media_file(HWND parent_hwnd, const std::wstring& file_path) {
+    std::wstring quoted = L"\"" + file_path + L"\"";
+    const wchar_t* players[] = {
+        L"C:\\Program Files\\VideoLAN\\VLC\\vlc.exe",
+        L"C:\\Program Files (x86)\\VideoLAN\\VLC\\vlc.exe",
+        L"C:\\Program Files (x86)\\Windows Media Player\\wmplayer.exe",
+        L"C:\\Program Files\\Windows Media Player\\wmplayer.exe"
+    };
+    for (const wchar_t* exe : players) {
+        if (GetFileAttributesW(exe) != INVALID_FILE_ATTRIBUTES) {
+            std::wstring cmd_args = (std::wstring(exe).find(L"vlc.exe") != std::wstring::npos)
+                ? quoted
+                : (L"/play " + quoted);
+            HINSTANCE r = ShellExecuteW(parent_hwnd, L"open", exe, cmd_args.c_str(), nullptr, SW_SHOWNORMAL);
+            if (reinterpret_cast<INT_PTR>(r) > 32) return true;
+        }
+    }
+    HINSTANCE r = ShellExecuteW(parent_hwnd, L"play", file_path.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+    if (reinterpret_cast<INT_PTR>(r) > 32) return true;
+    r = ShellExecuteW(parent_hwnd, nullptr, file_path.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+    return reinterpret_cast<INT_PTR>(r) > 32;
+}
+
 bool open_notepad_with_text(HWND parent_hwnd, const std::string& text, const std::string& ext, std::wstring& out_path) {
     std::wstring desk = get_known_folder(FOLDERID_Desktop);
     if (desk.empty()) desk = L".";
@@ -1090,8 +1116,6 @@ ActionResult execute_action(const ActionRequest& req, HWND parent_hwnd) {
     if (a == "open_folder_and_play") {
         std::wstring folder_path = map_folder_name(req.target);
         if (folder_path.empty()) folder_path = utf8_to_wide(req.target);
-        // Open the folder in Explorer
-        ShellExecuteW(parent_hwnd, L"open", folder_path.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 
         // Search inside that folder first, then standard media folders
         std::string q = to_lower_ascii(trim_copy(req.content));
@@ -1107,11 +1131,15 @@ ActionResult execute_action(const ActionRequest& req, HWND parent_hwnd) {
             }
         }
         if (!hit.empty()) {
-            HINSTANCE r = ShellExecuteW(parent_hwnd, L"open", hit.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
-            res.ok = reinterpret_cast<INT_PTR>(r) > 32;
+            // Open Explorer highlighting the exact file, wait briefly, then launch player so it stays on top & auto-plays!
+            std::wstring sel_arg = L"/select,\"" + hit + L"\"";
+            ShellExecuteW(parent_hwnd, L"open", L"explorer.exe", sel_arg.c_str(), nullptr, SW_SHOWNORMAL);
+            Sleep(180);
+            res.ok = launch_media_file(parent_hwnd, hit);
             res.summary = res.ok ? ("Opened folder and playing: " + wide_to_utf8(hit)) : ("Opened folder, but could not play: " + req.content);
             return res;
         }
+        ShellExecuteW(parent_hwnd, L"open", folder_path.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
         res.summary = "Opened " + req.target + " folder, but could not find file: " + req.content;
         return res;
     }
@@ -1121,8 +1149,7 @@ ActionResult execute_action(const ActionRequest& req, HWND parent_hwnd) {
         std::wstring hit = find_file_recursive(get_known_folder(FOLDERID_Videos), q, kVids, std::size(kVids), false, 2);
         if (hit.empty()) hit = find_file_recursive(get_known_folder(FOLDERID_Downloads), q, kVids, std::size(kVids), false, 2);
         if (!hit.empty()) {
-            HINSTANCE r = ShellExecuteW(parent_hwnd, L"open", hit.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
-            res.ok = reinterpret_cast<INT_PTR>(r) > 32;
+            res.ok = launch_media_file(parent_hwnd, hit);
             res.summary = res.ok ? ("Playing video: " + wide_to_utf8(hit)) : "Could not play video.";
             return res;
         }
@@ -1145,8 +1172,7 @@ ActionResult execute_action(const ActionRequest& req, HWND parent_hwnd) {
         if (hit.empty() && a == "play_media") hit = find_file_recursive(get_known_folder(FOLDERID_Videos), q, kVid, std::size(kVid), false, 2);
         if (hit.empty()) hit = find_file_recursive(get_known_folder(FOLDERID_Desktop), q, kAud, std::size(kAud), false, 2);
         if (!hit.empty()) {
-            HINSTANCE r = ShellExecuteW(parent_hwnd, L"open", hit.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
-            res.ok = reinterpret_cast<INT_PTR>(r) > 32;
+            res.ok = launch_media_file(parent_hwnd, hit);
             res.summary = res.ok ? ("Playing: " + wide_to_utf8(hit)) : "Could not play media file.";
             return res;
         }
