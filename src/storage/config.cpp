@@ -83,6 +83,7 @@ AppSettings load_settings() {
     s.voice_tts_enabled = root.at_path({"voice_tts_enabled"}).as_bool(true);
     s.voice_auto_send = root.at_path({"voice_auto_send"}).as_bool(true);
     s.pc_actions_enabled = root.at_path({"pc_actions_enabled"}).as_bool(true);
+    s.proactive_care_enabled = root.at_path({"proactive_care_enabled"}).as_bool(true);
 
     if (auto* provs = root.get("providers"); provs && provs->is_array()) {
         for (size_t i = 0; i < provs->arr_val.size() && i < 9; ++i) {
@@ -125,6 +126,7 @@ bool save_settings(const AppSettings& s) {
     root["voice_tts_enabled"] = json::Value::boolean(s.voice_tts_enabled);
     root["voice_auto_send"] = json::Value::boolean(s.voice_auto_send);
     root["pc_actions_enabled"] = json::Value::boolean(s.pc_actions_enabled);
+    root["proactive_care_enabled"] = json::Value::boolean(s.proactive_care_enabled);
 
     json::Value provs = json::Value::array();
     for (int i = 0; i < 9; ++i) {

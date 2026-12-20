@@ -47,6 +47,23 @@ public:
     int delete_memories_matching(const std::string& keyword);
     bool clear_memories();
 
+    // Persistent task/reminder scheduler
+    struct ScheduleEntry {
+        int64_t id = 0;
+        std::string kind;      // "reminder" or "action"
+        std::string action;    // e.g. "shutdown", "open_app", "reminder"
+        std::string target;    // command target or reminder text
+        std::string label;     // human description
+        int64_t trigger_at = 0;
+        int64_t created_at = 0;
+    };
+    int64_t add_schedule(const std::string& kind, const std::string& action, const std::string& target, const std::string& label, int64_t trigger_at);
+    std::vector<ScheduleEntry> list_schedules(int limit = 50);
+    std::vector<ScheduleEntry> pop_due_schedules(int64_t now_ts);
+    bool delete_schedule(int64_t id);
+    int cancel_schedules_matching(const std::string& keyword);
+    bool clear_schedules();
+
     const std::string& last_error() const { return last_error_; }
 
 private:

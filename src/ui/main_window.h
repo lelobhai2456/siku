@@ -23,7 +23,8 @@ public:
 private:
     enum TimerId {
         TIMER_FEEDBACK = 1,
-        TIMER_SCROLL = 2
+        TIMER_SCROLL = 2,
+        TIMER_SCHEDULER = 3
     };
 
     struct SidebarItemHit {

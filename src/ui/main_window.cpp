@@ -174,6 +174,8 @@ bool MainWindow::create(HINSTANCE hInst, int nCmdShow, bool bench_exit_after_pai
         UpdateWindow(hwnd_);
         PostQuitMessage(0);
     } else {
+        // Lightweight 10s timer for scheduled tasks/reminders & proactive care greetings (~0.00% CPU!)
+        SetTimer(hwnd_, TIMER_SCHEDULER, 10000, nullptr);
         // Compact transient startup heaps for low-RAM (2 GB) PCs
         app_.trim_memory();
     }
@@ -1087,6 +1089,11 @@ LRESULT MainWindow::wnd_proc(UINT msg, WPARAM wp, LPARAM lp) {
                     chat_scroll_y_ += diff * 0.35f;
                 }
                 InvalidateRect(hwnd_, nullptr, FALSE);
+            } else if (wp == TIMER_SCHEDULER) {
+                if (app_.tick_scheduler_and_care()) {
+                    stick_to_bottom_ = true;
+                    InvalidateRect(hwnd_, nullptr, FALSE);
+                }
             }
             return 0;
 

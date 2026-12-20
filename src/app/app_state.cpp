@@ -2,8 +2,12 @@
 #include "storage/config.h"
 #include "ai/providers.h"
 #include "ai/pc_actions.h"
+#include "ai/scheduler.h"
 #include "app/utf.h"
 #include <algorithm>
+#include <chrono>
+#include <ctime>
+#include <shellapi.h>
 
 namespace zephyr {
 
@@ -22,6 +26,10 @@ bool AppState::init(HWND notify_hwnd) {
     }
     refresh_conversations("");
     memory_count_ = static_cast<int>(db_.list_memories(100).size());
+    schedule_count_ = static_cast<int>(db_.list_schedules(50).size());
+    session_start_ts_ = std::chrono::duration_cast<std::chrono::seconds>(
+        std::chrono::system_clock::now().time_since_epoch()).count();
+    last_care_check_ts_ = 0;
 
     if (settings_.local_llama.auto_start &&
         !settings_.local_llama.server_exe_path.empty() &&
@@ -154,6 +162,106 @@ bool AppState::send_message(const std::string& user_text) {
     um.content = trimmed;
     um.tokens_est = tok;
     messages_.push_back(std::move(um));
+
+    // 0. Task Scheduler / Reminders ("shutdown after 5 min", "remind me in 10 min to drink water", etc.)
+    {
+        auto sc = sched::parse_schedule_command(trimmed);
+        if (sc.valid()) {
+            int64_t now_ts = std::chrono::duration_cast<std::chrono::seconds>(
+                std::chrono::system_clock::now().time_since_epoch()).count();
+            std::string reply;
+            std::string spoken;
+
+            if (sc.kind == sched::CommandKind::List) {
+                auto list = db_.list_schedules(30);
+                schedule_count_ = static_cast<int>(list.size());
+                if (list.empty()) {
+                    spoken = "No scheduled tasks or reminders right now.";
+                    reply = "**Schedule:** " + spoken;
+                } else {
+                    std::string out = "Scheduled tasks (" + std::to_string(list.size()) + "):\n";
+                    for (const auto& e : list) {
+                        int64_t left = std::max<int64_t>(0, e.trigger_at - now_ts);
+                        out += "- #" + std::to_string(e.id) + " **" + e.label + "** (in " + sched::format_duration(left) + ")\n";
+                    }
+                    reply = "**Schedule:** " + trim_copy(out);
+                    spoken = "You have " + std::to_string(list.size()) + " scheduled task" + (list.size() > 1 ? "s." : ".");
+                }
+            } else if (sc.kind == sched::CommandKind::CancelAll) {
+                db_.clear_schedules();
+                schedule_count_ = 0;
+                ShellExecuteW(notify_hwnd_, L"open", L"shutdown.exe", L"/a", nullptr, SW_HIDE);
+                spoken = "Cancelled all scheduled tasks.";
+                reply = "**Schedule:** " + spoken;
+            } else if (sc.kind == sched::CommandKind::CancelId) {
+                db_.delete_schedule(sc.cancel_id);
+                schedule_count_ = static_cast<int>(db_.list_schedules(50).size());
+                spoken = "Cancelled schedule #" + std::to_string(sc.cancel_id) + ".";
+                reply = "**Schedule:** " + spoken;
+            } else if (sc.kind == sched::CommandKind::CancelKeyword) {
+                int del = db_.cancel_schedules_matching(sc.payload);
+                if (sc.payload == "shutdown" || sc.payload == "restart") {
+                    ShellExecuteW(notify_hwnd_, L"open", L"shutdown.exe", L"/a", nullptr, SW_HIDE);
+                }
+                schedule_count_ = static_cast<int>(db_.list_schedules(50).size());
+                spoken = del > 0
+                    ? ("Cancelled " + std::to_string(del) + " scheduled " + sc.payload + " task" + (del > 1 ? "s." : "."))
+                    : ("Cleared any pending " + sc.payload + ".");
+                reply = "**Schedule:** " + spoken;
+            } else if (sc.kind == sched::CommandKind::AddReminder) {
+                int64_t id = db_.add_schedule("reminder", "reminder", sc.payload, "Remind: " + sc.payload, now_ts + sc.delay_seconds);
+                schedule_count_ = static_cast<int>(db_.list_schedules(50).size());
+                spoken = "Reminder #" + std::to_string(id) + " set for " + sched::format_duration(sc.delay_seconds) + ": " + sc.payload;
+                reply = "**Scheduled:** " + spoken;
+            } else if (sc.kind == sched::CommandKind::AddAction) {
+                auto act = actions::match_fast_action(sc.payload);
+                if (!act.valid) {
+                    spoken = "Sorry, I couldn't understand the action to schedule: " + sc.payload;
+                    reply = "**Schedule:** " + spoken;
+                } else {
+                    if (act.requires_confirm) {
+                        std::wstring msg_box = L"Schedule this PC action in " + utf8_to_wide(sched::format_duration(sc.delay_seconds)) +
+                                               L"?\n\nAction: " + utf8_to_wide(sc.payload) +
+                                               L"\n\nYou can say \"cancel " + utf8_to_wide(act.action) + L"\" anytime before it runs.";
+                        if (MessageBoxW(notify_hwnd_, msg_box.c_str(), L"Siku — Confirm Scheduled Action",
+                                        MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) != IDYES) {
+                            spoken = "Cancelled scheduling " + sc.payload + ".";
+                            reply = "**Schedule:** " + spoken;
+                            int atok = estimate_tokens(reply);
+                            ChatMessage am;
+                            am.id = db_.add_message(active_conv_id_, Role::Assistant, reply, atok);
+                            am.conversation_id = active_conv_id_;
+                            am.role = Role::Assistant;
+                            am.content = reply;
+                            am.tokens_est = atok;
+                            messages_.push_back(std::move(am));
+                            refresh_conversations(last_search_);
+                            ++messages_version_;
+                            if (settings_.voice_tts_enabled || live_voice_mode_) voice_.speak(spoken, live_voice_mode_);
+                            return true;
+                        }
+                    }
+                    int64_t id = db_.add_schedule("action", act.action, sc.payload, sc.payload, now_ts + sc.delay_seconds);
+                    schedule_count_ = static_cast<int>(db_.list_schedules(50).size());
+                    spoken = "Scheduled #" + std::to_string(id) + ": " + sc.payload + " in " + sched::format_duration(sc.delay_seconds) + ".";
+                    reply = "**Scheduled:** " + spoken;
+                }
+            }
+
+            int atok = estimate_tokens(reply);
+            ChatMessage am;
+            am.id = db_.add_message(active_conv_id_, Role::Assistant, reply, atok);
+            am.conversation_id = active_conv_id_;
+            am.role = Role::Assistant;
+            am.content = reply;
+            am.tokens_est = atok;
+            messages_.push_back(std::move(am));
+            refresh_conversations(last_search_);
+            ++messages_version_;
+            if (settings_.voice_tts_enabled || live_voice_mode_) voice_.speak(spoken, live_voice_mode_);
+            return true;
+        }
+    }
 
     // Fast-path deterministic single & compound PC command execution (< 5ms!)
     if (settings_.pc_actions_enabled) {
@@ -441,6 +549,71 @@ void AppState::test_connection(ProviderType provider, const ProviderConfig& cfg)
 void AppState::trim_memory() {
     db_.shrink_memory();
     SetProcessWorkingSetSize(GetCurrentProcess(), static_cast<SIZE_T>(-1), static_cast<SIZE_T>(-1));
+}
+
+bool AppState::tick_scheduler_and_care() {
+    if (ai_.is_streaming() || voice_.is_listening()) return false;
+    int64_t now_ts = std::chrono::duration_cast<std::chrono::seconds>(
+        std::chrono::system_clock::now().time_since_epoch()).count();
+    bool changed = false;
+
+    auto post_siku_note = [&](const std::string& display, const std::string& spoken) {
+        if (active_conv_id_ <= 0) {
+            active_conv_id_ = db_.create_conversation("Siku Care & Timers", active_provider_name(), active_model_name());
+        }
+        int tok = estimate_tokens(display);
+        ChatMessage am;
+        am.id = db_.add_message(active_conv_id_, Role::Assistant, display, tok);
+        am.conversation_id = active_conv_id_;
+        am.role = Role::Assistant;
+        am.content = display;
+        am.tokens_est = tok;
+        messages_.push_back(std::move(am));
+        refresh_conversations(last_search_);
+        ++messages_version_;
+        changed = true;
+        if (settings_.voice_tts_enabled && !spoken.empty() && !voice_.is_speaking()) {
+            voice_.speak(spoken, live_voice_mode_);
+        }
+        if (notify_hwnd_ && (IsIconic(notify_hwnd_) || GetForegroundWindow() != notify_hwnd_)) {
+            FlashWindow(notify_hwnd_, TRUE);
+        }
+    };
+
+    // 1. Fire any due scheduled reminders or PC actions
+    auto due = db_.pop_due_schedules(now_ts);
+    if (!due.empty()) {
+        schedule_count_ = static_cast<int>(db_.list_schedules(50).size());
+        for (const auto& item : due) {
+            if (item.kind == "reminder") {
+                std::string spoken = "Reminder: " + item.target;
+                post_siku_note("**Reminder:** " + item.target, spoken);
+            } else {
+                auto req = actions::match_fast_action(item.target);
+                if (req.valid) {
+                    // User already confirmed destructive actions when scheduling them
+                    req.requires_confirm = false;
+                    auto res = actions::execute_action(req, notify_hwnd_);
+                    post_siku_note("**Scheduled Action:** " + res.summary, res.summary);
+                }
+            }
+        }
+    }
+
+    // 2. Check proactive greetings & break reminders once per minute
+    if (settings_.proactive_care_enabled && (now_ts - last_care_check_ts_ >= 60)) {
+        last_care_check_ts_ = now_ts;
+        std::time_t raw = static_cast<std::time_t>(now_ts);
+        std::tm local_tm{};
+        localtime_s(&local_tm, &raw);
+        int session_mins = static_cast<int>((now_ts - session_start_ts_) / 60);
+        std::string msg = care_.check(local_tm, session_mins);
+        if (!msg.empty()) {
+            post_siku_note("**Siku:** " + msg, msg);
+        }
+    }
+
+    return changed;
 }
 
 std::string AppState::handle_memory_action(const std::string& action, const std::string& target) {
