@@ -3,6 +3,7 @@
 #include "storage/database.h"
 #include "ai/ai_client.h"
 #include "ai/local_llama.h"
+#include "ai/scheduler.h"
 #include "voice/voice_engine.h"
 #include <functional>
 #include <mutex>
@@ -60,6 +61,10 @@ public:
     void on_tts_finished();
     void stop_speaking();
 
+    // Scheduler & proactive care companion (called by lightweight 10s WM_TIMER)
+    bool tick_scheduler_and_care();
+    int schedule_count() const { return schedule_count_; }
+
     // Memory pressure helper & Persistent AI Memory
     void trim_memory();
     int memory_count() const { return memory_count_; }
@@ -101,6 +106,10 @@ private:
     bool pending_notepad_code_ = false;
     std::string pending_notepad_topic_;
     int memory_count_ = 0;
+    int schedule_count_ = 0;
+    sched::CareCompanion care_;
+    int64_t session_start_ts_ = 0;
+    int64_t last_care_check_ts_ = 0;
 };
 
 } // namespace zephyr

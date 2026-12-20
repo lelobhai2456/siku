@@ -103,6 +103,16 @@ bool Database::init_schema() {
             content    TEXT NOT NULL UNIQUE,
             created_at INTEGER NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS schedules (
+            id         INTEGER PRIMARY KEY AUTOINCREMENT,
+            kind       TEXT NOT NULL,
+            action     TEXT NOT NULL,
+            target     TEXT NOT NULL DEFAULT '',
+            label      TEXT NOT NULL DEFAULT '',
+            trigger_at INTEGER NOT NULL,
+            created_at INTEGER NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_sched_trigger ON schedules(trigger_at ASC);
     )SQL";
     return exec(ddl);
 }
@@ -381,6 +391,102 @@ int Database::delete_memories_matching(const std::string& keyword) {
 
 bool Database::clear_memories() {
     return exec("DELETE FROM memories;");
+}
+
+int64_t Database::add_schedule(const std::string& kind, const std::string& action, const std::string& target, const std::string& label, int64_t trigger_at) {
+    if (!db_) return 0;
+    const char* sql = "INSERT INTO schedules (kind, action, target, label, trigger_at, created_at) VALUES (?, ?, ?, ?, ?, ?);";
+    sqlite3_stmt* stmt = nullptr;
+    if (sqlite3_prepare_v2(db_, sql, -1, &stmt, nullptr) != SQLITE_OK) return 0;
+    sqlite3_bind_text(stmt, 1, kind.data(), static_cast<int>(kind.size()), SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 2, action.data(), static_cast<int>(action.size()), SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 3, target.data(), static_cast<int>(target.size()), SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 4, label.data(), static_cast<int>(label.size()), SQLITE_TRANSIENT);
+    sqlite3_bind_int64(stmt, 5, trigger_at);
+    sqlite3_bind_int64(stmt, 6, unix_now());
+    int64_t id = 0;
+    if (sqlite3_step(stmt) == SQLITE_DONE) id = sqlite3_last_insert_rowid(db_);
+    sqlite3_finalize(stmt);
+    return id;
+}
+
+std::vector<Database::ScheduleEntry> Database::list_schedules(int limit) {
+    std::vector<ScheduleEntry> out;
+    if (!db_) return out;
+    const char* sql = "SELECT id, kind, action, target, label, trigger_at, created_at FROM schedules ORDER BY trigger_at ASC LIMIT ?;";
+    sqlite3_stmt* stmt = nullptr;
+    if (sqlite3_prepare_v2(db_, sql, -1, &stmt, nullptr) != SQLITE_OK) return out;
+    sqlite3_bind_int(stmt, 1, limit);
+    while (sqlite3_step(stmt) == SQLITE_ROW) {
+        ScheduleEntry e;
+        e.id = sqlite3_column_int64(stmt, 0);
+        e.kind = col_text(stmt, 1);
+        e.action = col_text(stmt, 2);
+        e.target = col_text(stmt, 3);
+        e.label = col_text(stmt, 4);
+        e.trigger_at = sqlite3_column_int64(stmt, 5);
+        e.created_at = sqlite3_column_int64(stmt, 6);
+        out.push_back(std::move(e));
+    }
+    sqlite3_finalize(stmt);
+    return out;
+}
+
+std::vector<Database::ScheduleEntry> Database::pop_due_schedules(int64_t now_ts) {
+    std::vector<ScheduleEntry> due;
+    if (!db_) return due;
+    const char* sql = "SELECT id, kind, action, target, label, trigger_at, created_at FROM schedules WHERE trigger_at <= ? ORDER BY trigger_at ASC;";
+    sqlite3_stmt* stmt = nullptr;
+    if (sqlite3_prepare_v2(db_, sql, -1, &stmt, nullptr) != SQLITE_OK) return due;
+    sqlite3_bind_int64(stmt, 1, now_ts);
+    while (sqlite3_step(stmt) == SQLITE_ROW) {
+        ScheduleEntry e;
+        e.id = sqlite3_column_int64(stmt, 0);
+        e.kind = col_text(stmt, 1);
+        e.action = col_text(stmt, 2);
+        e.target = col_text(stmt, 3);
+        e.label = col_text(stmt, 4);
+        e.trigger_at = sqlite3_column_int64(stmt, 5);
+        e.created_at = sqlite3_column_int64(stmt, 6);
+        due.push_back(std::move(e));
+    }
+    sqlite3_finalize(stmt);
+
+    for (const auto& e : due) {
+        delete_schedule(e.id);
+    }
+    return due;
+}
+
+bool Database::delete_schedule(int64_t id) {
+    if (!db_ || id <= 0) return false;
+    sqlite3_stmt* stmt = nullptr;
+    if (sqlite3_prepare_v2(db_, "DELETE FROM schedules WHERE id = ?;", -1, &stmt, nullptr) != SQLITE_OK) return false;
+    sqlite3_bind_int64(stmt, 1, id);
+    bool ok = (sqlite3_step(stmt) == SQLITE_DONE);
+    sqlite3_finalize(stmt);
+    return ok;
+}
+
+int Database::cancel_schedules_matching(const std::string& keyword) {
+    if (!db_) return 0;
+    std::string clean = trim_copy(keyword);
+    if (clean.empty()) return 0;
+    const char* sql = "DELETE FROM schedules WHERE action LIKE ? ESCAPE '\\' OR label LIKE ? ESCAPE '\\' OR target LIKE ? ESCAPE '\\';";
+    sqlite3_stmt* stmt = nullptr;
+    if (sqlite3_prepare_v2(db_, sql, -1, &stmt, nullptr) != SQLITE_OK) return 0;
+    std::string pat = escape_like(clean);
+    sqlite3_bind_text(stmt, 1, pat.data(), static_cast<int>(pat.size()), SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 2, pat.data(), static_cast<int>(pat.size()), SQLITE_TRANSIENT);
+    sqlite3_bind_text(stmt, 3, pat.data(), static_cast<int>(pat.size()), SQLITE_TRANSIENT);
+    int del = 0;
+    if (sqlite3_step(stmt) == SQLITE_DONE) del = sqlite3_changes(db_);
+    sqlite3_finalize(stmt);
+    return del;
+}
+
+bool Database::clear_schedules() {
+    return exec("DELETE FROM schedules;");
 }
 
 } // namespace zephyr

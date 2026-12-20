@@ -49,6 +49,8 @@ set(CORE_SOURCES
     src/ai/local_llama.cpp
     src/ai/pc_actions.h
     src/ai/pc_actions.cpp
+    src/ai/scheduler.h
+    src/ai/scheduler.cpp
     src/voice/voice_engine.h
     src/voice/voice_engine.cpp
     src/markdown/md_parser.h

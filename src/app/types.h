@@ -95,6 +95,7 @@ struct AppSettings {
     bool voice_tts_enabled = true;
     bool voice_auto_send = true;
     bool pc_actions_enabled = true;
+    bool proactive_care_enabled = true;
 };
 
 struct StreamDelta {

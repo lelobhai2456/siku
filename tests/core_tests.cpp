@@ -3,6 +3,7 @@
 #include "storage/database.h"
 #include "ai/providers.h"
 #include "ai/pc_actions.h"
+#include "ai/scheduler.h"
 #include "voice/voice_engine.h"
 #include "markdown/md_parser.h"
 #include "markdown/highlighter.h"
@@ -348,6 +349,83 @@ static void test_voice_and_pc_actions() {
     DeleteFileW((mdb_path + L"-shm").c_str());
 }
 
+static void test_scheduler_and_care() {
+    // Duration parsing
+    CHECK(sched::parse_duration_seconds("5 min") == 300, "Duration 5 min");
+    CHECK(sched::parse_duration_seconds("1 hour 30 min") == 5400, "Duration 1h 30m");
+    CHECK(sched::parse_duration_seconds("45 sec") == 45, "Duration 45 sec");
+    CHECK(sched::format_duration(300) == "5 min", "Format 5 min");
+    CHECK(sched::format_duration(5400) == "1 hr 30 min", "Format 1 hr 30 min");
+
+    // Schedule command parsing
+    auto s1 = sched::parse_schedule_command("Hey Siku, shutdown after 5 min");
+    CHECK(s1.kind == sched::CommandKind::AddAction && s1.delay_seconds == 300 && s1.payload == "shutdown",
+          "Schedule shutdown after 5 min");
+
+    auto s2 = sched::parse_schedule_command("remind me in 10 minutes to drink water");
+    CHECK(s2.kind == sched::CommandKind::AddReminder && s2.delay_seconds == 600 && s2.payload == "drink water",
+          "Schedule reminder in 10 min");
+
+    auto s3 = sched::parse_schedule_command("remind me to check tea after 2 min");
+    CHECK(s3.kind == sched::CommandKind::AddReminder && s3.delay_seconds == 120 && s3.payload == "check tea",
+          "Schedule reminder alternate wording");
+
+    auto s4 = sched::parse_schedule_command("open chrome after 1 min");
+    CHECK(s4.kind == sched::CommandKind::AddAction && s4.delay_seconds == 60 && s4.payload == "open chrome",
+          "Schedule open chrome after 1 min");
+
+    auto s5 = sched::parse_schedule_command("list schedules");
+    CHECK(s5.kind == sched::CommandKind::List, "List schedules");
+
+    auto s6 = sched::parse_schedule_command("cancel shutdown");
+    CHECK(s6.kind == sched::CommandKind::CancelKeyword && s6.payload == "shutdown", "Cancel shutdown");
+
+    auto s7 = sched::parse_schedule_command("cancel schedule 3");
+    CHECK(s7.kind == sched::CommandKind::CancelId && s7.cancel_id == 3, "Cancel schedule #3");
+
+    auto s8 = sched::parse_schedule_command("cancel all schedules");
+    CHECK(s8.kind == sched::CommandKind::CancelAll, "Cancel all schedules");
+
+    // Care companion greetings & continuous-work rest reminders (never spam twice!)
+    sched::CareCompanion care;
+    std::tm tm{};
+    tm.tm_yday = 100;
+    tm.tm_hour = 8; tm.tm_min = 30;
+    std::string g_morn = care.check(tm, 0);
+    CHECK(g_morn.find("Good morning") != std::string::npos, "Care: morning greeting");
+    CHECK(care.check(tm, 5).empty(), "Care: no duplicate morning greeting");
+
+    tm.tm_hour = 21; tm.tm_min = 0;
+    std::string g_din = care.check(tm, 20);
+    CHECK(g_din.find("dinner") != std::string::npos, "Care: dinner check");
+
+    tm.tm_hour = 15; tm.tm_min = 0;
+    std::string g_break90 = care.check(tm, 95);
+    CHECK(g_break90.find("90 minutes") != std::string::npos, "Care: 90m stretch reminder");
+    std::string g_break2h = care.check(tm, 125);
+    CHECK(g_break2h.find("2 hours") != std::string::npos, "Care: 2h rest reminder");
+    CHECK(care.check(tm, 130).empty(), "Care: no duplicate 2h reminder");
+
+    // SQLite schedule persistence & pop_due_schedules test
+    wchar_t tmp_dir[MAX_PATH]{};
+    GetTempPathW(MAX_PATH, tmp_dir);
+    std::wstring sdb_path = std::wstring(tmp_dir) + L"siku_sched_test.db";
+    DeleteFileW(sdb_path.c_str());
+    Database sdb;
+    CHECK(sdb.open(sdb_path), "Schedule DB open");
+    int64_t id1 = sdb.add_schedule("reminder", "reminder", "drink water", "Drink water", 1000);
+    int64_t id2 = sdb.add_schedule("action", "shutdown", "shutdown", "shutdown", 5000);
+    CHECK(id1 > 0 && id2 > 0 && sdb.list_schedules(10).size() == 2, "Schedule DB add/list");
+    auto due = sdb.pop_due_schedules(1500);
+    CHECK(due.size() == 1 && due[0].target == "drink water", "Schedule DB pop due");
+    CHECK(sdb.list_schedules(10).size() == 1, "Schedule DB 1 remaining");
+    CHECK(sdb.cancel_schedules_matching("shutdown") == 1 && sdb.list_schedules(10).empty(), "Schedule DB cancel matching");
+    sdb.close();
+    DeleteFileW(sdb_path.c_str());
+    DeleteFileW((sdb_path + L"-wal").c_str());
+    DeleteFileW((sdb_path + L"-shm").c_str());
+}
+
 int main() {
     test_json();
     test_crypto();
@@ -355,6 +433,7 @@ int main() {
     test_sse_and_providers();
     test_markdown_and_highlight();
     test_voice_and_pc_actions();
+    test_scheduler_and_care();
 
     std::cout << "\nResults: " << g_passed << " passed, " << g_failed << " failed.\n";
     return g_failed == 0 ? 0 : 1;

@@ -36,7 +36,8 @@ enum ControlId {
     ID_FONT_SCALE,
     ID_VOICE_TTS,
     ID_VOICE_AUTO_SEND,
-    ID_PC_ACTIONS
+    ID_PC_ACTIONS,
+    ID_PROACTIVE_CARE
 };
 
 struct DialogState {
@@ -69,6 +70,7 @@ struct DialogState {
     HWND h_voice_tts = nullptr;
     HWND h_voice_auto_send = nullptr;
     HWND h_pc_actions = nullptr;
+    HWND h_proactive_care = nullptr;
     HWND h_llama_exe = nullptr;
     HWND h_llama_model = nullptr;
     HWND h_llama_port = nullptr;
@@ -215,12 +217,14 @@ void build_controls(DialogState& d) {
     make_btn(h, ID_TEST_BTN, L"Test Connection", ex + ew - 130, y - 2, 130, 26, d.font);
     y += 28;
 
-    d.h_pc_actions = make_btn(h, ID_PC_ACTIONS, L"PC Actions", x, y, 120, 22, d.font, BS_AUTOCHECKBOX);
+    d.h_pc_actions = make_btn(h, ID_PC_ACTIONS, L"PC Actions", x, y, 100, 22, d.font, BS_AUTOCHECKBOX);
     SendMessageW(d.h_pc_actions, BM_SETCHECK, d.draft.pc_actions_enabled ? BST_CHECKED : BST_UNCHECKED, 0);
-    d.h_voice_tts = make_btn(h, ID_VOICE_TTS, L"Speak Replies (TTS)", x + 132, y, 160, 22, d.font, BS_AUTOCHECKBOX);
+    d.h_voice_tts = make_btn(h, ID_VOICE_TTS, L"Speak (TTS)", x + 106, y, 106, 22, d.font, BS_AUTOCHECKBOX);
     SendMessageW(d.h_voice_tts, BM_SETCHECK, d.draft.voice_tts_enabled ? BST_CHECKED : BST_UNCHECKED, 0);
-    d.h_voice_auto_send = make_btn(h, ID_VOICE_AUTO_SEND, L"Auto-send Voice", x + 304, y, 150, 22, d.font, BS_AUTOCHECKBOX);
+    d.h_voice_auto_send = make_btn(h, ID_VOICE_AUTO_SEND, L"Auto-send Voice", x + 216, y, 128, 22, d.font, BS_AUTOCHECKBOX);
     SendMessageW(d.h_voice_auto_send, BM_SETCHECK, d.draft.voice_auto_send ? BST_CHECKED : BST_UNCHECKED, 0);
+    d.h_proactive_care = make_btn(h, ID_PROACTIVE_CARE, L"Care & Greetings", x + 350, y, 150, 22, d.font, BS_AUTOCHECKBOX);
+    SendMessageW(d.h_proactive_care, BM_SETCHECK, d.draft.proactive_care_enabled ? BST_CHECKED : BST_UNCHECKED, 0);
     y += 30;
 
     // Local llama.cpp section
@@ -274,6 +278,7 @@ void read_all_fields(DialogState& d) {
     d.draft.pc_actions_enabled = (SendMessageW(d.h_pc_actions, BM_GETCHECK, 0, 0) == BST_CHECKED);
     d.draft.voice_tts_enabled = (SendMessageW(d.h_voice_tts, BM_GETCHECK, 0, 0) == BST_CHECKED);
     d.draft.voice_auto_send = (SendMessageW(d.h_voice_auto_send, BM_GETCHECK, 0, 0) == BST_CHECKED);
+    d.draft.proactive_care_enabled = (SendMessageW(d.h_proactive_care, BM_GETCHECK, 0, 0) == BST_CHECKED);
     try { d.draft.temperature = std::clamp(std::stof(get_ctrl_text(d.h_temp)), 0.0f, 2.0f); } catch (...) {}
     try { d.draft.max_tokens = std::clamp(std::stoi(get_ctrl_text(d.h_max_tok)), 64, 32768); } catch (...) {}
     try { d.draft.max_context_messages = std::clamp(std::stoi(get_ctrl_text(d.h_ctx_msgs)), 2, 200); } catch (...) {}
