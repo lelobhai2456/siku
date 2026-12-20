@@ -1,0 +1,34 @@
+# Build artifacts
+build/
+CMakeCache.txt
+CMakeFiles/
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.res
+
+# Large local AI models, binaries, and voice packs (download separately)
+local_ai/
+*.gguf
+*.bin
+*.msix
+*.Msix
+*.zip
+
+# Secrets & local user data (never commit)
+.env
+config.json
+*.db
+*.db-wal
+*.db-shm
+
+# Intermediate preview screenshots (keep final preview_siku_winter.png)
+bench/preview_dark.png
+bench/preview_full.png
+bench/preview_voice.png
+bench/preview_anime.png
+bench/preview_doraemon_dark.png
+bench/preview_live.png
+bench/preview_final.png
