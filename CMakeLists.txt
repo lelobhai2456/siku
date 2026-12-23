@@ -73,6 +73,7 @@ target_link_libraries(zephyr_core PUBLIC
     ole32
     sapi
     windowscodecs
+    winmm
     uuid
 )
 

@@ -140,6 +140,13 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR cmdLine, int) {
         CopyFileW(src_readme.c_str(), (dst_dir + L"\\README.md").c_str(), FALSE);
     }
 
+    // Copy optional local faster-whisper STT worker script
+    std::wstring src_stt = src_dir + L"\\tools\\whisper_stt.py";
+    if (GetFileAttributesW(src_stt.c_str()) != INVALID_FILE_ATTRIBUTES) {
+        CreateDirectoryW((dst_dir + L"\\tools").c_str(), nullptr);
+        CopyFileW(src_stt.c_str(), (dst_dir + L"\\tools\\whisper_stt.py").c_str(), FALSE);
+    }
+
     PWSTR p = nullptr;
     if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Programs, 0, nullptr, &p))) {
         create_shortcut(std::wstring(p) + L"\\Zephyr AI.lnk", dst_exe, dst_dir);
