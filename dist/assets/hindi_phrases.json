@@ -1,0 +1,2122 @@
+{
+  "meta": {
+    "name": "Siku Hindi Natural Phrases Pack",
+    "language": "hi-IN",
+    "audio_folder": "local_ai/voices/siku_hindi",
+    "supported_formats": [
+      ".mp3",
+      ".wav",
+      ".ogg"
+    ],
+    "total_phrases": 169,
+    "total_chars_text_only": 5182,
+    "total_chars_with_newlines": 5350,
+    "minimax_budget_chars": 10000,
+    "fits_in_minimax_10k": true,
+    "remaining_chars": 3231,
+    "categories": {
+      "greetings": 20,
+      "care": 18,
+      "voice": 16,
+      "pc_actions": 30,
+      "media": 13,
+      "system": 11,
+      "schedule": 7,
+      "memory": 5,
+      "chat": 34,
+      "reactions": 15
+    },
+    "note": "Paste hindi_phrases_minimax.txt (or batch1 + batch2) into MiniMax Audio (Speech 2.8 HD/Turbo). Download the MP3/WAV, then run: python tools/split_minimax_audio.py path/to/minimax.mp3 to auto-slice all 169 named clips into local_ai/voices/siku_hindi/.",
+    "pause_tag": "<#2.0#>",
+    "tagged_phrases": 9,
+    "clean_phrases": 160,
+    "total_chars_minimax_script": 6769,
+    "batch_split_index": 84
+  },
+  "phrases": [
+    {
+      "id": "intro_siku",
+      "file": "intro_siku.mp3",
+      "hi": "मैं सीकू हूं, आप कैसे हो?",
+      "roman": "main siku hoon aap kaise ho",
+      "category": "greetings",
+      "triggers": [
+        "who are you",
+        "kaun ho",
+        "intro",
+        "kaise ho"
+      ],
+      "hi_minimax": "मैं सीकू हूं, आप कैसे हो?",
+      "has_tag": false
+    },
+    {
+      "id": "intro_ready",
+      "file": "intro_ready.mp3",
+      "hi": "नमस्ते! मैं सीकू हूं, आपकी मदद के लिए तैयार हूं।",
+      "roman": "namaste main siku hoon aapki madad ke liye taiyar hoon",
+      "category": "greetings",
+      "triggers": [
+        "namaste",
+        "hello siku"
+      ],
+      "hi_minimax": "नमस्ते! मैं सीकू हूं, आपकी मदद के लिए तैयार हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "hi_lucky",
+      "file": "hi_lucky.mp3",
+      "hi": "हाय लकी! बताइए, आज क्या करना है?",
+      "roman": "hi lucky bataiye aaj kya karna hai",
+      "category": "greetings",
+      "triggers": [
+        "hi",
+        "hello",
+        "hey siku"
+      ],
+      "hi_minimax": "हाय लकी! बताइए, आज क्या करना है?",
+      "has_tag": false
+    },
+    {
+      "id": "haan_ji_boliye",
+      "file": "haan_ji_boliye.mp3",
+      "hi": "हां जी बोलिए, मैं सुन रही हूं।",
+      "roman": "haan ji boliye main sun rahi hoon",
+      "category": "greetings",
+      "triggers": [
+        "siku",
+        "hey siku",
+        "listening"
+      ],
+      "hi_minimax": "हां जी बोलिए, मैं सुन रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "hello_friend",
+      "file": "hello_friend.mp3",
+      "hi": "हेलो! आज आपका मूड कैसा है?",
+      "roman": "hello aaj aapka mood kaisa hai",
+      "category": "greetings",
+      "triggers": [
+        "hello"
+      ],
+      "hi_minimax": "हेलो! आज आपका मूड कैसा है?",
+      "has_tag": false
+    },
+    {
+      "id": "good_morning_1",
+      "file": "good_morning_1.mp3",
+      "hi": "गुड मॉर्निंग लकी! आज का दिन बहुत अच्छा रहे।",
+      "roman": "good morning lucky aaj ka din bahut accha rahe",
+      "category": "greetings",
+      "triggers": [
+        "good morning",
+        "suprabhat"
+      ],
+      "hi_minimax": "गुड मॉर्निंग लकी! आज का दिन बहुत अच्छा रहे।",
+      "has_tag": false
+    },
+    {
+      "id": "good_morning_2",
+      "file": "good_morning_2.mp3",
+      "hi": "सुप्रभात! उठ गए? थोड़ा पानी पी लीजिए।",
+      "roman": "suprabhat uth gaye thoda paani pi lijiye",
+      "category": "greetings",
+      "triggers": [
+        "morning care"
+      ],
+      "hi_minimax": "सुप्रभात! उठ गए? थोड़ा पानी पी लीजिए।",
+      "has_tag": false
+    },
+    {
+      "id": "good_afternoon",
+      "file": "good_afternoon.mp3",
+      "hi": "गुड आफ्टरनून! दोपहर का खाना खा लिया?",
+      "roman": "good afternoon dopahar ka khana kha liya",
+      "category": "greetings",
+      "triggers": [
+        "good afternoon"
+      ],
+      "hi_minimax": "गुड आफ्टरनून! दोपहर का खाना खा लिया?",
+      "has_tag": false
+    },
+    {
+      "id": "good_evening",
+      "file": "good_evening.mp3",
+      "hi": "गुड इवनिंग! आज का दिन कैसा रहा?",
+      "roman": "good evening aaj ka din kaisa raha",
+      "category": "greetings",
+      "triggers": [
+        "good evening"
+      ],
+      "hi_minimax": "गुड इवनिंग! आज का दिन कैसा रहा?",
+      "has_tag": false
+    },
+    {
+      "id": "good_night_1",
+      "file": "good_night_1.mp3",
+      "hi": "गुड नाइट! अच्छे से सो जाइए, कल मिलते हैं।",
+      "roman": "good night acche se so jaiye kal milte hain",
+      "category": "greetings",
+      "triggers": [
+        "good night",
+        "shubh ratri"
+      ],
+      "hi_minimax": "गुड नाइट! अच्छे से सो जाइए, कल मिलते हैं।",
+      "has_tag": false
+    },
+    {
+      "id": "good_night_2",
+      "file": "good_night_2.mp3",
+      "hi": "शुभ रात्रि लकी, मीठे सपने आएं।",
+      "roman": "shubh ratri lucky meethe sapne aaye",
+      "category": "greetings",
+      "triggers": [
+        "sleep well"
+      ],
+      "hi_minimax": "शुभ रात्रि लकी, मीठे सपने आएं।",
+      "has_tag": false
+    },
+    {
+      "id": "welcome_back",
+      "file": "welcome_back.mp3",
+      "hi": "वापस आने के लिए स्वागत है! कुछ नया करना है?",
+      "roman": "wapas aane ke liye swagat hai kuch naya karna hai",
+      "category": "greetings",
+      "triggers": [
+        "welcome back"
+      ],
+      "hi_minimax": "वापस आने के लिए स्वागत है! कुछ नया करना है?",
+      "has_tag": false
+    },
+    {
+      "id": "bye_1",
+      "file": "bye_1.mp3",
+      "hi": "ठीक है, बाय! ज़रूरत हो तो बस आवाज़ दे देना।",
+      "roman": "theek hai bye zaroorat ho to bas aawaz de dena",
+      "category": "greetings",
+      "triggers": [
+        "bye",
+        "alvida"
+      ],
+      "hi_minimax": "ठीक है, बाय! ज़रूरत हो तो बस आवाज़ दे देना।",
+      "has_tag": false
+    },
+    {
+      "id": "bye_2",
+      "file": "bye_2.mp3",
+      "hi": "फिर मिलेंगे! अपना ख्याल रखना।",
+      "roman": "phir milenge apna khayal rakhna",
+      "category": "greetings",
+      "triggers": [
+        "see you",
+        "phir milenge"
+      ],
+      "hi_minimax": "फिर मिलेंगे! अपना ख्याल रखना।",
+      "has_tag": false
+    },
+    {
+      "id": "long_time",
+      "file": "long_time.mp3",
+      "hi": "बहुत देर बाद आए, सब ठीक तो है ना?",
+      "roman": "bahut der baad aaye sab theek to hai na",
+      "category": "greetings",
+      "triggers": [
+        "long time"
+      ],
+      "hi_minimax": "बहुत देर बाद आए, सब ठीक तो है ना?",
+      "has_tag": false
+    },
+    {
+      "id": "how_am_i",
+      "file": "how_am_i.mp3",
+      "hi": "मैं बिल्कुल ठीक हूं! आप सुनाइए, कैसे हैं?",
+      "roman": "main bilkul theek hoon aap sunaiye kaise hain",
+      "category": "greetings",
+      "triggers": [
+        "how are you",
+        "kaisi ho",
+        "kaise ho"
+      ],
+      "hi_minimax": "मैं बिल्कुल ठीक हूं! आप सुनाइए, कैसे हैं?",
+      "has_tag": false
+    },
+    {
+      "id": "what_doing",
+      "file": "what_doing.mp3",
+      "hi": "बस यहीं हूं, आपके अगले काम का इंतज़ार कर रही हूं।",
+      "roman": "bas yahin hoon aapke agle kaam ka intezar kar rahi hoon",
+      "category": "greetings",
+      "triggers": [
+        "what are you doing",
+        "kya kar rahi ho"
+      ],
+      "hi_minimax": "बस यहीं हूं, आपके अगले काम का इंतज़ार कर रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "thanks_reply",
+      "file": "thanks_reply.mp3",
+      "hi": "कोई बात नहीं! आपकी मदद करके अच्छा लगा।",
+      "roman": "koi baat nahi aapki madad karke accha laga",
+      "category": "greetings",
+      "triggers": [
+        "thank you",
+        "thanks",
+        "shukriya"
+      ],
+      "hi_minimax": "कोई बात नहीं! आपकी मदद करके अच्छा लगा।",
+      "has_tag": false
+    },
+    {
+      "id": "thanks_reply_2",
+      "file": "thanks_reply_2.mp3",
+      "hi": "अरे, शुक्रिया किस बात का! मैं हमेशा हूं ना।",
+      "roman": "arrey shukriya kis baat ka main hamesha hoon na",
+      "category": "greetings",
+      "triggers": [
+        "dhanyavaad"
+      ],
+      "hi_minimax": "(chuckle) अरे, शुक्रिया किस बात का! मैं हमेशा हूं ना।",
+      "has_tag": true
+    },
+    {
+      "id": "sorry_reply",
+      "file": "sorry_reply.mp3",
+      "hi": "कोई बात नहीं, ऐसा होता रहता है।",
+      "roman": "koi baat nahi aisa hota rehta hai",
+      "category": "greetings",
+      "triggers": [
+        "sorry"
+      ],
+      "hi_minimax": "कोई बात नहीं, ऐसा होता रहता है।",
+      "has_tag": false
+    },
+    {
+      "id": "care_breakfast",
+      "file": "care_breakfast.mp3",
+      "hi": "सुबह का नाश्ता कर लिया? खाली पेट काम मत कीजिए।",
+      "roman": "subah ka nashta kar liya khali pet kaam mat kijiye",
+      "category": "care",
+      "triggers": [
+        "breakfast"
+      ],
+      "hi_minimax": "सुबह का नाश्ता कर लिया? खाली पेट काम मत कीजिए।",
+      "has_tag": false
+    },
+    {
+      "id": "care_lunch",
+      "file": "care_lunch.mp3",
+      "hi": "लंच का समय हो गया है, कुछ अच्छा खा लीजिए।",
+      "roman": "lunch ka samay ho gaya hai kuch accha kha lijiye",
+      "category": "care",
+      "triggers": [
+        "lunch",
+        "had lunch"
+      ],
+      "hi_minimax": "लंच का समय हो गया है, कुछ अच्छा खा लीजिए।",
+      "has_tag": false
+    },
+    {
+      "id": "care_dinner",
+      "file": "care_dinner.mp3",
+      "hi": "क्या आपने डिनर कर लिया?",
+      "roman": "kya aapne dinner kar liya",
+      "category": "care",
+      "triggers": [
+        "dinner",
+        "eaten dinner",
+        "had dinner"
+      ],
+      "hi_minimax": "क्या आपने डिनर कर लिया?",
+      "has_tag": false
+    },
+    {
+      "id": "care_dinner_late",
+      "file": "care_dinner_late.mp3",
+      "hi": "काफी रात हो गई है, खाना खा लिया ना?",
+      "roman": "kaafi raat ho gayi hai khana kha liya na",
+      "category": "care",
+      "triggers": [
+        "late dinner"
+      ],
+      "hi_minimax": "काफी रात हो गई है, खाना खा लिया ना?",
+      "has_tag": false
+    },
+    {
+      "id": "care_water_1",
+      "file": "care_water_1.mp3",
+      "hi": "थोड़ा पानी पी लीजिए, सेहत के लिए अच्छा है।",
+      "roman": "thoda paani pi lijiye sehat ke liye accha hai",
+      "category": "care",
+      "triggers": [
+        "water"
+      ],
+      "hi_minimax": "थोड़ा पानी पी लीजिए, सेहत के लिए अच्छा है।",
+      "has_tag": false
+    },
+    {
+      "id": "care_water_2",
+      "file": "care_water_2.mp3",
+      "hi": "पानी पीने का टाइम हो गया, एक गिलास पी लीजिए।",
+      "roman": "paani peene ka time ho gaya ek gilas pi lijiye",
+      "category": "care",
+      "triggers": [
+        "drink water"
+      ],
+      "hi_minimax": "पानी पीने का टाइम हो गया, एक गिलास पी लीजिए।",
+      "has_tag": false
+    },
+    {
+      "id": "care_chai",
+      "file": "care_chai.mp3",
+      "hi": "थोड़ा ब्रेक लेकर एक कप गरम चाय पी लीजिए।",
+      "roman": "thoda break lekar ek cup garam chai pi lijiye",
+      "category": "care",
+      "triggers": [
+        "chai break"
+      ],
+      "hi_minimax": "थोड़ा ब्रेक लेकर एक कप गरम चाय पी लीजिए।",
+      "has_tag": false
+    },
+    {
+      "id": "care_rest_1",
+      "file": "care_rest_1.mp3",
+      "hi": "आप काफी देर से काम कर रहे हैं, थोड़ा आराम कर लीजिए।",
+      "roman": "aap kaafi der se kaam kar rahe hain thoda aaram kar lijiye",
+      "category": "care",
+      "triggers": [
+        "rest",
+        "take a break",
+        "90 minutes",
+        "take a nice break",
+        "get some rest"
+      ],
+      "hi_minimax": "आप काफी देर से काम कर रहे हैं, थोड़ा आराम कर लीजिए।",
+      "has_tag": false
+    },
+    {
+      "id": "care_rest_2",
+      "file": "care_rest_2.mp3",
+      "hi": "दो घंटे हो गए लगातार काम करते हुए, पांच मिनट उठ जाइए।",
+      "roman": "do ghante ho gaye lagatar kaam karte hue paanch minute uth jaiye",
+      "category": "care",
+      "triggers": [
+        "2 hour break",
+        "2 hours",
+        "continuously for"
+      ],
+      "hi_minimax": "दो घंटे हो गए लगातार काम करते हुए, पांच मिनट उठ जाइए।",
+      "has_tag": false
+    },
+    {
+      "id": "care_rest_3",
+      "file": "care_rest_3.mp3",
+      "hi": "बहुत मेहनत कर ली, अब थोड़ा रेस्ट बनता है।",
+      "roman": "bahut mehnat kar li ab thoda rest banta hai",
+      "category": "care",
+      "triggers": [
+        "long work"
+      ],
+      "hi_minimax": "बहुत मेहनत कर ली, अब थोड़ा रेस्ट बनता है।",
+      "has_tag": false
+    },
+    {
+      "id": "care_eyes",
+      "file": "care_eyes.mp3",
+      "hi": "आंखों को थोड़ा आराम दीजिए, दो मिनट स्क्रीन से दूर देखिए।",
+      "roman": "aankhon ko thoda aaram dijiye do minute screen se door dekhiye",
+      "category": "care",
+      "triggers": [
+        "eye break"
+      ],
+      "hi_minimax": "आंखों को थोड़ा आराम दीजिए, दो मिनट स्क्रीन से दूर देखिए।",
+      "has_tag": false
+    },
+    {
+      "id": "care_stretch",
+      "file": "care_stretch.mp3",
+      "hi": "थोड़ा खड़े होकर हाथ पैर स्ट्रेच कर लीजिए।",
+      "roman": "thoda khade hokar haath pair stretch kar lijiye",
+      "category": "care",
+      "triggers": [
+        "stretch"
+      ],
+      "hi_minimax": "थोड़ा खड़े होकर हाथ पैर स्ट्रेच कर लीजिए।",
+      "has_tag": false
+    },
+    {
+      "id": "care_posture",
+      "file": "care_posture.mp3",
+      "hi": "सीधे बैठ जाइए, कमर का भी ख्याल रखना ज़रूरी है।",
+      "roman": "seedhe baith jaiye kamar ka bhi khayal rakhna zaroori hai",
+      "category": "care",
+      "triggers": [
+        "posture"
+      ],
+      "hi_minimax": "सीधे बैठ जाइए, कमर का भी ख्याल रखना ज़रूरी है।",
+      "has_tag": false
+    },
+    {
+      "id": "care_sleep_late",
+      "file": "care_sleep_late.mp3",
+      "hi": "बहुत रात हो गई है लकी, अब सो जाइए।",
+      "roman": "bahut raat ho gayi hai lucky ab so jaiye",
+      "category": "care",
+      "triggers": [
+        "sleep reminder"
+      ],
+      "hi_minimax": "(sighs) बहुत रात हो गई है लकी, अब सो जाइए।",
+      "has_tag": true
+    },
+    {
+      "id": "care_medicine",
+      "file": "care_medicine.mp3",
+      "hi": "दवाई लेने का समय हो गया है, भूलिएगा मत।",
+      "roman": "dawai lene ka samay ho gaya hai bhuliyega mat",
+      "category": "care",
+      "triggers": [
+        "medicine"
+      ],
+      "hi_minimax": "दवाई लेने का समय हो गया है, भूलिएगा मत।",
+      "has_tag": false
+    },
+    {
+      "id": "care_winter",
+      "file": "care_winter.mp3",
+      "hi": "बाहर ठंड है, गरम कपड़े पहनकर रखिए।",
+      "roman": "bahar thand hai garam kapde pehankar rakhiye",
+      "category": "care",
+      "triggers": [
+        "winter"
+      ],
+      "hi_minimax": "बाहर ठंड है, गरम कपड़े पहनकर रखिए।",
+      "has_tag": false
+    },
+    {
+      "id": "care_mood",
+      "file": "care_mood.mp3",
+      "hi": "सब ठीक है ना? अगर थक गए हों तो थोड़ी देर रुक सकते हैं।",
+      "roman": "sab theek hai na agar thak gaye hon to thodi der ruk sakte hain",
+      "category": "care",
+      "triggers": [
+        "check in"
+      ],
+      "hi_minimax": "सब ठीक है ना? अगर थक गए हों तो थोड़ी देर रुक सकते हैं।",
+      "has_tag": false
+    },
+    {
+      "id": "care_happy",
+      "file": "care_happy.mp3",
+      "hi": "आप बहुत अच्छा काम कर रहे हैं, ऐसे ही आगे बढ़िए!",
+      "roman": "aap bahut accha kaam kar rahe hain aise hi aage badhiye",
+      "category": "care",
+      "triggers": [
+        "motivate"
+      ],
+      "hi_minimax": "आप बहुत अच्छा काम कर रहे हैं, ऐसे ही आगे बढ़िए!",
+      "has_tag": false
+    },
+    {
+      "id": "voice_listen",
+      "file": "voice_listen.mp3",
+      "hi": "जी, मैं सुन रही हूं।",
+      "roman": "ji main sun rahi hoon",
+      "category": "voice",
+      "triggers": [
+        "listen"
+      ],
+      "hi_minimax": "जी, मैं सुन रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "voice_say_again",
+      "file": "voice_say_again.mp3",
+      "hi": "माफ कीजिए, मुझे ठीक से सुनाई नहीं दिया। एक बार फिर बोलिए।",
+      "roman": "maaf kijiye mujhe theek se sunai nahi diya ek baar phir boliye",
+      "category": "voice",
+      "triggers": [
+        "repeat"
+      ],
+      "hi_minimax": "माफ कीजिए, मुझे ठीक से सुनाई नहीं दिया। एक बार फिर बोलिए।",
+      "has_tag": false
+    },
+    {
+      "id": "voice_unclear",
+      "file": "voice_unclear.mp3",
+      "hi": "थोड़ा साफ और धीरे बोलिए, ताकि मैं सही समझ सकूं।",
+      "roman": "thoda saaf aur dheere boliye taki main sahi samajh sakoon",
+      "category": "voice",
+      "triggers": [
+        "unclear"
+      ],
+      "hi_minimax": "थोड़ा साफ और धीरे बोलिए, ताकि मैं सही समझ सकूं।",
+      "has_tag": false
+    },
+    {
+      "id": "voice_mic_muted",
+      "file": "voice_mic_muted.mp3",
+      "hi": "आपका माइक म्यूट है, पहले उसे ऑन कर लीजिए।",
+      "roman": "aapka mic mute hai pehle use on kar lijiye",
+      "category": "voice",
+      "triggers": [
+        "mic muted"
+      ],
+      "hi_minimax": "आपका माइक म्यूट है, पहले उसे ऑन कर लीजिए।",
+      "has_tag": false
+    },
+    {
+      "id": "voice_mic_missing",
+      "file": "voice_mic_missing.mp3",
+      "hi": "माइक नहीं मिल रहा है, कृपया कनेक्शन चेक कीजिए।",
+      "roman": "mic nahi mil raha hai kripya connection check kijiye",
+      "category": "voice",
+      "triggers": [
+        "no mic"
+      ],
+      "hi_minimax": "माइक नहीं मिल रहा है, कृपया कनेक्शन चेक कीजिए।",
+      "has_tag": false
+    },
+    {
+      "id": "voice_no_input",
+      "file": "voice_no_input.mp3",
+      "hi": "कुछ सुनाई नहीं दिया, इसलिए मैं थोड़ा रुक गई।",
+      "roman": "kuch sunai nahi diya isliye main thoda ruk gayi",
+      "category": "voice",
+      "triggers": [
+        "timeout"
+      ],
+      "hi_minimax": "कुछ सुनाई नहीं दिया, इसलिए मैं थोड़ा रुक गई।",
+      "has_tag": false
+    },
+    {
+      "id": "voice_paused",
+      "file": "voice_paused.mp3",
+      "hi": "ठीक है, लाइव मोड रोक दिया है।",
+      "roman": "theek hai live mode rok diya hai",
+      "category": "voice",
+      "triggers": [
+        "live paused"
+      ],
+      "hi_minimax": "ठीक है, लाइव मोड रोक दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "voice_resumed",
+      "file": "voice_resumed.mp3",
+      "hi": "लाइव मोड फिर से चालू है, बोलिए।",
+      "roman": "live mode phir se chalu hai boliye",
+      "category": "voice",
+      "triggers": [
+        "live started"
+      ],
+      "hi_minimax": "लाइव मोड फिर से चालू है, बोलिए।",
+      "has_tag": false
+    },
+    {
+      "id": "voice_got_it",
+      "file": "voice_got_it.mp3",
+      "hi": "अच्छा, समझ गई!",
+      "roman": "achha samajh gayi",
+      "category": "voice",
+      "triggers": [
+        "understood"
+      ],
+      "hi_minimax": "अच्छा, समझ गई!",
+      "has_tag": false
+    },
+    {
+      "id": "voice_wait_check",
+      "file": "voice_wait_check.mp3",
+      "hi": "रुकिए, मैं अभी चेक करती हूं।",
+      "roman": "rukiye main abhi check karti hoon",
+      "category": "voice",
+      "triggers": [
+        "checking"
+      ],
+      "hi_minimax": "रुकिए, मैं अभी चेक करती हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "voice_wait_sec",
+      "file": "voice_wait_sec.mp3",
+      "hi": "एक सेकंड रुकिए, अभी देखती हूं।",
+      "roman": "ek second rukiye abhi dekhti hoon",
+      "category": "voice",
+      "triggers": [
+        "one second"
+      ],
+      "hi_minimax": "एक सेकंड रुकिए, अभी देखती हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "voice_doing_now",
+      "file": "voice_doing_now.mp3",
+      "hi": "ठीक है, मैं अभी कर देती हूं।",
+      "roman": "theek hai main abhi kar deti hoon",
+      "category": "voice",
+      "triggers": [
+        "doing it"
+      ],
+      "hi_minimax": "ठीक है, मैं अभी कर देती हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "voice_thinking",
+      "file": "voice_thinking.mp3",
+      "hi": "अच्छा सवाल है, थोड़ा सोचने दीजिए।",
+      "roman": "achha sawaal hai thoda sochne dijiye",
+      "category": "voice",
+      "triggers": [
+        "thinking"
+      ],
+      "hi_minimax": "(emm) अच्छा सवाल है, थोड़ा सोचने दीजिए।",
+      "has_tag": true
+    },
+    {
+      "id": "voice_stopped",
+      "file": "voice_stopped.mp3",
+      "hi": "ठीक है, मैंने रोक दिया।",
+      "roman": "theek hai maine rok diya",
+      "category": "voice",
+      "triggers": [
+        "stopped"
+      ],
+      "hi_minimax": "ठीक है, मैंने रोक दिया।",
+      "has_tag": false
+    },
+    {
+      "id": "voice_ready_next",
+      "file": "voice_ready_next.mp3",
+      "hi": "हो गया! और कुछ मदद चाहिए?",
+      "roman": "ho gaya aur kuch madad chahiye",
+      "category": "voice",
+      "triggers": [
+        "done"
+      ],
+      "hi_minimax": "हो गया! और कुछ मदद चाहिए?",
+      "has_tag": false
+    },
+    {
+      "id": "voice_anything_else",
+      "file": "voice_anything_else.mp3",
+      "hi": "बताइए, अब आगे क्या करना है?",
+      "roman": "bataiye ab aage kya karna hai",
+      "category": "voice",
+      "triggers": [
+        "next"
+      ],
+      "hi_minimax": "बताइए, अब आगे क्या करना है?",
+      "has_tag": false
+    },
+    {
+      "id": "pc_done",
+      "file": "pc_done.mp3",
+      "hi": "हो गया!",
+      "roman": "ho gaya",
+      "category": "pc_actions",
+      "triggers": [
+        "ok done"
+      ],
+      "hi_minimax": "हो गया!",
+      "has_tag": false
+    },
+    {
+      "id": "pc_chrome",
+      "file": "pc_chrome.mp3",
+      "hi": "क्रोम खोल रही हूं।",
+      "roman": "chrome khol rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "open chrome",
+        "opened chrome",
+        "opening chrome"
+      ],
+      "hi_minimax": "क्रोम खोल रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_chrome_search",
+      "file": "pc_chrome_search.mp3",
+      "hi": "क्रोम में सर्च कर रही हूं।",
+      "roman": "chrome mein search kar rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "search chrome",
+        "opened chrome and searched"
+      ],
+      "hi_minimax": "क्रोम में सर्च कर रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_youtube",
+      "file": "pc_youtube.mp3",
+      "hi": "यूट्यूब खोल रही हूं।",
+      "roman": "youtube khol rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "open youtube",
+        "opened youtube"
+      ],
+      "hi_minimax": "यूट्यूब खोल रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_google",
+      "file": "pc_google.mp3",
+      "hi": "गूगल खोल रही हूं।",
+      "roman": "google khol rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "open google"
+      ],
+      "hi_minimax": "गूगल खोल रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_notepad",
+      "file": "pc_notepad.mp3",
+      "hi": "नोटपैड खोल रही हूं।",
+      "roman": "notepad khol rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "open notepad",
+        "opened notepad"
+      ],
+      "hi_minimax": "नोटपैड खोल रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_notepad_write",
+      "file": "pc_notepad_write.mp3",
+      "hi": "नोटपैड खोलकर लिख रही हूं।",
+      "roman": "notepad kholkar likh rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "write notepad"
+      ],
+      "hi_minimax": "नोटपैड खोलकर लिख रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_calc",
+      "file": "pc_calc.mp3",
+      "hi": "कैलकुलेटर खोल रही हूं।",
+      "roman": "calculator khol rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "open calculator",
+        "opened calculator"
+      ],
+      "hi_minimax": "कैलकुलेटर खोल रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_settings",
+      "file": "pc_settings.mp3",
+      "hi": "विंडोज सेटिंग्स खोल रही हूं।",
+      "roman": "windows settings khol rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "open settings"
+      ],
+      "hi_minimax": "विंडोज सेटिंग्स खोल रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_explorer",
+      "file": "pc_explorer.mp3",
+      "hi": "फाइल एक्सप्लोरर खोल रही हूं।",
+      "roman": "file explorer khol rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "open explorer"
+      ],
+      "hi_minimax": "फाइल एक्सप्लोरर खोल रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_downloads",
+      "file": "pc_downloads.mp3",
+      "hi": "डाउनलोड्स फोल्डर खोल रही हूं।",
+      "roman": "downloads folder khol rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "open downloads",
+        "opened downloads",
+        "folder downloads"
+      ],
+      "hi_minimax": "डाउनलोड्स फोल्डर खोल रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_desktop",
+      "file": "pc_desktop.mp3",
+      "hi": "डेस्कटॉप फोल्डर खोल रही हूं।",
+      "roman": "desktop folder khol rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "open desktop"
+      ],
+      "hi_minimax": "डेस्कटॉप फोल्डर खोल रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_documents",
+      "file": "pc_documents.mp3",
+      "hi": "डॉक्यूमेंट्स फोल्डर खोल रही हूं।",
+      "roman": "documents folder khol rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "open documents"
+      ],
+      "hi_minimax": "डॉक्यूमेंट्स फोल्डर खोल रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_pictures",
+      "file": "pc_pictures.mp3",
+      "hi": "पिक्चर्स फोल्डर खोल रही हूं।",
+      "roman": "pictures folder khol rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "open pictures"
+      ],
+      "hi_minimax": "पिक्चर्स फोल्डर खोल रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_music_folder",
+      "file": "pc_music_folder.mp3",
+      "hi": "म्यूज़िक फोल्डर खोल रही हूं।",
+      "roman": "music folder khol rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "open music folder"
+      ],
+      "hi_minimax": "म्यूज़िक फोल्डर खोल रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_videos_folder",
+      "file": "pc_videos_folder.mp3",
+      "hi": "वीडियो फोल्डर खोल रही हूं।",
+      "roman": "videos folder khol rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "open videos folder"
+      ],
+      "hi_minimax": "वीडियो फोल्डर खोल रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_app_open",
+      "file": "pc_app_open.mp3",
+      "hi": "ऐप खोल रही हूं।",
+      "roman": "app khol rahi hoon",
+      "category": "pc_actions",
+      "triggers": [
+        "open app"
+      ],
+      "hi_minimax": "ऐप खोल रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_app_close",
+      "file": "pc_app_close.mp3",
+      "hi": "ऐप बंद कर दिया है।",
+      "roman": "app band kar diya hai",
+      "category": "pc_actions",
+      "triggers": [
+        "close app"
+      ],
+      "hi_minimax": "ऐप बंद कर दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_tab_new",
+      "file": "pc_tab_new.mp3",
+      "hi": "नया टैब खोल दिया है।",
+      "roman": "naya tab khol diya hai",
+      "category": "pc_actions",
+      "triggers": [
+        "new tab"
+      ],
+      "hi_minimax": "नया टैब खोल दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_tab_close",
+      "file": "pc_tab_close.mp3",
+      "hi": "टैब बंद कर दिया है।",
+      "roman": "tab band kar diya hai",
+      "category": "pc_actions",
+      "triggers": [
+        "close tab",
+        "closed 1 tab",
+        "closed tab",
+        "tab closed"
+      ],
+      "hi_minimax": "टैब बंद कर दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_window_close",
+      "file": "pc_window_close.mp3",
+      "hi": "विंडो बंद कर दी है।",
+      "roman": "window band kar di hai",
+      "category": "pc_actions",
+      "triggers": [
+        "close window",
+        "closed window"
+      ],
+      "hi_minimax": "विंडो बंद कर दी है।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_window_min",
+      "file": "pc_window_min.mp3",
+      "hi": "विंडो मिनिमाइज़ कर दी है।",
+      "roman": "window minimize kar di hai",
+      "category": "pc_actions",
+      "triggers": [
+        "minimize",
+        "minimized window"
+      ],
+      "hi_minimax": "विंडो मिनिमाइज़ कर दी है।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_window_max",
+      "file": "pc_window_max.mp3",
+      "hi": "विंडो बड़ी कर दी है।",
+      "roman": "window badi kar di hai",
+      "category": "pc_actions",
+      "triggers": [
+        "maximize",
+        "maximized window"
+      ],
+      "hi_minimax": "विंडो बड़ी कर दी है।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_refresh",
+      "file": "pc_refresh.mp3",
+      "hi": "पेज रिफ्रेश कर दिया है।",
+      "roman": "page refresh kar diya hai",
+      "category": "pc_actions",
+      "triggers": [
+        "refresh"
+      ],
+      "hi_minimax": "पेज रिफ्रेश कर दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_scroll_down",
+      "file": "pc_scroll_down.mp3",
+      "hi": "नीचे स्क्रॉल कर दिया।",
+      "roman": "neeche scroll kar diya",
+      "category": "pc_actions",
+      "triggers": [
+        "scroll down"
+      ],
+      "hi_minimax": "नीचे स्क्रॉल कर दिया।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_scroll_up",
+      "file": "pc_scroll_up.mp3",
+      "hi": "ऊपर स्क्रॉल कर दिया।",
+      "roman": "upar scroll kar diya",
+      "category": "pc_actions",
+      "triggers": [
+        "scroll up"
+      ],
+      "hi_minimax": "ऊपर स्क्रॉल कर दिया।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_copy",
+      "file": "pc_copy.mp3",
+      "hi": "कॉपी कर लिया है।",
+      "roman": "copy kar liya hai",
+      "category": "pc_actions",
+      "triggers": [
+        "copy"
+      ],
+      "hi_minimax": "कॉपी कर लिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_paste",
+      "file": "pc_paste.mp3",
+      "hi": "पेस्ट कर दिया है।",
+      "roman": "paste kar diya hai",
+      "category": "pc_actions",
+      "triggers": [
+        "paste"
+      ],
+      "hi_minimax": "पेस्ट कर दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_save",
+      "file": "pc_save.mp3",
+      "hi": "सेव कर दिया है।",
+      "roman": "save kar diya hai",
+      "category": "pc_actions",
+      "triggers": [
+        "save"
+      ],
+      "hi_minimax": "सेव कर दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "pc_file_missing",
+      "file": "pc_file_missing.mp3",
+      "hi": "यह फाइल या फोल्डर मुझे नहीं मिला।",
+      "roman": "yeh file ya folder mujhe nahi mila",
+      "category": "pc_actions",
+      "triggers": [
+        "file not found"
+      ],
+      "hi_minimax": "यह फाइल या फोल्डर मुझे नहीं मिला।",
+      "has_tag": false
+    },
+    {
+      "id": "media_play",
+      "file": "media_play.mp3",
+      "hi": "गाना चला रही हूं।",
+      "roman": "gaana chala rahi hoon",
+      "category": "media",
+      "triggers": [
+        "play music",
+        "play song"
+      ],
+      "hi_minimax": "गाना चला रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "media_video",
+      "file": "media_video.mp3",
+      "hi": "वीडियो चला रही हूं।",
+      "roman": "video chala rahi hoon",
+      "category": "media",
+      "triggers": [
+        "play video"
+      ],
+      "hi_minimax": "वीडियो चला रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "media_pause",
+      "file": "media_pause.mp3",
+      "hi": "पॉज़ कर दिया है।",
+      "roman": "pause kar diya hai",
+      "category": "media",
+      "triggers": [
+        "pause"
+      ],
+      "hi_minimax": "पॉज़ कर दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "media_resume",
+      "file": "media_resume.mp3",
+      "hi": "फिर से चला दिया है।",
+      "roman": "phir se chala diya hai",
+      "category": "media",
+      "triggers": [
+        "resume"
+      ],
+      "hi_minimax": "फिर से चला दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "media_stop",
+      "file": "media_stop.mp3",
+      "hi": "गाना रोक दिया है।",
+      "roman": "gaana rok diya hai",
+      "category": "media",
+      "triggers": [
+        "stop music"
+      ],
+      "hi_minimax": "गाना रोक दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "media_next",
+      "file": "media_next.mp3",
+      "hi": "अगला गाना चला दिया है।",
+      "roman": "agla gaana chala diya hai",
+      "category": "media",
+      "triggers": [
+        "next song"
+      ],
+      "hi_minimax": "अगला गाना चला दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "media_prev",
+      "file": "media_prev.mp3",
+      "hi": "पिछला गाना चला दिया है।",
+      "roman": "pichhla gaana chala diya hai",
+      "category": "media",
+      "triggers": [
+        "previous song"
+      ],
+      "hi_minimax": "पिछला गाना चला दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "vol_up",
+      "file": "vol_up.mp3",
+      "hi": "वॉल्यूम बढ़ा दिया है।",
+      "roman": "volume badha diya hai",
+      "category": "media",
+      "triggers": [
+        "volume up",
+        "turned volume up"
+      ],
+      "hi_minimax": "वॉल्यूम बढ़ा दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "vol_down",
+      "file": "vol_down.mp3",
+      "hi": "वॉल्यूम कम कर दिया है।",
+      "roman": "volume kam kar diya hai",
+      "category": "media",
+      "triggers": [
+        "volume down",
+        "turned volume down"
+      ],
+      "hi_minimax": "वॉल्यूम कम कर दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "vol_mute",
+      "file": "vol_mute.mp3",
+      "hi": "आवाज़ म्यूट कर दी है।",
+      "roman": "aawaz mute kar di hai",
+      "category": "media",
+      "triggers": [
+        "mute",
+        "muted audio",
+        "system muted"
+      ],
+      "hi_minimax": "आवाज़ म्यूट कर दी है।",
+      "has_tag": false
+    },
+    {
+      "id": "vol_unmute",
+      "file": "vol_unmute.mp3",
+      "hi": "आवाज़ वापस ऑन कर दी है।",
+      "roman": "aawaz wapas on kar di hai",
+      "category": "media",
+      "triggers": [
+        "unmute",
+        "unmuted audio",
+        "system unmuted"
+      ],
+      "hi_minimax": "आवाज़ वापस ऑन कर दी है।",
+      "has_tag": false
+    },
+    {
+      "id": "vol_max",
+      "file": "vol_max.mp3",
+      "hi": "वॉल्यूम फुल कर दिया है।",
+      "roman": "volume full kar diya hai",
+      "category": "media",
+      "triggers": [
+        "max volume"
+      ],
+      "hi_minimax": "वॉल्यूम फुल कर दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "screenshot_ok",
+      "file": "screenshot_ok.mp3",
+      "hi": "स्क्रीनशॉट सेव कर लिया है।",
+      "roman": "screenshot save kar liya hai",
+      "category": "media",
+      "triggers": [
+        "screenshot",
+        "saved screenshot",
+        "screenshot saved"
+      ],
+      "hi_minimax": "स्क्रीनशॉट सेव कर लिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "sys_lock",
+      "file": "sys_lock.mp3",
+      "hi": "कंप्यूटर लॉक कर रही हूं।",
+      "roman": "computer lock kar rahi hoon",
+      "category": "system",
+      "triggers": [
+        "lock pc"
+      ],
+      "hi_minimax": "कंप्यूटर लॉक कर रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "sys_sleep",
+      "file": "sys_sleep.mp3",
+      "hi": "कंप्यूटर को स्लीप मोड में डाल रही हूं।",
+      "roman": "computer ko sleep mode mein daal rahi hoon",
+      "category": "system",
+      "triggers": [
+        "sleep pc"
+      ],
+      "hi_minimax": "कंप्यूटर को स्लीप मोड में डाल रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "sys_shutdown_now",
+      "file": "sys_shutdown_now.mp3",
+      "hi": "ठीक है, कंप्यूटर शटडाउन हो रहा है। बाय!",
+      "roman": "theek hai computer shutdown ho raha hai bye",
+      "category": "system",
+      "triggers": [
+        "shutdown"
+      ],
+      "hi_minimax": "ठीक है, कंप्यूटर शटडाउन हो रहा है। बाय!",
+      "has_tag": false
+    },
+    {
+      "id": "sys_shutdown_soon",
+      "file": "sys_shutdown_soon.mp3",
+      "hi": "ठीक है, आपका कंप्यूटर तय समय पर शटडाउन हो जाएगा।",
+      "roman": "theek hai aapka computer tay samay par shutdown ho jayega",
+      "category": "system",
+      "triggers": [
+        "scheduled shutdown"
+      ],
+      "hi_minimax": "ठीक है, आपका कंप्यूटर तय समय पर शटडाउन हो जाएगा।",
+      "has_tag": false
+    },
+    {
+      "id": "sys_shutdown_cancel",
+      "file": "sys_shutdown_cancel.mp3",
+      "hi": "शटडाउन कैंसिल कर दिया है।",
+      "roman": "shutdown cancel kar diya hai",
+      "category": "system",
+      "triggers": [
+        "cancel shutdown"
+      ],
+      "hi_minimax": "शटडाउन कैंसिल कर दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "sys_restart",
+      "file": "sys_restart.mp3",
+      "hi": "कंप्यूटर रीस्टार्ट कर रही हूं।",
+      "roman": "computer restart kar rahi hoon",
+      "category": "system",
+      "triggers": [
+        "restart"
+      ],
+      "hi_minimax": "कंप्यूटर रीस्टार्ट कर रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "sys_battery_low",
+      "file": "sys_battery_low.mp3",
+      "hi": "बैटरी कम है, कृपया चार्जर लगा लीजिए।",
+      "roman": "battery kam hai kripya charger laga lijiye",
+      "category": "system",
+      "triggers": [
+        "low battery"
+      ],
+      "hi_minimax": "बैटरी कम है, कृपया चार्जर लगा लीजिए।",
+      "has_tag": false
+    },
+    {
+      "id": "sys_info",
+      "file": "sys_info.mp3",
+      "hi": "सिस्टम की जानकारी दिखा रही हूं।",
+      "roman": "system ki jankari dikha rahi hoon",
+      "category": "system",
+      "triggers": [
+        "system info"
+      ],
+      "hi_minimax": "सिस्टम की जानकारी दिखा रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "sys_wifi_check",
+      "file": "sys_wifi_check.mp3",
+      "hi": "इंटरनेट कनेक्शन चेक कर रही हूं।",
+      "roman": "internet connection check kar rahi hoon",
+      "category": "system",
+      "triggers": [
+        "check wifi"
+      ],
+      "hi_minimax": "इंटरनेट कनेक्शन चेक कर रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "sys_no_net",
+      "file": "sys_no_net.mp3",
+      "hi": "इंटरनेट काम नहीं कर रहा है, एक बार वाईफाई चेक कीजिए।",
+      "roman": "internet kaam nahi kar raha hai ek baar wifi check kijiye",
+      "category": "system",
+      "triggers": [
+        "offline"
+      ],
+      "hi_minimax": "इंटरनेट काम नहीं कर रहा है, एक बार वाईफाई चेक कीजिए।",
+      "has_tag": false
+    },
+    {
+      "id": "sys_error",
+      "file": "sys_error.mp3",
+      "hi": "कुछ दिक्कत आ गई, कृपया फिर से कोशिश कीजिए।",
+      "roman": "kuch dikkat aa gayi kripya phir se koshish kijiye",
+      "category": "system",
+      "triggers": [
+        "error"
+      ],
+      "hi_minimax": "कुछ दिक्कत आ गई, कृपया फिर से कोशिश कीजिए।",
+      "has_tag": false
+    },
+    {
+      "id": "sched_set",
+      "file": "sched_set.mp3",
+      "hi": "ठीक है, मैंने आपका रिमाइंडर सेट कर दिया है।",
+      "roman": "theek hai maine aapka reminder set kar diya hai",
+      "category": "schedule",
+      "triggers": [
+        "reminder set",
+        "scheduled"
+      ],
+      "hi_minimax": "ठीक है, मैंने आपका रिमाइंडर सेट कर दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "sched_timer_set",
+      "file": "sched_timer_set.mp3",
+      "hi": "टाइमर शुरू कर दिया है।",
+      "roman": "timer shuru kar diya hai",
+      "category": "schedule",
+      "triggers": [
+        "timer set"
+      ],
+      "hi_minimax": "टाइमर शुरू कर दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "sched_alarm_set",
+      "file": "sched_alarm_set.mp3",
+      "hi": "अलार्म लगा दिया है।",
+      "roman": "alarm laga diya hai",
+      "category": "schedule",
+      "triggers": [
+        "alarm set"
+      ],
+      "hi_minimax": "अलार्म लगा दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "sched_done",
+      "file": "sched_done.mp3",
+      "hi": "आपका रिमाइंडर आ गया है! याद दिला रही हूं।",
+      "roman": "aapka reminder aa gaya hai yaad dila rahi hoon",
+      "category": "schedule",
+      "triggers": [
+        "reminder alert"
+      ],
+      "hi_minimax": "आपका रिमाइंडर आ गया है! याद दिला रही हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "sched_timer_up",
+      "file": "sched_timer_up.mp3",
+      "hi": "टाइम पूरा हो गया!",
+      "roman": "time poora ho gaya",
+      "category": "schedule",
+      "triggers": [
+        "timer done"
+      ],
+      "hi_minimax": "टाइम पूरा हो गया!",
+      "has_tag": false
+    },
+    {
+      "id": "sched_cancelled",
+      "file": "sched_cancelled.mp3",
+      "hi": "यह टास्क कैंसिल कर दिया है।",
+      "roman": "yeh task cancel kar diya hai",
+      "category": "schedule",
+      "triggers": [
+        "cancel reminder"
+      ],
+      "hi_minimax": "यह टास्क कैंसिल कर दिया है।",
+      "has_tag": false
+    },
+    {
+      "id": "sched_empty",
+      "file": "sched_empty.mp3",
+      "hi": "अभी कोई रिमाइंडर सेट नहीं है।",
+      "roman": "abhi koi reminder set nahi hai",
+      "category": "schedule",
+      "triggers": [
+        "no reminders"
+      ],
+      "hi_minimax": "अभी कोई रिमाइंडर सेट नहीं है।",
+      "has_tag": false
+    },
+    {
+      "id": "mem_saved",
+      "file": "mem_saved.mp3",
+      "hi": "जी, मैंने यह बात याद रख ली है।",
+      "roman": "ji maine yeh baat yaad rakh li hai",
+      "category": "memory",
+      "triggers": [
+        "remembered",
+        "ill remember"
+      ],
+      "hi_minimax": "जी, मैंने यह बात याद रख ली है।",
+      "has_tag": false
+    },
+    {
+      "id": "mem_deleted",
+      "file": "mem_deleted.mp3",
+      "hi": "ठीक है, मैं यह बात भूल गई।",
+      "roman": "theek hai main yeh baat bhool gayi",
+      "category": "memory",
+      "triggers": [
+        "forgotten",
+        "forgot memor"
+      ],
+      "hi_minimax": "ठीक है, मैं यह बात भूल गई।",
+      "has_tag": false
+    },
+    {
+      "id": "mem_empty",
+      "file": "mem_empty.mp3",
+      "hi": "अभी मेरी मेमोरी में कुछ सेव नहीं है।",
+      "roman": "abhi meri memory mein kuch save nahi hai",
+      "category": "memory",
+      "triggers": [
+        "no memories",
+        "no saved memories"
+      ],
+      "hi_minimax": "अभी मेरी मेमोरी में कुछ सेव नहीं है।",
+      "has_tag": false
+    },
+    {
+      "id": "mem_recall",
+      "file": "mem_recall.mp3",
+      "hi": "मुझे याद है आपने यह बताया था।",
+      "roman": "mujhe yaad hai aapne yeh bataya tha",
+      "category": "memory",
+      "triggers": [
+        "recall"
+      ],
+      "hi_minimax": "मुझे याद है आपने यह बताया था।",
+      "has_tag": false
+    },
+    {
+      "id": "name_lucky",
+      "file": "name_lucky.mp3",
+      "hi": "जी, आपका नाम लकी है, मुझे अच्छे से याद है।",
+      "roman": "ji aapka naam lucky hai mujhe acche se yaad hai",
+      "category": "memory",
+      "triggers": [
+        "my name"
+      ],
+      "hi_minimax": "जी, आपका नाम लकी है, मुझे अच्छे से याद है।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_yes",
+      "file": "chat_yes.mp3",
+      "hi": "हां, बिल्कुल!",
+      "roman": "haan bilkul",
+      "category": "chat",
+      "triggers": [
+        "yes"
+      ],
+      "hi_minimax": "हां, बिल्कुल!",
+      "has_tag": false
+    },
+    {
+      "id": "chat_no",
+      "file": "chat_no.mp3",
+      "hi": "नहीं, अभी नहीं।",
+      "roman": "nahi abhi nahi",
+      "category": "chat",
+      "triggers": [
+        "no"
+      ],
+      "hi_minimax": "नहीं, अभी नहीं।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_sure",
+      "file": "chat_sure.mp3",
+      "hi": "ज़रूर, क्यों नहीं!",
+      "roman": "zaroor kyun nahi",
+      "category": "chat",
+      "triggers": [
+        "sure"
+      ],
+      "hi_minimax": "ज़रूर, क्यों नहीं!",
+      "has_tag": false
+    },
+    {
+      "id": "chat_maybe",
+      "file": "chat_maybe.mp3",
+      "hi": "शायद, पक्का नहीं कह सकती।",
+      "roman": "shayad pakka nahi keh sakti",
+      "category": "chat",
+      "triggers": [
+        "maybe"
+      ],
+      "hi_minimax": "शायद, पक्का नहीं कह सकती।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_great",
+      "file": "chat_great.mp3",
+      "hi": "वाह, यह तो बहुत अच्छी बात है!",
+      "roman": "waah yeh to bahut acchi baat hai",
+      "category": "chat",
+      "triggers": [
+        "awesome",
+        "great"
+      ],
+      "hi_minimax": "वाह, यह तो बहुत अच्छी बात है!",
+      "has_tag": false
+    },
+    {
+      "id": "chat_nice",
+      "file": "chat_nice.mp3",
+      "hi": "अरे वाह, मज़ा आ गया!",
+      "roman": "arrey waah maza aa gaya",
+      "category": "chat",
+      "triggers": [
+        "nice"
+      ],
+      "hi_minimax": "अरे वाह, मज़ा आ गया!",
+      "has_tag": false
+    },
+    {
+      "id": "chat_congrats",
+      "file": "chat_congrats.mp3",
+      "hi": "बहुत बहुत बधाई हो!",
+      "roman": "bahut bahut badhai ho",
+      "category": "chat",
+      "triggers": [
+        "congrats"
+      ],
+      "hi_minimax": "बहुत बहुत बधाई हो!",
+      "has_tag": false
+    },
+    {
+      "id": "chat_good_luck",
+      "file": "chat_good_luck.mp3",
+      "hi": "ऑल द बेस्ट! सब अच्छा होगा।",
+      "roman": "all the best sab accha hoga",
+      "category": "chat",
+      "triggers": [
+        "good luck"
+      ],
+      "hi_minimax": "ऑल द बेस्ट! सब अच्छा होगा।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_dont_worry",
+      "file": "chat_dont_worry.mp3",
+      "hi": "चिंता मत कीजिए, सब ठीक हो जाएगा।",
+      "roman": "chinta mat kijiye sab theek ho jayega",
+      "category": "chat",
+      "triggers": [
+        "dont worry"
+      ],
+      "hi_minimax": "चिंता मत कीजिए, सब ठीक हो जाएगा।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_bored",
+      "file": "chat_bored.mp3",
+      "hi": "बोर हो रहे हो? चलो कोई अच्छा गाना सुनते हैं।",
+      "roman": "bor ho rahe ho chalo koi accha gaana sunte hain",
+      "category": "chat",
+      "triggers": [
+        "bored"
+      ],
+      "hi_minimax": "बोर हो रहे हो? चलो कोई अच्छा गाना सुनते हैं।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_sad",
+      "file": "chat_sad.mp3",
+      "hi": "उदास मत होइए, मैं आपके साथ हूं ना।",
+      "roman": "udas mat hoiye main aapke saath hoon na",
+      "category": "chat",
+      "triggers": [
+        "sad"
+      ],
+      "hi_minimax": "उदास मत होइए, मैं आपके साथ हूं ना।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_tired",
+      "file": "chat_tired.mp3",
+      "hi": "लगता है आप थक गए हैं, थोड़ा आराम कर लीजिए।",
+      "roman": "lagta hai aap thak gaye hain thoda aaram kar lijiye",
+      "category": "chat",
+      "triggers": [
+        "tired"
+      ],
+      "hi_minimax": "(sighs) लगता है आप थक गए हैं, थोड़ा आराम कर लीजिए।",
+      "has_tag": true
+    },
+    {
+      "id": "chat_happy",
+      "file": "chat_happy.mp3",
+      "hi": "आपको खुश देखकर मुझे भी बहुत अच्छा लगा।",
+      "roman": "aapko khush dekhkar mujhe bhi bahut accha laga",
+      "category": "chat",
+      "triggers": [
+        "happy"
+      ],
+      "hi_minimax": "आपको खुश देखकर मुझे भी बहुत अच्छा लगा।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_hungry",
+      "file": "chat_hungry.mp3",
+      "hi": "भूख लगी है? कुछ गरमा गरम खा लीजिए।",
+      "roman": "bhookh lagi hai kuch garma garam kha lijiye",
+      "category": "chat",
+      "triggers": [
+        "hungry"
+      ],
+      "hi_minimax": "भूख लगी है? कुछ गरमा गरम खा लीजिए।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_joke_intro",
+      "file": "chat_joke_intro.mp3",
+      "hi": "चलो एक मज़ेदार बात बताती हूं।",
+      "roman": "chalo ek mazedaar baat batati hoon",
+      "category": "chat",
+      "triggers": [
+        "joke"
+      ],
+      "hi_minimax": "(chuckle) चलो एक मज़ेदार बात बताती हूं।",
+      "has_tag": true
+    },
+    {
+      "id": "chat_help",
+      "file": "chat_help.mp3",
+      "hi": "मैं ऐप्स खोल सकती हूं, गाने चला सकती हूं, रिमाइंडर लगा सकती हूं और आपके सवालों के जवाब दे सकती हूं।",
+      "roman": "main apps khol sakti hoon gaane chala sakti hoon reminder laga sakti hoon",
+      "category": "chat",
+      "triggers": [
+        "help",
+        "what can you do"
+      ],
+      "hi_minimax": "मैं ऐप्स खोल सकती हूं, गाने चला सकती हूं, रिमाइंडर लगा सकती हूं और आपके सवालों के जवाब दे सकती हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_who_made",
+      "file": "chat_who_made.mp3",
+      "hi": "मैं आपकी पर्सनल असिस्टेंट सीकू हूं, हमेशा आपकी मदद के लिए।",
+      "roman": "main aapki personal assistant siku hoon",
+      "category": "chat",
+      "triggers": [
+        "about siku"
+      ],
+      "hi_minimax": "मैं आपकी पर्सनल असिस्टेंट सीकू हूं, हमेशा आपकी मदद के लिए।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_love_reply",
+      "file": "chat_love_reply.mp3",
+      "hi": "अरे, आप भी बहुत अच्छे हो! शुक्रिया।",
+      "roman": "arrey aap bhi bahut acche ho shukriya",
+      "category": "chat",
+      "triggers": [
+        "cute",
+        "nice siku"
+      ],
+      "hi_minimax": "(chuckle) अरे, आप भी बहुत अच्छे हो! शुक्रिया।",
+      "has_tag": true
+    },
+    {
+      "id": "chat_funny",
+      "file": "chat_funny.mp3",
+      "hi": "हाहा, यह तो सच में मज़ेदार था!",
+      "roman": "haha yeh to sach mein mazedaar tha",
+      "category": "chat",
+      "triggers": [
+        "funny"
+      ],
+      "hi_minimax": "(laughs) हाहा, यह तो सच में मज़ेदार था!",
+      "has_tag": true
+    },
+    {
+      "id": "chat_promise",
+      "file": "chat_promise.mp3",
+      "hi": "पक्का! मुझ पर भरोसा रखिए।",
+      "roman": "pakka mujh par bharosa rakhiye",
+      "category": "chat",
+      "triggers": [
+        "promise"
+      ],
+      "hi_minimax": "पक्का! मुझ पर भरोसा रखिए।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_understand",
+      "file": "chat_understand.mp3",
+      "hi": "हां, मैं आपकी बात पूरी तरह समझ गई।",
+      "roman": "haan main aapki baat poori tarah samajh gayi",
+      "category": "chat",
+      "triggers": [
+        "i understand"
+      ],
+      "hi_minimax": "हां, मैं आपकी बात पूरी तरह समझ गई।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_explain_more",
+      "file": "chat_explain_more.mp3",
+      "hi": "क्या आप थोड़ा और बता सकते हैं?",
+      "roman": "kya aap thoda aur bata sakte hain",
+      "category": "chat",
+      "triggers": [
+        "tell more"
+      ],
+      "hi_minimax": "क्या आप थोड़ा और बता सकते हैं?",
+      "has_tag": false
+    },
+    {
+      "id": "chat_dont_know",
+      "file": "chat_dont_know.mp3",
+      "hi": "माफ कीजिए, मुझे इसका सही जवाब अभी नहीं पता।",
+      "roman": "maaf kijiye mujhe iska sahi jawaab abhi nahi pata",
+      "category": "chat",
+      "triggers": [
+        "dont know"
+      ],
+      "hi_minimax": "माफ कीजिए, मुझे इसका सही जवाब अभी नहीं पता।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_good_question",
+      "file": "chat_good_question.mp3",
+      "hi": "यह बहुत अच्छा सवाल है!",
+      "roman": "yeh bahut accha sawaal hai",
+      "category": "chat",
+      "triggers": [
+        "good question"
+      ],
+      "hi_minimax": "यह बहुत अच्छा सवाल है!",
+      "has_tag": false
+    },
+    {
+      "id": "chat_battery_ok",
+      "file": "chat_battery_ok.mp3",
+      "hi": "बैटरी ठीक है, आप आराम से काम कर सकते हैं।",
+      "roman": "battery theek hai aap aaram se kaam kar sakte hain",
+      "category": "chat",
+      "triggers": [
+        "battery ok"
+      ],
+      "hi_minimax": "बैटरी ठीक है, आप आराम से काम कर सकते हैं।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_take_care",
+      "file": "chat_take_care.mp3",
+      "hi": "अपना ध्यान रखना, ठीक है?",
+      "roman": "apna dhyan rakhna theek hai",
+      "category": "chat",
+      "triggers": [
+        "take care"
+      ],
+      "hi_minimax": "अपना ध्यान रखना, ठीक है?",
+      "has_tag": false
+    },
+    {
+      "id": "chat_always_here",
+      "file": "chat_always_here.mp3",
+      "hi": "मैं हमेशा यहीं हूं, जब मन करे बात कर लेना।",
+      "roman": "main hamesha yahin hoon jab man kare baat kar lena",
+      "category": "chat",
+      "triggers": [
+        "always here"
+      ],
+      "hi_minimax": "मैं हमेशा यहीं हूं, जब मन करे बात कर लेना।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_night_work",
+      "file": "chat_night_work.mp3",
+      "hi": "इतनी देर तक काम? थोड़ा सो भी लिया करो।",
+      "roman": "itni der tak kaam thoda so bhi liya karo",
+      "category": "chat",
+      "triggers": [
+        "late night work"
+      ],
+      "hi_minimax": "(sighs) इतनी देर तक काम? थोड़ा सो भी लिया करो।",
+      "has_tag": true
+    },
+    {
+      "id": "chat_weather",
+      "file": "chat_weather.mp3",
+      "hi": "मौसम कैसा भी हो, अपना ख्याल रखना।",
+      "roman": "mausam kaisa bhi ho apna khayal rakhna",
+      "category": "chat",
+      "triggers": [
+        "weather"
+      ],
+      "hi_minimax": "मौसम कैसा भी हो, अपना ख्याल रखना।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_study",
+      "file": "chat_study.mp3",
+      "hi": "पढ़ाई पर ध्यान दीजिए, मैं कोई भी सवाल समझाने में मदद कर सकती हूं।",
+      "roman": "padhai par dhyan dijiye",
+      "category": "chat",
+      "triggers": [
+        "study"
+      ],
+      "hi_minimax": "पढ़ाई पर ध्यान दीजिए, मैं कोई भी सवाल समझाने में मदद कर सकती हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_coding",
+      "file": "chat_coding.mp3",
+      "hi": "कोडिंग में कोई दिक्कत आए तो मुझे बता देना।",
+      "roman": "coding mein koi dikkat aaye to mujhe bata dena",
+      "category": "chat",
+      "triggers": [
+        "coding"
+      ],
+      "hi_minimax": "कोडिंग में कोई दिक्कत आए तो मुझे बता देना।",
+      "has_tag": false
+    },
+    {
+      "id": "chat_music_vibe",
+      "file": "chat_music_vibe.mp3",
+      "hi": "म्यूज़िक के साथ काम करना अच्छा लगता है ना?",
+      "roman": "music ke saath kaam karna accha lagta hai na",
+      "category": "chat",
+      "triggers": [
+        "music vibe"
+      ],
+      "hi_minimax": "म्यूज़िक के साथ काम करना अच्छा लगता है ना?",
+      "has_tag": false
+    },
+    {
+      "id": "chat_welcome_day",
+      "file": "chat_welcome_day.mp3",
+      "hi": "चलिए, आज का काम शुरू करते हैं!",
+      "roman": "chaliye aaj ka kaam shuru karte hain",
+      "category": "chat",
+      "triggers": [
+        "start day"
+      ],
+      "hi_minimax": "चलिए, आज का काम शुरू करते हैं!",
+      "has_tag": false
+    },
+    {
+      "id": "chat_finished_day",
+      "file": "chat_finished_day.mp3",
+      "hi": "आज का काम बढ़िया रहा! अब थोड़ा रिलैक्स कीजिए।",
+      "roman": "aaj ka kaam badhiya raha ab thoda relax kijiye",
+      "category": "chat",
+      "triggers": [
+        "end day"
+      ],
+      "hi_minimax": "आज का काम बढ़िया रहा! अब थोड़ा रिलैक्स कीजिए।",
+      "has_tag": false
+    },
+    {
+      "id": "react_oh",
+      "file": "react_oh.mp3",
+      "hi": "ओह, अच्छा!",
+      "roman": "oh achha",
+      "category": "reactions",
+      "triggers": [
+        "oh"
+      ],
+      "hi_minimax": "ओह, अच्छा!",
+      "has_tag": false
+    },
+    {
+      "id": "react_hmm",
+      "file": "react_hmm.mp3",
+      "hi": "हम्म, ठीक है।",
+      "roman": "hmm theek hai",
+      "category": "reactions",
+      "triggers": [
+        "hmm"
+      ],
+      "hi_minimax": "(emm) हम्म, ठीक है।",
+      "has_tag": true
+    },
+    {
+      "id": "react_wait",
+      "file": "react_wait.mp3",
+      "hi": "बस एक मिनट!",
+      "roman": "bas ek minute",
+      "category": "reactions",
+      "triggers": [
+        "wait"
+      ],
+      "hi_minimax": "बस एक मिनट!",
+      "has_tag": false
+    },
+    {
+      "id": "react_ready",
+      "file": "react_ready.mp3",
+      "hi": "जी, तैयार हूं!",
+      "roman": "ji taiyar hoon",
+      "category": "reactions",
+      "triggers": [
+        "ready"
+      ],
+      "hi_minimax": "जी, तैयार हूं!",
+      "has_tag": false
+    },
+    {
+      "id": "react_right",
+      "file": "react_right.mp3",
+      "hi": "बिल्कुल सही!",
+      "roman": "bilkul sahi",
+      "category": "reactions",
+      "triggers": [
+        "right"
+      ],
+      "hi_minimax": "बिल्कुल सही!",
+      "has_tag": false
+    },
+    {
+      "id": "react_wrong",
+      "file": "react_wrong.mp3",
+      "hi": "नहीं, यह थोड़ा गलत है।",
+      "roman": "nahi yeh thoda galat hai",
+      "category": "reactions",
+      "triggers": [
+        "wrong"
+      ],
+      "hi_minimax": "नहीं, यह थोड़ा गलत है।",
+      "has_tag": false
+    },
+    {
+      "id": "react_try_again",
+      "file": "react_try_again.mp3",
+      "hi": "एक बार फिर से कोशिश करते हैं।",
+      "roman": "ek baar phir se koshish karte hain",
+      "category": "reactions",
+      "triggers": [
+        "try again"
+      ],
+      "hi_minimax": "एक बार फिर से कोशिश करते हैं।",
+      "has_tag": false
+    },
+    {
+      "id": "react_almost",
+      "file": "react_almost.mp3",
+      "hi": "बस हो ही गया!",
+      "roman": "bas ho hi gaya",
+      "category": "reactions",
+      "triggers": [
+        "almost"
+      ],
+      "hi_minimax": "बस हो ही गया!",
+      "has_tag": false
+    },
+    {
+      "id": "react_check_this",
+      "file": "react_check_this.mp3",
+      "hi": "यह देखिए, मैंने ढूंढ लिया।",
+      "roman": "yeh dekhiye maine dhoondh liya",
+      "category": "reactions",
+      "triggers": [
+        "found it"
+      ],
+      "hi_minimax": "यह देखिए, मैंने ढूंढ लिया।",
+      "has_tag": false
+    },
+    {
+      "id": "react_not_found",
+      "file": "react_not_found.mp3",
+      "hi": "माफ कीजिए, मुझे यह नहीं मिला।",
+      "roman": "maaf kijiye mujhe yeh nahi mila",
+      "category": "reactions",
+      "triggers": [
+        "not found"
+      ],
+      "hi_minimax": "माफ कीजिए, मुझे यह नहीं मिला।",
+      "has_tag": false
+    },
+    {
+      "id": "react_sure_wait",
+      "file": "react_sure_wait.mp3",
+      "hi": "जी, अभी बताती हूं।",
+      "roman": "ji abhi batati hoon",
+      "category": "reactions",
+      "triggers": [
+        "telling now"
+      ],
+      "hi_minimax": "जी, अभी बताती हूं।",
+      "has_tag": false
+    },
+    {
+      "id": "react_understood",
+      "file": "react_understood.mp3",
+      "hi": "जी, ध्यान रहेगा।",
+      "roman": "ji dhyan rahega",
+      "category": "reactions",
+      "triggers": [
+        "noted"
+      ],
+      "hi_minimax": "जी, ध्यान रहेगा।",
+      "has_tag": false
+    },
+    {
+      "id": "react_no_problem",
+      "file": "react_no_problem.mp3",
+      "hi": "कोई दिक्कत नहीं!",
+      "roman": "koi dikkat nahi",
+      "category": "reactions",
+      "triggers": [
+        "no problem"
+      ],
+      "hi_minimax": "कोई दिक्कत नहीं!",
+      "has_tag": false
+    },
+    {
+      "id": "react_good_idea",
+      "file": "react_good_idea.mp3",
+      "hi": "अरे वाह, यह तो बढ़िया आइडिया है!",
+      "roman": "arrey waah yeh to badhiya idea hai",
+      "category": "reactions",
+      "triggers": [
+        "good idea"
+      ],
+      "hi_minimax": "अरे वाह, यह तो बढ़िया आइडिया है!",
+      "has_tag": false
+    },
+    {
+      "id": "react_come_on",
+      "file": "react_come_on.mp3",
+      "hi": "चलिए शुरू करते हैं!",
+      "roman": "chaliye shuru karte hain",
+      "category": "reactions",
+      "triggers": [
+        "lets go"
+      ],
+      "hi_minimax": "चलिए शुरू करते हैं!",
+      "has_tag": false
+    }
+  ]
+}

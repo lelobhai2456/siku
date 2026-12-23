@@ -16,13 +16,17 @@ namespace zephyr::voice {
 
 namespace {
 
-std::wstring find_whisper_script() {
+std::wstring get_exe_dir() {
     wchar_t exe[MAX_PATH]{};
     GetModuleFileNameW(nullptr, exe, MAX_PATH);
     std::wstring dir(exe);
     size_t pos = dir.find_last_of(L"\\/");
     if (pos != std::wstring::npos) dir.resize(pos);
+    return dir;
+}
 
+std::wstring find_whisper_script() {
+    std::wstring dir = get_exe_dir();
     std::wstring candidates[] = {
         dir + L"\\tools\\whisper_stt.py",
         dir + L"\\..\\tools\\whisper_stt.py",
@@ -32,6 +36,52 @@ std::wstring find_whisper_script() {
         if (GetFileAttributesW(c.c_str()) != INVALID_FILE_ATTRIBUTES) return c;
     }
     return {};
+}
+
+std::wstring find_hindi_phrases_json() {
+    std::wstring dir = get_exe_dir();
+    std::wstring candidates[] = {
+        dir + L"\\assets\\hindi_phrases.json",
+        dir + L"\\..\\assets\\hindi_phrases.json",
+        L"D:\\idk\\assets\\hindi_phrases.json"
+    };
+    for (const auto& c : candidates) {
+        if (GetFileAttributesW(c.c_str()) != INVALID_FILE_ATTRIBUTES) return c;
+    }
+    return {};
+}
+
+std::wstring find_hindi_audio_dir() {
+    std::wstring dir = get_exe_dir();
+    std::wstring candidates[] = {
+        dir + L"\\voices\\siku_hindi",
+        dir + L"\\local_ai\\voices\\siku_hindi",
+        dir + L"\\..\\local_ai\\voices\\siku_hindi",
+        L"D:\\idk\\local_ai\\voices\\siku_hindi"
+    };
+    for (const auto& c : candidates) {
+        DWORD attr = GetFileAttributesW(c.c_str());
+        if (attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY)) return c;
+    }
+    return {};
+}
+
+bool read_utf8_file(const std::wstring& path, std::string& out) {
+    out.clear();
+    HANDLE hf = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (hf == INVALID_HANDLE_VALUE) return false;
+    DWORD sz = GetFileSize(hf, nullptr);
+    if (sz == INVALID_FILE_SIZE || sz == 0 || sz > 4 * 1024 * 1024) {
+        CloseHandle(hf);
+        return false;
+    }
+    out.resize(sz);
+    DWORD rd = 0;
+    BOOL ok = ReadFile(hf, out.data(), sz, &rd, nullptr);
+    CloseHandle(hf);
+    if (!ok) return false;
+    out.resize(rd);
+    return true;
 }
 
 // Pick the real hardware microphone (skip Stereo Mix & VB-Audio Virtual Cable!)
@@ -121,7 +171,184 @@ bool read_pipe_line(HANDLE hPipe, std::string& line_out, DWORD timeout_ms) {
     return false;
 }
 
+ISpVoice* create_sapi_voice_with_pref(bool prefer_hindi) {
+    ISpVoice* v = nullptr;
+    HRESULT hr = CoCreateInstance(CLSID_SpVoice, nullptr, CLSCTX_ALL, IID_ISpVoice, reinterpret_cast<void**>(&v));
+    if (FAILED(hr) || !v) return nullptr;
+
+    ISpObjectTokenCategory* cat = nullptr;
+    if (SUCCEEDED(CoCreateInstance(CLSID_SpObjectTokenCategory, nullptr, CLSCTX_ALL,
+                                   IID_ISpObjectTokenCategory, reinterpret_cast<void**>(&cat))) && cat) {
+        if (SUCCEEDED(cat->SetId(SPCAT_VOICES, FALSE))) {
+            IEnumSpObjectTokens* en = nullptr;
+            if (SUCCEEDED(cat->EnumTokens(nullptr, nullptr, &en)) && en) {
+                ULONG count = 0;
+                en->GetCount(&count);
+                ISpObjectToken* best = nullptr;
+                int best_rank = 999;
+                for (ULONG i = 0; i < count; ++i) {
+                    ISpObjectToken* tok = nullptr;
+                    if (en->Next(1, &tok, nullptr) != S_OK || !tok) break;
+                    wchar_t* desc = nullptr;
+                    int rank = 999;
+                    if (SUCCEEDED(tok->GetStringValue(nullptr, &desc)) && desc) {
+                        std::wstring name(desc);
+                        CoTaskMemFree(desc);
+                        bool is_online = (name.find(L"Online") != std::wstring::npos);
+                        if (prefer_hindi) {
+                            if (name.find(L"Swara") != std::wstring::npos)             rank = 0;
+                            else if (name.find(L"Kalpana") != std::wstring::npos)      rank = 1;
+                            else if (name.find(L"AvaMultilingual") != std::wstring::npos) rank = 2;
+                            else if (name.find(L"EmmaMultilingual") != std::wstring::npos) rank = 3;
+                            else if (name.find(L"Madhur") != std::wstring::npos)       rank = 4;
+                            else if (name.find(L"Hemant") != std::wstring::npos)       rank = 5;
+                            else if (name.find(L"Sonia") != std::wstring::npos)        rank = 10;
+                        } else {
+                            if (name.find(L"Microsoft Sonia") != std::wstring::npos && !is_online) rank = 0;
+                            else if (name.find(L"Sonia") != std::wstring::npos && !is_online)      rank = 1;
+                            else if (name.find(L"Microsoft Aria") != std::wstring::npos && !is_online) rank = 2;
+                            else if (name.find(L"Microsoft Ava") != std::wstring::npos && !is_online)  rank = 3;
+                            else if (name.find(L"Sonia") != std::wstring::npos)                    rank = 4;
+                            else if (name.find(L"Zira") != std::wstring::npos)                     rank = 5;
+                        }
+                    }
+                    if (rank < best_rank) { if (best) best->Release(); best = tok; best_rank = rank; }
+                    else tok->Release();
+                }
+                if (best) { v->SetVoice(best); best->Release(); }
+                en->Release();
+            }
+        }
+        cat->Release();
+    }
+    v->SetRate(0);
+    return v;
+}
+
 } // namespace
+
+bool contains_devanagari(std::string_view utf8) {
+    size_t i = 0;
+    while (i < utf8.size()) {
+        unsigned char c = static_cast<unsigned char>(utf8[i]);
+        if (c < 0x80) { ++i; continue; }
+        // Devanagari block U+0900..U+097F encodes in UTF-8 as E0 A4 80 .. E0 A5 BF
+        if (c == 0xE0 && i + 2 < utf8.size()) {
+            unsigned char b1 = static_cast<unsigned char>(utf8[i + 1]);
+            unsigned char b2 = static_cast<unsigned char>(utf8[i + 2]);
+            if ((b1 == 0xA4 || b1 == 0xA5) && b2 >= 0x80 && b2 <= 0xBF) return true;
+        }
+        if ((c & 0xE0) == 0xC0) i += 2;
+        else if ((c & 0xF0) == 0xE0) i += 3;
+        else if ((c & 0xF8) == 0xF0) i += 4;
+        else ++i;
+    }
+    return false;
+}
+
+std::string normalize_match_text(std::string_view utf8) {
+    std::string out;
+    out.reserve(utf8.size());
+    bool prev_space = true;
+    size_t i = 0;
+    while (i < utf8.size()) {
+        unsigned char c = static_cast<unsigned char>(utf8[i]);
+        // Strip Devanagari danda (। U+0964 = E0 A5 A4) and double danda (॥ U+0965 = E0 A5 A5)
+        if (c == 0xE0 && i + 2 < utf8.size() &&
+            static_cast<unsigned char>(utf8[i + 1]) == 0xA5 &&
+            (static_cast<unsigned char>(utf8[i + 2]) == 0xA4 || static_cast<unsigned char>(utf8[i + 2]) == 0xA5)) {
+            i += 3;
+            continue;
+        }
+        if (c < 0x80) {
+            if (std::isalnum(c)) {
+                out.push_back(static_cast<char>(std::tolower(c)));
+                prev_space = false;
+            } else if (c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '-' || c == '_') {
+                if (!prev_space) { out.push_back(' '); prev_space = true; }
+            }
+            // Drop ASCII punctuation (.,!?'"():;*)
+            ++i;
+        } else {
+            out.push_back(utf8[i++]);
+            prev_space = false;
+        }
+    }
+    while (!out.empty() && out.back() == ' ') out.pop_back();
+    return out;
+}
+
+bool load_hindi_phrases_json(const std::wstring& json_path, std::vector<HindiPhraseEntry>& out) {
+    out.clear();
+    std::string text;
+    if (!read_utf8_file(json_path, text)) return false;
+
+    json::Value root;
+    if (!json::parse(text, root) || !root.is_object()) return false;
+    auto* arr = root.get("phrases");
+    if (!arr || !arr->is_array()) return false;
+
+    out.reserve(arr->arr_val.size());
+    for (const auto& item : arr->arr_val) {
+        if (!item.is_object()) continue;
+        HindiPhraseEntry e;
+        e.id = item.at_path({"id"}).as_string();
+        e.file = item.at_path({"file"}).as_string();
+        e.hi = item.at_path({"hi"}).as_string();
+        e.roman = item.at_path({"roman"}).as_string();
+        if (auto* tr = item.get("triggers"); tr && tr->is_array()) {
+            for (const auto& t : tr->arr_val) {
+                if (t.is_string() && !t.str_val.empty()) e.triggers.push_back(t.str_val);
+            }
+        }
+        if (!e.file.empty()) out.push_back(std::move(e));
+    }
+    return !out.empty();
+}
+
+std::string match_hindi_phrase_file(std::string_view text, const std::vector<HindiPhraseEntry>& entries) {
+    if (entries.empty()) return {};
+    std::string norm = normalize_match_text(text);
+    if (norm.empty()) return {};
+
+    // 1. Exact normalized match against Devanagari `hi` or Hinglish `roman`
+    for (const auto& e : entries) {
+        if (!e.hi.empty() && normalize_match_text(e.hi) == norm) return e.file;
+        if (!e.roman.empty() && normalize_match_text(e.roman) == norm) return e.file;
+    }
+
+    // 2. Exact match on a trigger phrase (prevents false positives on long essays)
+    for (const auto& e : entries) {
+        for (const auto& trig : e.triggers) {
+            std::string nt = normalize_match_text(trig);
+            if (!nt.empty() && nt == norm) return e.file;
+        }
+    }
+
+    // 3. For short assistant/care notifications (<= 140 bytes), match longest clear trigger substring
+    if (norm.size() <= 140) {
+        std::string best_file;
+        size_t best_len = 0;
+        for (const auto& e : entries) {
+            for (const auto& trig : e.triggers) {
+                std::string nt = normalize_match_text(trig);
+                // Require at least 4 chars so words like "hi" or "no" don't hijack unrelated sentences
+                if (nt.size() < 4) continue;
+                size_t pos = norm.find(nt);
+                if (pos == std::string::npos) continue;
+                bool left_ok = (pos == 0 || norm[pos - 1] == ' ');
+                bool right_ok = (pos + nt.size() == norm.size() || norm[pos + nt.size()] == ' ');
+                if (left_ok && right_ok && nt.size() > best_len) {
+                    best_len = nt.size();
+                    best_file = e.file;
+                }
+            }
+        }
+        if (!best_file.empty()) return best_file;
+    }
+
+    return {};
+}
 
 bool check_default_mic_muted(std::string& warning_out) {
     warning_out.clear();
@@ -228,11 +455,153 @@ void VoiceEngine::shutdown() {
     if (listen_thread_.joinable()) listen_thread_.join();
     if (tts_wait_thread_.joinable()) tts_wait_thread_.join();
     stop_whisper_worker();
-    if (voice_) {
-        auto* v = static_cast<ISpVoice*>(voice_);
+    if (voice_en_) {
+        auto* v = static_cast<ISpVoice*>(voice_en_);
         v->Speak(nullptr, SPF_PURGEBEFORESPEAK | SPF_ASYNC, nullptr);
         v->Release();
-        voice_ = nullptr;
+        voice_en_ = nullptr;
+    }
+    if (voice_hi_) {
+        auto* v = static_cast<ISpVoice*>(voice_hi_);
+        v->Speak(nullptr, SPF_PURGEBEFORESPEAK | SPF_ASYNC, nullptr);
+        v->Release();
+        voice_hi_ = nullptr;
+    }
+    active_sapi_voice_ = nullptr;
+}
+
+void VoiceEngine::ensure_hindi_pack_loaded() {
+    if (hindi_pack_loaded_) return;
+    hindi_pack_loaded_ = true;
+    hindi_audio_dir_ = find_hindi_audio_dir();
+    if (hindi_audio_dir_.empty()) return;
+    std::wstring jp = find_hindi_phrases_json();
+    if (!jp.empty()) load_hindi_phrases_json(jp, hindi_phrases_);
+}
+
+std::wstring VoiceEngine::resolve_hindi_clip(const std::string& clean_text) const {
+    if (hindi_audio_dir_.empty() || hindi_phrases_.empty()) return {};
+    std::string fname = match_hindi_phrase_file(clean_text, hindi_phrases_);
+    if (fname.empty()) return {};
+    std::wstring full = hindi_audio_dir_ + L"\\" + utf8_to_wide(fname);
+    if (GetFileAttributesW(full.c_str()) != INVALID_FILE_ATTRIBUTES) return full;
+    return {};
+}
+
+bool VoiceEngine::ensure_tts_en_locked() {
+    if (voice_en_) return true;
+    voice_en_ = create_sapi_voice_with_pref(false);
+    return voice_en_ != nullptr;
+}
+
+bool VoiceEngine::ensure_tts_hi_locked() {
+    if (voice_hi_) return true;
+    voice_hi_ = create_sapi_voice_with_pref(true);
+    return voice_hi_ != nullptr;
+}
+
+void VoiceEngine::mci_play_worker(std::wstring path, uint64_t gen, bool notify_on_done) {
+    // Open, play, poll, and close on the SAME thread (MCI aliases are thread-local!)
+    std::wstring open_cmd = L"open \"" + path + L"\" type mpegvideo alias siku_hi_clip";
+    mciSendStringW(L"close siku_hi_clip", nullptr, 0, nullptr);
+    if (mciSendStringW(open_cmd.c_str(), nullptr, 0, nullptr) != 0) {
+        if (tts_gen_.load(std::memory_order_relaxed) == gen) {
+            speaking_.store(false, std::memory_order_relaxed);
+            if (notify_on_done && notify_hwnd_) PostMessageW(notify_hwnd_, WM_APP_VOICE_TTS_DONE, 0, 0);
+        }
+        return;
+    }
+
+    mciSendStringW(L"play siku_hi_clip", nullptr, 0, nullptr);
+    while (tts_gen_.load(std::memory_order_relaxed) == gen) {
+        wchar_t mode[64]{};
+        if (mciSendStringW(L"status siku_hi_clip mode", mode, 64, nullptr) != 0) break;
+        if (_wcsicmp(mode, L"playing") != 0) break;
+        Sleep(60);
+    }
+    mciSendStringW(L"stop siku_hi_clip", nullptr, 0, nullptr);
+    mciSendStringW(L"close siku_hi_clip", nullptr, 0, nullptr);
+
+    if (tts_gen_.load(std::memory_order_relaxed) == gen) {
+        speaking_.store(false, std::memory_order_relaxed);
+        if (notify_on_done) {
+            Sleep(200);
+            if (tts_gen_.load(std::memory_order_relaxed) == gen && notify_hwnd_) {
+                PostMessageW(notify_hwnd_, WM_APP_VOICE_TTS_DONE, 0, 0);
+            }
+        }
+    }
+}
+
+bool VoiceEngine::speak(const std::string& text_or_markdown, bool notify_on_done) {
+    std::string clean = markdown_to_speech(text_or_markdown);
+    if (clean.empty()) {
+        if (notify_on_done && notify_hwnd_) PostMessageW(notify_hwnd_, WM_APP_VOICE_TTS_DONE, 0, 0);
+        return false;
+    }
+
+    // Cancel any previous playback cleanly before starting the next clip/utterance
+    uint64_t gen = tts_gen_.fetch_add(1, std::memory_order_relaxed) + 1;
+    if (active_sapi_voice_) {
+        static_cast<ISpVoice*>(active_sapi_voice_)->Speak(nullptr, SPF_ASYNC | SPF_PURGEBEFORESPEAK, nullptr);
+    }
+    if (tts_wait_thread_.joinable()) tts_wait_thread_.join();
+
+    // 1. Prefer Siku's natural MiniMax Hindi phrase pack MP3 (0 extra RAM, instant playback!)
+    ensure_hindi_pack_loaded();
+    std::wstring clip = resolve_hindi_clip(clean);
+    if (!clip.empty()) {
+        active_sapi_voice_ = nullptr;
+        speaking_.store(true, std::memory_order_relaxed);
+        tts_wait_thread_ = std::thread([this, clip, gen, notify_on_done]() {
+            mci_play_worker(clip, gen, notify_on_done);
+        });
+        return true;
+    }
+
+    // 2. Fallback to SAPI 5 (Swara/Kalpana for Devanagari Hindi, Sonia/Zira for English)
+    bool is_hi = contains_devanagari(clean);
+    bool ok_init = is_hi ? ensure_tts_hi_locked() : ensure_tts_en_locked();
+    void* chosen = is_hi ? voice_hi_ : voice_en_;
+    if (!ok_init || !chosen) {
+        if (notify_on_done && notify_hwnd_) PostMessageW(notify_hwnd_, WM_APP_VOICE_TTS_DONE, 0, 0);
+        return false;
+    }
+
+    std::wstring w = utf8_to_wide(clean);
+    auto* v = static_cast<ISpVoice*>(chosen);
+    active_sapi_voice_ = v;
+    speaking_.store(true, std::memory_order_relaxed);
+    HRESULT hr = v->Speak(w.c_str(), SPF_ASYNC | SPF_PURGEBEFORESPEAK, nullptr);
+    if (FAILED(hr)) {
+        speaking_.store(false, std::memory_order_relaxed);
+        if (notify_on_done && notify_hwnd_) PostMessageW(notify_hwnd_, WM_APP_VOICE_TTS_DONE, 0, 0);
+        return false;
+    }
+    if (notify_on_done) tts_wait_thread_ = std::thread([this, v, gen]() { tts_wait_worker(v, gen); });
+    return true;
+}
+
+void VoiceEngine::tts_wait_worker(void* sapi_voice, uint64_t gen) {
+    auto* v = static_cast<ISpVoice*>(sapi_voice);
+    while (v && tts_gen_.load(std::memory_order_relaxed) == gen) {
+        HRESULT hr = v->WaitUntilDone(120);
+        if (hr == S_OK || FAILED(hr)) break;
+    }
+    if (tts_gen_.load(std::memory_order_relaxed) == gen) {
+        speaking_.store(false, std::memory_order_relaxed);
+        Sleep(250);
+        if (tts_gen_.load(std::memory_order_relaxed) == gen && notify_hwnd_) {
+            PostMessageW(notify_hwnd_, WM_APP_VOICE_TTS_DONE, 0, 0);
+        }
+    }
+}
+
+void VoiceEngine::stop_speaking() {
+    tts_gen_.fetch_add(1, std::memory_order_relaxed);
+    speaking_.store(false, std::memory_order_relaxed);
+    if (active_sapi_voice_) {
+        static_cast<ISpVoice*>(active_sapi_voice_)->Speak(nullptr, SPF_ASYNC | SPF_PURGEBEFORESPEAK, nullptr);
     }
 }
 
@@ -319,10 +688,10 @@ bool VoiceEngine::ensure_whisper_worker() {
         AssignProcessToJobObject(job, pi.hProcess);
     }
 
-    // Wait for {"ready": true} (model loads in ~2-5s once per session!)
+    // Wait for {"ready": true} (model loads in ~3-8s once per session!)
     std::string ready_line;
     bool ready = false;
-    if (read_pipe_line(out_r, ready_line, 25000)) {
+    if (read_pipe_line(out_r, ready_line, 30000)) {
         json::Value v;
         if (json::parse(ready_line, v) && v.at_path({"ready"}).as_bool(false)) {
             ready = true;
@@ -355,6 +724,7 @@ bool VoiceEngine::transcribe_with_whisper(const std::wstring& wav_path, std::str
     std::lock_guard<std::mutex> lock(whisper_mutex_);
     json::Value req = json::Value::object();
     req["wav"] = json::Value::string(wide_to_utf8(wav_path));
+    req["lang"] = json::Value::string(stt_lang_);
     std::string line = json::stringify(req, false) + "\n";
 
     DWORD w = 0;
@@ -364,7 +734,7 @@ bool VoiceEngine::transcribe_with_whisper(const std::wstring& wav_path, std::str
     }
 
     std::string resp_line;
-    if (!read_pipe_line(static_cast<HANDLE>(whisper_stdout_r_), resp_line, 20000)) {
+    if (!read_pipe_line(static_cast<HANDLE>(whisper_stdout_r_), resp_line, 30000)) {
         err_out = "Whisper transcription timed out";
         return false;
     }
@@ -418,7 +788,6 @@ bool VoiceEngine::record_utterance_wav(const std::wstring& wav_path, int timeout
 
     std::vector<int16_t> pcm;
     pcm.reserve(kRate * 10);
-    // Keep a tiny rolling pre-roll (300 ms) so the first syllable ("My", "Hey") is NEVER clipped!
     std::vector<int16_t> preroll;
     preroll.reserve(kChunkSamples * 3);
 
@@ -455,12 +824,10 @@ bool VoiceEngine::record_utterance_wav(const std::wstring& wav_path, int timeout
                             silence_chunks = 0;
                             hearing_speech_.store(true, std::memory_order_relaxed);
                             if (notify_hwnd_) PostMessageW(notify_hwnd_, WM_APP_VOICE_STATUS, 2, 0);
-                            // Include pre-roll so the opening consonant/syllable isn't cut off!
                             pcm.insert(pcm.end(), preroll.begin(), preroll.end());
                             pcm.insert(pcm.end(), bufs[i].data(), bufs[i].data() + got);
                             deadline = std::chrono::steady_clock::now() + std::chrono::seconds(10);
                         } else {
-                            // Slowly track ambient noise + keep last 300ms pre-roll
                             noise_floor = noise_floor * 0.92 + rms * 0.08;
                             preroll.insert(preroll.end(), bufs[i].data(), bufs[i].data() + got);
                             if (preroll.size() > kChunkSamples * 3) {
@@ -474,7 +841,6 @@ bool VoiceEngine::record_utterance_wav(const std::wstring& wav_path, int timeout
                             silence_chunks = 0;
                         } else {
                             ++silence_chunks;
-                            // Stop cleanly ~1.1 s after user stops speaking!
                             if (silence_chunks >= 11 && speech_chunks >= 2) {
                                 goto done_recording;
                             }
@@ -496,99 +862,6 @@ done_recording:
 
     if (!heard_speech || pcm.size() < kRate / 4) return false;
     return write_pcm16_wav(wav_path, pcm, kRate);
-}
-
-bool VoiceEngine::ensure_tts_locked() {
-    if (voice_) return true;
-    ISpVoice* v = nullptr;
-    HRESULT hr = CoCreateInstance(CLSID_SpVoice, nullptr, CLSCTX_ALL, IID_ISpVoice, reinterpret_cast<void**>(&v));
-    if (FAILED(hr) || !v) return false;
-
-    ISpObjectTokenCategory* cat = nullptr;
-    if (SUCCEEDED(CoCreateInstance(CLSID_SpObjectTokenCategory, nullptr, CLSCTX_ALL,
-                                   IID_ISpObjectTokenCategory, reinterpret_cast<void**>(&cat))) && cat) {
-        if (SUCCEEDED(cat->SetId(SPCAT_VOICES, FALSE))) {
-            IEnumSpObjectTokens* en = nullptr;
-            if (SUCCEEDED(cat->EnumTokens(nullptr, nullptr, &en)) && en) {
-                ULONG count = 0;
-                en->GetCount(&count);
-                ISpObjectToken* best = nullptr;
-                int best_rank = 999;
-                for (ULONG i = 0; i < count; ++i) {
-                    ISpObjectToken* tok = nullptr;
-                    if (en->Next(1, &tok, nullptr) != S_OK || !tok) break;
-                    wchar_t* desc = nullptr;
-                    int rank = 999;
-                    if (SUCCEEDED(tok->GetStringValue(nullptr, &desc)) && desc) {
-                        std::wstring name(desc);
-                        CoTaskMemFree(desc);
-                        bool is_online = (name.find(L"Online") != std::wstring::npos);
-                        if (name.find(L"Microsoft Sonia") != std::wstring::npos && !is_online) rank = 0;
-                        else if (name.find(L"Sonia") != std::wstring::npos && !is_online)          rank = 1;
-                        else if (name.find(L"Microsoft Aria") != std::wstring::npos && !is_online) rank = 2;
-                        else if (name.find(L"Microsoft Ava") != std::wstring::npos && !is_online)  rank = 3;
-                        else if (name.find(L"Sonia") != std::wstring::npos)                        rank = 4;
-                        else if (name.find(L"Zira") != std::wstring::npos)                         rank = 5;
-                    }
-                    if (rank < best_rank) { if (best) best->Release(); best = tok; best_rank = rank; }
-                    else tok->Release();
-                }
-                if (best) { v->SetVoice(best); best->Release(); }
-                en->Release();
-            }
-        }
-        cat->Release();
-    }
-    v->SetRate(0);
-    voice_ = v;
-    return true;
-}
-
-bool VoiceEngine::speak(const std::string& text_or_markdown, bool notify_on_done) {
-    std::string clean = markdown_to_speech(text_or_markdown);
-    if (clean.empty()) {
-        if (notify_on_done && notify_hwnd_) PostMessageW(notify_hwnd_, WM_APP_VOICE_TTS_DONE, 0, 0);
-        return false;
-    }
-    if (!ensure_tts_locked()) {
-        if (notify_on_done && notify_hwnd_) PostMessageW(notify_hwnd_, WM_APP_VOICE_TTS_DONE, 0, 0);
-        return false;
-    }
-    uint64_t gen = tts_gen_.fetch_add(1, std::memory_order_relaxed) + 1;
-    if (tts_wait_thread_.joinable()) tts_wait_thread_.join();
-
-    std::wstring w = utf8_to_wide(clean);
-    auto* v = static_cast<ISpVoice*>(voice_);
-    speaking_.store(true, std::memory_order_relaxed);
-    HRESULT hr = v->Speak(w.c_str(), SPF_ASYNC | SPF_PURGEBEFORESPEAK, nullptr);
-    if (FAILED(hr)) {
-        speaking_.store(false, std::memory_order_relaxed);
-        if (notify_on_done && notify_hwnd_) PostMessageW(notify_hwnd_, WM_APP_VOICE_TTS_DONE, 0, 0);
-        return false;
-    }
-    if (notify_on_done) tts_wait_thread_ = std::thread([this, gen]() { tts_wait_worker(gen); });
-    return true;
-}
-
-void VoiceEngine::tts_wait_worker(uint64_t gen) {
-    auto* v = static_cast<ISpVoice*>(voice_);
-    while (v && tts_gen_.load(std::memory_order_relaxed) == gen) {
-        HRESULT hr = v->WaitUntilDone(120);
-        if (hr == S_OK || FAILED(hr)) break;
-    }
-    if (tts_gen_.load(std::memory_order_relaxed) == gen) {
-        speaking_.store(false, std::memory_order_relaxed);
-        Sleep(250);
-        if (tts_gen_.load(std::memory_order_relaxed) == gen && notify_hwnd_) {
-            PostMessageW(notify_hwnd_, WM_APP_VOICE_TTS_DONE, 0, 0);
-        }
-    }
-}
-
-void VoiceEngine::stop_speaking() {
-    tts_gen_.fetch_add(1, std::memory_order_relaxed);
-    speaking_.store(false, std::memory_order_relaxed);
-    if (voice_) static_cast<ISpVoice*>(voice_)->Speak(nullptr, SPF_ASYNC | SPF_PURGEBEFORESPEAK, nullptr);
 }
 
 bool VoiceEngine::start_listening(int timeout_seconds) {
@@ -642,9 +915,7 @@ void VoiceEngine::listen_worker(int timeout_seconds) {
         return;
     }
 
-    // Prefer accurate offline faster-whisper when available!
     if (!whisper_unavailable_ && !find_whisper_script().empty()) {
-        // Warm up model on first mic click while showing Transcribing/Loading briefly if not started yet
         if (!whisper_proc_) {
             if (notify_hwnd_) PostMessageW(notify_hwnd_, WM_APP_VOICE_STATUS, 4, 0);
             ensure_whisper_worker();
@@ -682,7 +953,6 @@ void VoiceEngine::listen_worker(int timeout_seconds) {
         }
     }
 
-    // Fallback: built-in Windows SAPI 5 dictation (when faster-whisper isn't installed)
     listen_sapi_fallback(timeout_seconds);
     CoUninitialize();
 }
