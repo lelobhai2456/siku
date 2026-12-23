@@ -574,15 +574,21 @@ void MainWindow::draw_header(const Theme& t, float /*main_x*/, float /*main_w*/)
     // Subtle live voice / streaming status badge on right of header
     if (fmt_small_) {
         if (app_.is_live_voice()) {
-            const wchar_t* lbl = app_.voice().is_hearing_speech() ? L"● LIVE: Hearing you..."
+            const wchar_t* lbl = app_.voice().is_transcribing() ? L"● LIVE: Transcribing..."
+                               : (app_.voice().is_hearing_speech() ? L"● LIVE: Hearing you..."
                                : (app_.voice().is_listening() ? L"● LIVE: Listening..."
                                : (app_.is_streaming() ? L"● LIVE: Thinking..."
-                               : (app_.voice().is_speaking() ? L"● LIVE: Speaking..." : L"● LIVE: Ready")));
+                               : (app_.voice().is_speaking() ? L"● LIVE: Speaking..." : L"● LIVE: Ready"))));
             brush_->SetColor(app_.voice().is_hearing_speech() ? hex_color(0x22C55E)
+                            : (app_.voice().is_transcribing() ? t.accent_alt
                             : (app_.voice().is_listening() ? t.collar_red
-                            : (app_.voice().is_speaking() ? t.accent_alt : t.accent)));
+                            : (app_.voice().is_speaking() ? t.accent_alt : t.accent))));
             rt_->DrawText(lbl, static_cast<UINT32>(wcslen(lbl)), fmt_small_,
-                         { btn_tts_toggle_.left - 165.0f, 12.0f, btn_tts_toggle_.left - 10.0f, 40.0f }, brush_);
+                         { btn_tts_toggle_.left - 175.0f, 12.0f, btn_tts_toggle_.left - 10.0f, 40.0f }, brush_);
+        } else if (app_.voice().is_transcribing()) {
+            brush_->SetColor(t.accent_alt);
+            rt_->DrawText(L"Transcribing...", 15, fmt_small_,
+                         { btn_tts_toggle_.left - 110.0f, 12.0f, btn_tts_toggle_.left - 10.0f, 40.0f }, brush_);
         } else if (app_.voice().is_listening()) {
             brush_->SetColor(t.collar_red);
             rt_->DrawText(L"Listening...", 12, fmt_small_,
@@ -1165,7 +1171,7 @@ LRESULT MainWindow::wnd_proc(UINT msg, WPARAM wp, LPARAM lp) {
                 delete err;
                 // Stop live loop immediately on real error (e.g. muted mic, no mic device)
                 if (app_.is_live_voice()) app_.toggle_live_voice();
-            } else if (wp == 1 || wp == 2) {
+            } else if (wp == 1 || wp == 2 || wp == 4) {
                 if (wp == 1) voice_status_msg_.clear();
             } else if ((wp == 0 || wp == 3) && app_.is_live_voice() && !app_.is_streaming() && !app_.voice().is_speaking()) {
                 // wp==3 means sound was heard (false recognition); wp==0 means silence timeout
