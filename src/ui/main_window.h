@@ -124,6 +124,8 @@ private:
     bool hover_live_ = false;
     bool hover_mic_ = false;
     bool hover_send_ = false;
+    bool composer_focused_ = false;
+    bool search_focused_ = false;
     std::string voice_status_msg_;
     int live_empty_timeouts_ = 0;
 
