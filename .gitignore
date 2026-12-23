@@ -11,6 +11,7 @@ CMakeFiles/
 
 # Large local AI models, binaries, and voice packs (download separately)
 local_ai/
+hindip/
 *.gguf
 *.bin
 *.msix

@@ -426,6 +426,38 @@ static void test_scheduler_and_care() {
     DeleteFileW((sdb_path + L"-shm").c_str());
 }
 
+static void test_hindi_voice_pack() {
+    CHECK(voice::contains_devanagari("मैं सीकू हूं, आप कैसे हो?"), "Devanagari detection: Hindi");
+    CHECK(voice::contains_devanagari("Hello नमस्ते!"), "Devanagari detection: mixed Hinglish");
+    CHECK(!voice::contains_devanagari("Opening Chrome now."), "Devanagari detection: plain English");
+
+    CHECK(voice::normalize_match_text("नमस्ते! मैं सीकू हूं।") == "नमस्ते मैं सीकू हूं",
+          "Normalize strips Hindi danda & punctuation");
+    CHECK(voice::normalize_match_text("Good Morning, Lucky!") == "good morning lucky",
+          "Normalize lowercases ASCII & strips punctuation");
+
+    std::vector<voice::HindiPhraseEntry> entries;
+    bool loaded = voice::load_hindi_phrases_json(L"D:\\idk\\assets\\hindi_phrases.json", entries);
+    CHECK(loaded && entries.size() == 169, "Load real 169-entry hindi_phrases.json");
+
+    if (loaded) {
+        CHECK(voice::match_hindi_phrase_file("मैं सीकू हूं, आप कैसे हो?", entries) == "intro_siku.mp3",
+              "Exact Devanagari match: intro_siku.mp3");
+        CHECK(voice::match_hindi_phrase_file("main siku hoon aap kaise ho", entries) == "intro_siku.mp3",
+              "Exact Hinglish match: intro_siku.mp3");
+        CHECK(voice::match_hindi_phrase_file("Good morning! Hope you slept well.", entries) == "good_morning_1.mp3",
+              "Trigger match: morning greeting");
+        CHECK(voice::match_hindi_phrase_file("Have you eaten dinner yet?", entries) == "care_dinner.mp3",
+              "Trigger match: dinner check");
+        CHECK(voice::match_hindi_phrase_file("Opened Chrome.", entries) == "pc_chrome.mp3",
+              "Trigger match: open chrome");
+        CHECK(voice::match_hindi_phrase_file("Turned volume up.", entries) == "vol_up.mp3",
+              "Trigger match: volume up");
+        CHECK(voice::match_hindi_phrase_file("This is a completely unrelated long technical explanation about quantum computing and compiler optimization passes inside LLVM.", entries).empty(),
+              "No false-positive match on unrelated long English text");
+    }
+}
+
 int main() {
     test_json();
     test_crypto();
@@ -434,6 +466,7 @@ int main() {
     test_markdown_and_highlight();
     test_voice_and_pc_actions();
     test_scheduler_and_care();
+    test_hindi_voice_pack();
 
     std::cout << "\nResults: " << g_passed << " passed, " << g_failed << " failed.\n";
     return g_failed == 0 ? 0 : 1;

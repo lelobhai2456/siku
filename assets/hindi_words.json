@@ -1,0 +1,4463 @@
+{
+  "meta": {
+    "name": "Siku Hindi Everyday Voice Pack",
+    "language": "hi-IN",
+    "audio_folder": "local_ai/voices/siku_hindi",
+    "supported_formats": [
+      ".mp3",
+      ".wav",
+      ".ogg"
+    ],
+    "total_entries": 632,
+    "total_chars_text_only": 3439,
+    "total_chars_with_separators": 5332,
+    "minimax_budget_chars": 10000,
+    "fits_in_minimax_10k": true,
+    "remaining_chars": 4668,
+    "categories": {
+      "greetings": 22,
+      "responses": 33,
+      "pronouns": 48,
+      "questions": 16,
+      "connectors": 61,
+      "helpers": 36,
+      "verbs": 148,
+      "time": 35,
+      "numbers": 38,
+      "adjectives": 37,
+      "emotions": 15,
+      "daily_life": 50,
+      "food_life": 16,
+      "people": 12,
+      "tech": 37,
+      "phrases": 28
+    },
+    "note": "Save each generated clip in audio_folder using its 'file' name (e.g. namaste.mp3). Both single words and full Siku phrases are included so common replies sound completely natural."
+  },
+  "entries": [
+    {
+      "id": "namaste",
+      "file": "namaste.mp3",
+      "hi": "नमस्ते",
+      "roman": "namaste",
+      "category": "greetings"
+    },
+    {
+      "id": "hello",
+      "file": "hello.mp3",
+      "hi": "हेलो",
+      "roman": "hello",
+      "category": "greetings"
+    },
+    {
+      "id": "hi",
+      "file": "hi.mp3",
+      "hi": "हाय",
+      "roman": "hi",
+      "category": "greetings"
+    },
+    {
+      "id": "hey_siku",
+      "file": "hey_siku.mp3",
+      "hi": "हे सीकू",
+      "roman": "hey siku",
+      "category": "greetings"
+    },
+    {
+      "id": "siku",
+      "file": "siku.mp3",
+      "hi": "सीकू",
+      "roman": "siku",
+      "category": "greetings"
+    },
+    {
+      "id": "haan_ji",
+      "file": "haan_ji.mp3",
+      "hi": "हां जी",
+      "roman": "haan ji",
+      "category": "greetings"
+    },
+    {
+      "id": "ji",
+      "file": "ji.mp3",
+      "hi": "जी",
+      "roman": "ji",
+      "category": "greetings"
+    },
+    {
+      "id": "ji_haan",
+      "file": "ji_haan.mp3",
+      "hi": "जी हां",
+      "roman": "ji haan",
+      "category": "greetings"
+    },
+    {
+      "id": "ji_nahi",
+      "file": "ji_nahi.mp3",
+      "hi": "जी नहीं",
+      "roman": "ji nahi",
+      "category": "greetings"
+    },
+    {
+      "id": "good_morning",
+      "file": "good_morning.mp3",
+      "hi": "सुप्रभात",
+      "roman": "suprabhat",
+      "category": "greetings"
+    },
+    {
+      "id": "good_night",
+      "file": "good_night.mp3",
+      "hi": "शुभ रात्रि",
+      "roman": "shubh ratri",
+      "category": "greetings"
+    },
+    {
+      "id": "alvida",
+      "file": "alvida.mp3",
+      "hi": "अलविदा",
+      "roman": "alvida",
+      "category": "greetings"
+    },
+    {
+      "id": "bye",
+      "file": "bye.mp3",
+      "hi": "बाय",
+      "roman": "bye",
+      "category": "greetings"
+    },
+    {
+      "id": "phir_milenge",
+      "file": "phir_milenge.mp3",
+      "hi": "फिर मिलेंगे",
+      "roman": "phir milenge",
+      "category": "greetings"
+    },
+    {
+      "id": "shukriya",
+      "file": "shukriya.mp3",
+      "hi": "शुक्रिया",
+      "roman": "shukriya",
+      "category": "greetings"
+    },
+    {
+      "id": "dhanyavaad",
+      "file": "dhanyavaad.mp3",
+      "hi": "धन्यवाद",
+      "roman": "dhanyavaad",
+      "category": "greetings"
+    },
+    {
+      "id": "maaf_kijiye",
+      "file": "maaf_kijiye.mp3",
+      "hi": "माफ कीजिए",
+      "roman": "maaf kijiye",
+      "category": "greetings"
+    },
+    {
+      "id": "sorry",
+      "file": "sorry.mp3",
+      "hi": "सॉरी",
+      "roman": "sorry",
+      "category": "greetings"
+    },
+    {
+      "id": "kripya",
+      "file": "kripya.mp3",
+      "hi": "कृपया",
+      "roman": "kripya",
+      "category": "greetings"
+    },
+    {
+      "id": "please",
+      "file": "please.mp3",
+      "hi": "प्लीज",
+      "roman": "please",
+      "category": "greetings"
+    },
+    {
+      "id": "swagat",
+      "file": "swagat.mp3",
+      "hi": "स्वागत",
+      "roman": "swagat",
+      "category": "greetings"
+    },
+    {
+      "id": "badhai",
+      "file": "badhai.mp3",
+      "hi": "बधाई",
+      "roman": "badhai",
+      "category": "greetings"
+    },
+    {
+      "id": "haan",
+      "file": "haan.mp3",
+      "hi": "हां",
+      "roman": "haan",
+      "category": "responses"
+    },
+    {
+      "id": "nahi",
+      "file": "nahi.mp3",
+      "hi": "नहीं",
+      "roman": "nahi",
+      "category": "responses"
+    },
+    {
+      "id": "na",
+      "file": "na.mp3",
+      "hi": "ना",
+      "roman": "na",
+      "category": "responses"
+    },
+    {
+      "id": "mat",
+      "file": "mat.mp3",
+      "hi": "मत",
+      "roman": "mat",
+      "category": "responses"
+    },
+    {
+      "id": "achha",
+      "file": "achha.mp3",
+      "hi": "अच्छा",
+      "roman": "achha",
+      "category": "responses"
+    },
+    {
+      "id": "theek",
+      "file": "theek.mp3",
+      "hi": "ठीक",
+      "roman": "theek",
+      "category": "responses"
+    },
+    {
+      "id": "theek_hai",
+      "file": "theek_hai.mp3",
+      "hi": "ठीक है",
+      "roman": "theek hai",
+      "category": "responses"
+    },
+    {
+      "id": "sahi",
+      "file": "sahi.mp3",
+      "hi": "सही",
+      "roman": "sahi",
+      "category": "responses"
+    },
+    {
+      "id": "galat",
+      "file": "galat.mp3",
+      "hi": "गलत",
+      "roman": "galat",
+      "category": "responses"
+    },
+    {
+      "id": "bilkul",
+      "file": "bilkul.mp3",
+      "hi": "बिल्कुल",
+      "roman": "bilkul",
+      "category": "responses"
+    },
+    {
+      "id": "zaroor",
+      "file": "zaroor.mp3",
+      "hi": "ज़रूर",
+      "roman": "zaroor",
+      "category": "responses"
+    },
+    {
+      "id": "shayad",
+      "file": "shayad.mp3",
+      "hi": "शायद",
+      "roman": "shayad",
+      "category": "responses"
+    },
+    {
+      "id": "pakka",
+      "file": "pakka.mp3",
+      "hi": "पक्का",
+      "roman": "pakka",
+      "category": "responses"
+    },
+    {
+      "id": "bas",
+      "file": "bas.mp3",
+      "hi": "बस",
+      "roman": "bas",
+      "category": "responses"
+    },
+    {
+      "id": "chalo",
+      "file": "chalo.mp3",
+      "hi": "चलो",
+      "roman": "chalo",
+      "category": "responses"
+    },
+    {
+      "id": "ruko",
+      "file": "ruko.mp3",
+      "hi": "रुको",
+      "roman": "ruko",
+      "category": "responses"
+    },
+    {
+      "id": "rukiye",
+      "file": "rukiye.mp3",
+      "hi": "रुकिए",
+      "roman": "rukiye",
+      "category": "responses"
+    },
+    {
+      "id": "suno",
+      "file": "suno.mp3",
+      "hi": "सुनो",
+      "roman": "suno",
+      "category": "responses"
+    },
+    {
+      "id": "suniye",
+      "file": "suniye.mp3",
+      "hi": "सुनिए",
+      "roman": "suniye",
+      "category": "responses"
+    },
+    {
+      "id": "boliye",
+      "file": "boliye.mp3",
+      "hi": "बोलिए",
+      "roman": "boliye",
+      "category": "responses"
+    },
+    {
+      "id": "bolo",
+      "file": "bolo.mp3",
+      "hi": "बोलो",
+      "roman": "bolo",
+      "category": "responses"
+    },
+    {
+      "id": "batao",
+      "file": "batao.mp3",
+      "hi": "बताओ",
+      "roman": "batao",
+      "category": "responses"
+    },
+    {
+      "id": "dekho",
+      "file": "dekho.mp3",
+      "hi": "देखो",
+      "roman": "dekho",
+      "category": "responses"
+    },
+    {
+      "id": "arrey",
+      "file": "arrey.mp3",
+      "hi": "अरे",
+      "roman": "arrey",
+      "category": "responses"
+    },
+    {
+      "id": "waah",
+      "file": "waah.mp3",
+      "hi": "वाह",
+      "roman": "waah",
+      "category": "responses"
+    },
+    {
+      "id": "shabash",
+      "file": "shabash.mp3",
+      "hi": "शाबाश",
+      "roman": "shabash",
+      "category": "responses"
+    },
+    {
+      "id": "samjha",
+      "file": "samjha.mp3",
+      "hi": "समझा",
+      "roman": "samjha",
+      "category": "responses"
+    },
+    {
+      "id": "samjhi",
+      "file": "samjhi.mp3",
+      "hi": "समझी",
+      "roman": "samjhi",
+      "category": "responses"
+    },
+    {
+      "id": "ok",
+      "file": "ok.mp3",
+      "hi": "ओके",
+      "roman": "ok",
+      "category": "responses"
+    },
+    {
+      "id": "done",
+      "file": "done.mp3",
+      "hi": "हो गया",
+      "roman": "ho gaya",
+      "category": "responses"
+    },
+    {
+      "id": "ho_gayi",
+      "file": "ho_gayi.mp3",
+      "hi": "हो गई",
+      "roman": "ho gayi",
+      "category": "responses"
+    },
+    {
+      "id": "ho_gaye",
+      "file": "ho_gaye.mp3",
+      "hi": "हो गए",
+      "roman": "ho gaye",
+      "category": "responses"
+    },
+    {
+      "id": "koi_baat_nahi",
+      "file": "koi_baat_nahi.mp3",
+      "hi": "कोई बात नहीं",
+      "roman": "koi baat nahi",
+      "category": "responses"
+    },
+    {
+      "id": "main",
+      "file": "main.mp3",
+      "hi": "मैं",
+      "roman": "main",
+      "category": "pronouns"
+    },
+    {
+      "id": "mujhe",
+      "file": "mujhe.mp3",
+      "hi": "मुझे",
+      "roman": "mujhe",
+      "category": "pronouns"
+    },
+    {
+      "id": "mujhse",
+      "file": "mujhse.mp3",
+      "hi": "मुझसे",
+      "roman": "mujhse",
+      "category": "pronouns"
+    },
+    {
+      "id": "mera",
+      "file": "mera.mp3",
+      "hi": "मेरा",
+      "roman": "mera",
+      "category": "pronouns"
+    },
+    {
+      "id": "meri",
+      "file": "meri.mp3",
+      "hi": "मेरी",
+      "roman": "meri",
+      "category": "pronouns"
+    },
+    {
+      "id": "mere",
+      "file": "mere.mp3",
+      "hi": "मेरे",
+      "roman": "mere",
+      "category": "pronouns"
+    },
+    {
+      "id": "hum",
+      "file": "hum.mp3",
+      "hi": "हम",
+      "roman": "hum",
+      "category": "pronouns"
+    },
+    {
+      "id": "humein",
+      "file": "humein.mp3",
+      "hi": "हमें",
+      "roman": "humein",
+      "category": "pronouns"
+    },
+    {
+      "id": "humara",
+      "file": "humara.mp3",
+      "hi": "हमारा",
+      "roman": "humara",
+      "category": "pronouns"
+    },
+    {
+      "id": "humari",
+      "file": "humari.mp3",
+      "hi": "हमारी",
+      "roman": "humari",
+      "category": "pronouns"
+    },
+    {
+      "id": "humare",
+      "file": "humare.mp3",
+      "hi": "हमारे",
+      "roman": "humare",
+      "category": "pronouns"
+    },
+    {
+      "id": "tum",
+      "file": "tum.mp3",
+      "hi": "तुम",
+      "roman": "tum",
+      "category": "pronouns"
+    },
+    {
+      "id": "tumhe",
+      "file": "tumhe.mp3",
+      "hi": "तुम्हें",
+      "roman": "tumhe",
+      "category": "pronouns"
+    },
+    {
+      "id": "tumhara",
+      "file": "tumhara.mp3",
+      "hi": "तुम्हारा",
+      "roman": "tumhara",
+      "category": "pronouns"
+    },
+    {
+      "id": "tumhari",
+      "file": "tumhari.mp3",
+      "hi": "तुम्हारी",
+      "roman": "tumhari",
+      "category": "pronouns"
+    },
+    {
+      "id": "tumhare",
+      "file": "tumhare.mp3",
+      "hi": "तुम्हारे",
+      "roman": "tumhare",
+      "category": "pronouns"
+    },
+    {
+      "id": "tu",
+      "file": "tu.mp3",
+      "hi": "तू",
+      "roman": "tu",
+      "category": "pronouns"
+    },
+    {
+      "id": "tera",
+      "file": "tera.mp3",
+      "hi": "तेरा",
+      "roman": "tera",
+      "category": "pronouns"
+    },
+    {
+      "id": "teri",
+      "file": "teri.mp3",
+      "hi": "तेरी",
+      "roman": "teri",
+      "category": "pronouns"
+    },
+    {
+      "id": "aap",
+      "file": "aap.mp3",
+      "hi": "आप",
+      "roman": "aap",
+      "category": "pronouns"
+    },
+    {
+      "id": "aapko",
+      "file": "aapko.mp3",
+      "hi": "आपको",
+      "roman": "aapko",
+      "category": "pronouns"
+    },
+    {
+      "id": "aapka",
+      "file": "aapka.mp3",
+      "hi": "आपका",
+      "roman": "aapka",
+      "category": "pronouns"
+    },
+    {
+      "id": "aapki",
+      "file": "aapki.mp3",
+      "hi": "आपकी",
+      "roman": "aapki",
+      "category": "pronouns"
+    },
+    {
+      "id": "aapke",
+      "file": "aapke.mp3",
+      "hi": "आपके",
+      "roman": "aapke",
+      "category": "pronouns"
+    },
+    {
+      "id": "yeh",
+      "file": "yeh.mp3",
+      "hi": "यह",
+      "roman": "yeh",
+      "category": "pronouns"
+    },
+    {
+      "id": "woh",
+      "file": "woh.mp3",
+      "hi": "वह",
+      "roman": "woh",
+      "category": "pronouns"
+    },
+    {
+      "id": "ye",
+      "file": "ye.mp3",
+      "hi": "ये",
+      "roman": "ye",
+      "category": "pronouns"
+    },
+    {
+      "id": "ve",
+      "file": "ve.mp3",
+      "hi": "वे",
+      "roman": "ve",
+      "category": "pronouns"
+    },
+    {
+      "id": "is",
+      "file": "is.mp3",
+      "hi": "इस",
+      "roman": "is",
+      "category": "pronouns"
+    },
+    {
+      "id": "us",
+      "file": "us.mp3",
+      "hi": "उस",
+      "roman": "us",
+      "category": "pronouns"
+    },
+    {
+      "id": "ise",
+      "file": "ise.mp3",
+      "hi": "इसे",
+      "roman": "ise",
+      "category": "pronouns"
+    },
+    {
+      "id": "use",
+      "file": "use.mp3",
+      "hi": "उसे",
+      "roman": "use",
+      "category": "pronouns"
+    },
+    {
+      "id": "inka",
+      "file": "inka.mp3",
+      "hi": "इनका",
+      "roman": "inka",
+      "category": "pronouns"
+    },
+    {
+      "id": "unka",
+      "file": "unka.mp3",
+      "hi": "उनका",
+      "roman": "unka",
+      "category": "pronouns"
+    },
+    {
+      "id": "apna",
+      "file": "apna.mp3",
+      "hi": "अपना",
+      "roman": "apna",
+      "category": "pronouns"
+    },
+    {
+      "id": "apni",
+      "file": "apni.mp3",
+      "hi": "अपनी",
+      "roman": "apni",
+      "category": "pronouns"
+    },
+    {
+      "id": "apne",
+      "file": "apne.mp3",
+      "hi": "अपने",
+      "roman": "apne",
+      "category": "pronouns"
+    },
+    {
+      "id": "khud",
+      "file": "khud.mp3",
+      "hi": "खुद",
+      "roman": "khud",
+      "category": "pronouns"
+    },
+    {
+      "id": "koi",
+      "file": "koi.mp3",
+      "hi": "कोई",
+      "roman": "koi",
+      "category": "pronouns"
+    },
+    {
+      "id": "kuch",
+      "file": "kuch.mp3",
+      "hi": "कुछ",
+      "roman": "kuch",
+      "category": "pronouns"
+    },
+    {
+      "id": "sab",
+      "file": "sab.mp3",
+      "hi": "सब",
+      "roman": "sab",
+      "category": "pronouns"
+    },
+    {
+      "id": "sabhi",
+      "file": "sabhi.mp3",
+      "hi": "सभी",
+      "roman": "sabhi",
+      "category": "pronouns"
+    },
+    {
+      "id": "har",
+      "file": "har.mp3",
+      "hi": "हर",
+      "roman": "har",
+      "category": "pronouns"
+    },
+    {
+      "id": "dono",
+      "file": "dono.mp3",
+      "hi": "दोनों",
+      "roman": "dono",
+      "category": "pronouns"
+    },
+    {
+      "id": "kisi",
+      "file": "kisi.mp3",
+      "hi": "किसी",
+      "roman": "kisi",
+      "category": "pronouns"
+    },
+    {
+      "id": "saara",
+      "file": "saara.mp3",
+      "hi": "सारा",
+      "roman": "saara",
+      "category": "pronouns"
+    },
+    {
+      "id": "saari",
+      "file": "saari.mp3",
+      "hi": "सारी",
+      "roman": "saari",
+      "category": "pronouns"
+    },
+    {
+      "id": "saare",
+      "file": "saare.mp3",
+      "hi": "सारे",
+      "roman": "saare",
+      "category": "pronouns"
+    },
+    {
+      "id": "kya",
+      "file": "kya.mp3",
+      "hi": "क्या",
+      "roman": "kya",
+      "category": "questions"
+    },
+    {
+      "id": "kaun",
+      "file": "kaun.mp3",
+      "hi": "कौन",
+      "roman": "kaun",
+      "category": "questions"
+    },
+    {
+      "id": "kaise",
+      "file": "kaise.mp3",
+      "hi": "कैसे",
+      "roman": "kaise",
+      "category": "questions"
+    },
+    {
+      "id": "kaisa",
+      "file": "kaisa.mp3",
+      "hi": "कैसा",
+      "roman": "kaisa",
+      "category": "questions"
+    },
+    {
+      "id": "kaisi",
+      "file": "kaisi.mp3",
+      "hi": "कैसी",
+      "roman": "kaisi",
+      "category": "questions"
+    },
+    {
+      "id": "kab",
+      "file": "kab.mp3",
+      "hi": "कब",
+      "roman": "kab",
+      "category": "questions"
+    },
+    {
+      "id": "kahan",
+      "file": "kahan.mp3",
+      "hi": "कहां",
+      "roman": "kahan",
+      "category": "questions"
+    },
+    {
+      "id": "kyun",
+      "file": "kyun.mp3",
+      "hi": "क्यों",
+      "roman": "kyun",
+      "category": "questions"
+    },
+    {
+      "id": "kitna",
+      "file": "kitna.mp3",
+      "hi": "कितना",
+      "roman": "kitna",
+      "category": "questions"
+    },
+    {
+      "id": "kitni",
+      "file": "kitni.mp3",
+      "hi": "कितनी",
+      "roman": "kitni",
+      "category": "questions"
+    },
+    {
+      "id": "kitne",
+      "file": "kitne.mp3",
+      "hi": "कितने",
+      "roman": "kitne",
+      "category": "questions"
+    },
+    {
+      "id": "kaunsa",
+      "file": "kaunsa.mp3",
+      "hi": "कौनसा",
+      "roman": "kaunsa",
+      "category": "questions"
+    },
+    {
+      "id": "kaunsi",
+      "file": "kaunsi.mp3",
+      "hi": "कौनसी",
+      "roman": "kaunsi",
+      "category": "questions"
+    },
+    {
+      "id": "kidhar",
+      "file": "kidhar.mp3",
+      "hi": "किधर",
+      "roman": "kidhar",
+      "category": "questions"
+    },
+    {
+      "id": "kisko",
+      "file": "kisko.mp3",
+      "hi": "किसको",
+      "roman": "kisko",
+      "category": "questions"
+    },
+    {
+      "id": "kiska",
+      "file": "kiska.mp3",
+      "hi": "किसका",
+      "roman": "kiska",
+      "category": "questions"
+    },
+    {
+      "id": "ka",
+      "file": "ka.mp3",
+      "hi": "का",
+      "roman": "ka",
+      "category": "connectors"
+    },
+    {
+      "id": "ki",
+      "file": "ki.mp3",
+      "hi": "की",
+      "roman": "ki",
+      "category": "connectors"
+    },
+    {
+      "id": "ke",
+      "file": "ke.mp3",
+      "hi": "के",
+      "roman": "ke",
+      "category": "connectors"
+    },
+    {
+      "id": "ko",
+      "file": "ko.mp3",
+      "hi": "को",
+      "roman": "ko",
+      "category": "connectors"
+    },
+    {
+      "id": "se",
+      "file": "se.mp3",
+      "hi": "से",
+      "roman": "se",
+      "category": "connectors"
+    },
+    {
+      "id": "mein",
+      "file": "mein.mp3",
+      "hi": "में",
+      "roman": "mein",
+      "category": "connectors"
+    },
+    {
+      "id": "par",
+      "file": "par.mp3",
+      "hi": "पर",
+      "roman": "par",
+      "category": "connectors"
+    },
+    {
+      "id": "pe",
+      "file": "pe.mp3",
+      "hi": "पे",
+      "roman": "pe",
+      "category": "connectors"
+    },
+    {
+      "id": "ne",
+      "file": "ne.mp3",
+      "hi": "ने",
+      "roman": "ne",
+      "category": "connectors"
+    },
+    {
+      "id": "tak",
+      "file": "tak.mp3",
+      "hi": "तक",
+      "roman": "tak",
+      "category": "connectors"
+    },
+    {
+      "id": "aur",
+      "file": "aur.mp3",
+      "hi": "और",
+      "roman": "aur",
+      "category": "connectors"
+    },
+    {
+      "id": "ya",
+      "file": "ya.mp3",
+      "hi": "या",
+      "roman": "ya",
+      "category": "connectors"
+    },
+    {
+      "id": "lekin",
+      "file": "lekin.mp3",
+      "hi": "लेकिन",
+      "roman": "lekin",
+      "category": "connectors"
+    },
+    {
+      "id": "magar",
+      "file": "magar.mp3",
+      "hi": "मगर",
+      "roman": "magar",
+      "category": "connectors"
+    },
+    {
+      "id": "parantu",
+      "file": "parantu.mp3",
+      "hi": "परंतु",
+      "roman": "parantu",
+      "category": "connectors"
+    },
+    {
+      "id": "toh",
+      "file": "toh.mp3",
+      "hi": "तो",
+      "roman": "toh",
+      "category": "connectors"
+    },
+    {
+      "id": "bhi",
+      "file": "bhi.mp3",
+      "hi": "भी",
+      "roman": "bhi",
+      "category": "connectors"
+    },
+    {
+      "id": "hi_emph",
+      "file": "hi_emph.mp3",
+      "hi": "ही",
+      "roman": "hi",
+      "category": "connectors"
+    },
+    {
+      "id": "agar",
+      "file": "agar.mp3",
+      "hi": "अगर",
+      "roman": "agar",
+      "category": "connectors"
+    },
+    {
+      "id": "phir",
+      "file": "phir.mp3",
+      "hi": "फिर",
+      "roman": "phir",
+      "category": "connectors"
+    },
+    {
+      "id": "kyunki",
+      "file": "kyunki.mp3",
+      "hi": "क्योंकि",
+      "roman": "kyunki",
+      "category": "connectors"
+    },
+    {
+      "id": "isliye",
+      "file": "isliye.mp3",
+      "hi": "इसलिए",
+      "roman": "isliye",
+      "category": "connectors"
+    },
+    {
+      "id": "tab",
+      "file": "tab.mp3",
+      "hi": "तब",
+      "roman": "tab",
+      "category": "connectors"
+    },
+    {
+      "id": "jab",
+      "file": "jab.mp3",
+      "hi": "जब",
+      "roman": "jab",
+      "category": "connectors"
+    },
+    {
+      "id": "jaise",
+      "file": "jaise.mp3",
+      "hi": "जैसे",
+      "roman": "jaise",
+      "category": "connectors"
+    },
+    {
+      "id": "waise",
+      "file": "waise.mp3",
+      "hi": "वैसे",
+      "roman": "waise",
+      "category": "connectors"
+    },
+    {
+      "id": "saath",
+      "file": "saath.mp3",
+      "hi": "साथ",
+      "roman": "saath",
+      "category": "connectors"
+    },
+    {
+      "id": "bina",
+      "file": "bina.mp3",
+      "hi": "बिना",
+      "roman": "bina",
+      "category": "connectors"
+    },
+    {
+      "id": "liye",
+      "file": "liye.mp3",
+      "hi": "लिए",
+      "roman": "liye",
+      "category": "connectors"
+    },
+    {
+      "id": "baare",
+      "file": "baare.mp3",
+      "hi": "बारे",
+      "roman": "baare",
+      "category": "connectors"
+    },
+    {
+      "id": "upar",
+      "file": "upar.mp3",
+      "hi": "ऊपर",
+      "roman": "upar",
+      "category": "connectors"
+    },
+    {
+      "id": "neeche",
+      "file": "neeche.mp3",
+      "hi": "नीचे",
+      "roman": "neeche",
+      "category": "connectors"
+    },
+    {
+      "id": "andar",
+      "file": "andar.mp3",
+      "hi": "अंदर",
+      "roman": "andar",
+      "category": "connectors"
+    },
+    {
+      "id": "bahar",
+      "file": "bahar.mp3",
+      "hi": "बाहर",
+      "roman": "bahar",
+      "category": "connectors"
+    },
+    {
+      "id": "aage",
+      "file": "aage.mp3",
+      "hi": "आगे",
+      "roman": "aage",
+      "category": "connectors"
+    },
+    {
+      "id": "peeche",
+      "file": "peeche.mp3",
+      "hi": "पीछे",
+      "roman": "peeche",
+      "category": "connectors"
+    },
+    {
+      "id": "paas",
+      "file": "paas.mp3",
+      "hi": "पास",
+      "roman": "paas",
+      "category": "connectors"
+    },
+    {
+      "id": "door",
+      "file": "door.mp3",
+      "hi": "दूर",
+      "roman": "door",
+      "category": "connectors"
+    },
+    {
+      "id": "beech",
+      "file": "beech.mp3",
+      "hi": "बीच",
+      "roman": "beech",
+      "category": "connectors"
+    },
+    {
+      "id": "samne",
+      "file": "samne.mp3",
+      "hi": "सामने",
+      "roman": "samne",
+      "category": "connectors"
+    },
+    {
+      "id": "baad",
+      "file": "baad.mp3",
+      "hi": "बाद",
+      "roman": "baad",
+      "category": "connectors"
+    },
+    {
+      "id": "pehle",
+      "file": "pehle.mp3",
+      "hi": "पहले",
+      "roman": "pehle",
+      "category": "connectors"
+    },
+    {
+      "id": "yahan",
+      "file": "yahan.mp3",
+      "hi": "यहां",
+      "roman": "yahan",
+      "category": "connectors"
+    },
+    {
+      "id": "wahan",
+      "file": "wahan.mp3",
+      "hi": "वहां",
+      "roman": "wahan",
+      "category": "connectors"
+    },
+    {
+      "id": "jahan",
+      "file": "jahan.mp3",
+      "hi": "जहां",
+      "roman": "jahan",
+      "category": "connectors"
+    },
+    {
+      "id": "idhar",
+      "file": "idhar.mp3",
+      "hi": "इधर",
+      "roman": "idhar",
+      "category": "connectors"
+    },
+    {
+      "id": "udhar",
+      "file": "udhar.mp3",
+      "hi": "उधर",
+      "roman": "udhar",
+      "category": "connectors"
+    },
+    {
+      "id": "sirf",
+      "file": "sirf.mp3",
+      "hi": "सिर्फ",
+      "roman": "sirf",
+      "category": "connectors"
+    },
+    {
+      "id": "zyada",
+      "file": "zyada.mp3",
+      "hi": "ज़्यादा",
+      "roman": "zyada",
+      "category": "connectors"
+    },
+    {
+      "id": "kam",
+      "file": "kam.mp3",
+      "hi": "कम",
+      "roman": "kam",
+      "category": "connectors"
+    },
+    {
+      "id": "bahut",
+      "file": "bahut.mp3",
+      "hi": "बहुत",
+      "roman": "bahut",
+      "category": "connectors"
+    },
+    {
+      "id": "thoda",
+      "file": "thoda.mp3",
+      "hi": "थोड़ा",
+      "roman": "thoda",
+      "category": "connectors"
+    },
+    {
+      "id": "thodi",
+      "file": "thodi.mp3",
+      "hi": "थोड़ी",
+      "roman": "thodi",
+      "category": "connectors"
+    },
+    {
+      "id": "thode",
+      "file": "thode.mp3",
+      "hi": "थोड़े",
+      "roman": "thode",
+      "category": "connectors"
+    },
+    {
+      "id": "ekdum",
+      "file": "ekdum.mp3",
+      "hi": "एकदम",
+      "roman": "ekdum",
+      "category": "connectors"
+    },
+    {
+      "id": "kafi",
+      "file": "kafi.mp3",
+      "hi": "काफी",
+      "roman": "kafi",
+      "category": "connectors"
+    },
+    {
+      "id": "alag",
+      "file": "alag.mp3",
+      "hi": "अलग",
+      "roman": "alag",
+      "category": "connectors"
+    },
+    {
+      "id": "jaisa",
+      "file": "jaisa.mp3",
+      "hi": "जैसा",
+      "roman": "jaisa",
+      "category": "connectors"
+    },
+    {
+      "id": "wala",
+      "file": "wala.mp3",
+      "hi": "वाला",
+      "roman": "wala",
+      "category": "connectors"
+    },
+    {
+      "id": "wali",
+      "file": "wali.mp3",
+      "hi": "वाली",
+      "roman": "wali",
+      "category": "connectors"
+    },
+    {
+      "id": "wale",
+      "file": "wale.mp3",
+      "hi": "वाले",
+      "roman": "wale",
+      "category": "connectors"
+    },
+    {
+      "id": "hai",
+      "file": "hai.mp3",
+      "hi": "है",
+      "roman": "hai",
+      "category": "helpers"
+    },
+    {
+      "id": "hain",
+      "file": "hain.mp3",
+      "hi": "हैं",
+      "roman": "hain",
+      "category": "helpers"
+    },
+    {
+      "id": "hoon",
+      "file": "hoon.mp3",
+      "hi": "हूं",
+      "roman": "hoon",
+      "category": "helpers"
+    },
+    {
+      "id": "ho",
+      "file": "ho.mp3",
+      "hi": "हो",
+      "roman": "ho",
+      "category": "helpers"
+    },
+    {
+      "id": "tha",
+      "file": "tha.mp3",
+      "hi": "था",
+      "roman": "tha",
+      "category": "helpers"
+    },
+    {
+      "id": "thi",
+      "file": "thi.mp3",
+      "hi": "थी",
+      "roman": "thi",
+      "category": "helpers"
+    },
+    {
+      "id": "the",
+      "file": "the.mp3",
+      "hi": "थे",
+      "roman": "the",
+      "category": "helpers"
+    },
+    {
+      "id": "hoga",
+      "file": "hoga.mp3",
+      "hi": "होगा",
+      "roman": "hoga",
+      "category": "helpers"
+    },
+    {
+      "id": "hogi",
+      "file": "hogi.mp3",
+      "hi": "होगी",
+      "roman": "hogi",
+      "category": "helpers"
+    },
+    {
+      "id": "honge",
+      "file": "honge.mp3",
+      "hi": "होंगे",
+      "roman": "honge",
+      "category": "helpers"
+    },
+    {
+      "id": "raha",
+      "file": "raha.mp3",
+      "hi": "रहा",
+      "roman": "raha",
+      "category": "helpers"
+    },
+    {
+      "id": "rahi",
+      "file": "rahi.mp3",
+      "hi": "रही",
+      "roman": "rahi",
+      "category": "helpers"
+    },
+    {
+      "id": "rahe",
+      "file": "rahe.mp3",
+      "hi": "रहे",
+      "roman": "rahe",
+      "category": "helpers"
+    },
+    {
+      "id": "gaya",
+      "file": "gaya.mp3",
+      "hi": "गया",
+      "roman": "gaya",
+      "category": "helpers"
+    },
+    {
+      "id": "gayi",
+      "file": "gayi.mp3",
+      "hi": "गई",
+      "roman": "gayi",
+      "category": "helpers"
+    },
+    {
+      "id": "gaye",
+      "file": "gaye.mp3",
+      "hi": "गए",
+      "roman": "gaye",
+      "category": "helpers"
+    },
+    {
+      "id": "sakta",
+      "file": "sakta.mp3",
+      "hi": "सकता",
+      "roman": "sakta",
+      "category": "helpers"
+    },
+    {
+      "id": "sakti",
+      "file": "sakti.mp3",
+      "hi": "सकती",
+      "roman": "sakti",
+      "category": "helpers"
+    },
+    {
+      "id": "sakte",
+      "file": "sakte.mp3",
+      "hi": "सकते",
+      "roman": "sakte",
+      "category": "helpers"
+    },
+    {
+      "id": "chahiye",
+      "file": "chahiye.mp3",
+      "hi": "चाहिए",
+      "roman": "chahiye",
+      "category": "helpers"
+    },
+    {
+      "id": "padega",
+      "file": "padega.mp3",
+      "hi": "पड़ेगा",
+      "roman": "padega",
+      "category": "helpers"
+    },
+    {
+      "id": "padegi",
+      "file": "padegi.mp3",
+      "hi": "पड़ेगी",
+      "roman": "padegi",
+      "category": "helpers"
+    },
+    {
+      "id": "pata",
+      "file": "pata.mp3",
+      "hi": "पता",
+      "roman": "pata",
+      "category": "helpers"
+    },
+    {
+      "id": "hota",
+      "file": "hota.mp3",
+      "hi": "होता",
+      "roman": "hota",
+      "category": "helpers"
+    },
+    {
+      "id": "hoti",
+      "file": "hoti.mp3",
+      "hi": "होती",
+      "roman": "hoti",
+      "category": "helpers"
+    },
+    {
+      "id": "hote",
+      "file": "hote.mp3",
+      "hi": "होते",
+      "roman": "hote",
+      "category": "helpers"
+    },
+    {
+      "id": "hua",
+      "file": "hua.mp3",
+      "hi": "हुआ",
+      "roman": "hua",
+      "category": "helpers"
+    },
+    {
+      "id": "hui",
+      "file": "hui.mp3",
+      "hi": "हुई",
+      "roman": "hui",
+      "category": "helpers"
+    },
+    {
+      "id": "hue",
+      "file": "hue.mp3",
+      "hi": "हुए",
+      "roman": "hue",
+      "category": "helpers"
+    },
+    {
+      "id": "chuka",
+      "file": "chuka.mp3",
+      "hi": "चुका",
+      "roman": "chuka",
+      "category": "helpers"
+    },
+    {
+      "id": "chuki",
+      "file": "chuki.mp3",
+      "hi": "चुकी",
+      "roman": "chuki",
+      "category": "helpers"
+    },
+    {
+      "id": "diya",
+      "file": "diya.mp3",
+      "hi": "दिया",
+      "roman": "diya",
+      "category": "helpers"
+    },
+    {
+      "id": "liya",
+      "file": "liya.mp3",
+      "hi": "लिया",
+      "roman": "liya",
+      "category": "helpers"
+    },
+    {
+      "id": "kiya",
+      "file": "kiya.mp3",
+      "hi": "किया",
+      "roman": "kiya",
+      "category": "helpers"
+    },
+    {
+      "id": "karna",
+      "file": "karna.mp3",
+      "hi": "करना",
+      "roman": "karna",
+      "category": "helpers"
+    },
+    {
+      "id": "hona",
+      "file": "hona.mp3",
+      "hi": "होना",
+      "roman": "hona",
+      "category": "helpers"
+    },
+    {
+      "id": "kar",
+      "file": "kar.mp3",
+      "hi": "कर",
+      "roman": "kar",
+      "category": "verbs"
+    },
+    {
+      "id": "karo",
+      "file": "karo.mp3",
+      "hi": "करो",
+      "roman": "karo",
+      "category": "verbs"
+    },
+    {
+      "id": "karti",
+      "file": "karti.mp3",
+      "hi": "करती",
+      "roman": "karti",
+      "category": "verbs"
+    },
+    {
+      "id": "karta",
+      "file": "karta.mp3",
+      "hi": "करता",
+      "roman": "karta",
+      "category": "verbs"
+    },
+    {
+      "id": "karte",
+      "file": "karte.mp3",
+      "hi": "करते",
+      "roman": "karte",
+      "category": "verbs"
+    },
+    {
+      "id": "karein",
+      "file": "karein.mp3",
+      "hi": "करें",
+      "roman": "karein",
+      "category": "verbs"
+    },
+    {
+      "id": "karungi",
+      "file": "karungi.mp3",
+      "hi": "करूंगी",
+      "roman": "karungi",
+      "category": "verbs"
+    },
+    {
+      "id": "karunga",
+      "file": "karunga.mp3",
+      "hi": "करूंगा",
+      "roman": "karunga",
+      "category": "verbs"
+    },
+    {
+      "id": "aao",
+      "file": "aao.mp3",
+      "hi": "आओ",
+      "roman": "aao",
+      "category": "verbs"
+    },
+    {
+      "id": "aana",
+      "file": "aana.mp3",
+      "hi": "आना",
+      "roman": "aana",
+      "category": "verbs"
+    },
+    {
+      "id": "aaya",
+      "file": "aaya.mp3",
+      "hi": "आया",
+      "roman": "aaya",
+      "category": "verbs"
+    },
+    {
+      "id": "aayi",
+      "file": "aayi.mp3",
+      "hi": "आई",
+      "roman": "aayi",
+      "category": "verbs"
+    },
+    {
+      "id": "aati",
+      "file": "aati.mp3",
+      "hi": "आती",
+      "roman": "aati",
+      "category": "verbs"
+    },
+    {
+      "id": "aata",
+      "file": "aata.mp3",
+      "hi": "आता",
+      "roman": "aata",
+      "category": "verbs"
+    },
+    {
+      "id": "jaao",
+      "file": "jaao.mp3",
+      "hi": "जाओ",
+      "roman": "jaao",
+      "category": "verbs"
+    },
+    {
+      "id": "jana",
+      "file": "jana.mp3",
+      "hi": "जाना",
+      "roman": "jana",
+      "category": "verbs"
+    },
+    {
+      "id": "jaati",
+      "file": "jaati.mp3",
+      "hi": "जाती",
+      "roman": "jaati",
+      "category": "verbs"
+    },
+    {
+      "id": "jaata",
+      "file": "jaata.mp3",
+      "hi": "जाता",
+      "roman": "jaata",
+      "category": "verbs"
+    },
+    {
+      "id": "jaa_rahi",
+      "file": "jaa_rahi.mp3",
+      "hi": "जा रही",
+      "roman": "jaa rahi",
+      "category": "verbs"
+    },
+    {
+      "id": "kha",
+      "file": "kha.mp3",
+      "hi": "खा",
+      "roman": "kha",
+      "category": "verbs"
+    },
+    {
+      "id": "khao",
+      "file": "khao.mp3",
+      "hi": "खाओ",
+      "roman": "khao",
+      "category": "verbs"
+    },
+    {
+      "id": "khana_verb",
+      "file": "khana_verb.mp3",
+      "hi": "खाना",
+      "roman": "khana",
+      "category": "verbs"
+    },
+    {
+      "id": "khaya",
+      "file": "khaya.mp3",
+      "hi": "खाया",
+      "roman": "khaya",
+      "category": "verbs"
+    },
+    {
+      "id": "kha_liya",
+      "file": "kha_liya.mp3",
+      "hi": "खा लिया",
+      "roman": "kha liya",
+      "category": "verbs"
+    },
+    {
+      "id": "pi",
+      "file": "pi.mp3",
+      "hi": "पी",
+      "roman": "pi",
+      "category": "verbs"
+    },
+    {
+      "id": "piyo",
+      "file": "piyo.mp3",
+      "hi": "पियो",
+      "roman": "piyo",
+      "category": "verbs"
+    },
+    {
+      "id": "peena",
+      "file": "peena.mp3",
+      "hi": "पीना",
+      "roman": "peena",
+      "category": "verbs"
+    },
+    {
+      "id": "piya",
+      "file": "piya.mp3",
+      "hi": "पिया",
+      "roman": "piya",
+      "category": "verbs"
+    },
+    {
+      "id": "so",
+      "file": "so.mp3",
+      "hi": "सो",
+      "roman": "so",
+      "category": "verbs"
+    },
+    {
+      "id": "sona",
+      "file": "sona.mp3",
+      "hi": "सोना",
+      "roman": "sona",
+      "category": "verbs"
+    },
+    {
+      "id": "so_jao",
+      "file": "so_jao.mp3",
+      "hi": "सो जाओ",
+      "roman": "so jao",
+      "category": "verbs"
+    },
+    {
+      "id": "uth",
+      "file": "uth.mp3",
+      "hi": "उठ",
+      "roman": "uth",
+      "category": "verbs"
+    },
+    {
+      "id": "utho",
+      "file": "utho.mp3",
+      "hi": "उठो",
+      "roman": "utho",
+      "category": "verbs"
+    },
+    {
+      "id": "uthna",
+      "file": "uthna.mp3",
+      "hi": "उठना",
+      "roman": "uthna",
+      "category": "verbs"
+    },
+    {
+      "id": "baitho",
+      "file": "baitho.mp3",
+      "hi": "बैठो",
+      "roman": "baitho",
+      "category": "verbs"
+    },
+    {
+      "id": "chale",
+      "file": "chale.mp3",
+      "hi": "चले",
+      "roman": "chale",
+      "category": "verbs"
+    },
+    {
+      "id": "chalna",
+      "file": "chalna.mp3",
+      "hi": "चलना",
+      "roman": "chalna",
+      "category": "verbs"
+    },
+    {
+      "id": "chal",
+      "file": "chal.mp3",
+      "hi": "चल",
+      "roman": "chal",
+      "category": "verbs"
+    },
+    {
+      "id": "dekh",
+      "file": "dekh.mp3",
+      "hi": "देख",
+      "roman": "dekh",
+      "category": "verbs"
+    },
+    {
+      "id": "dekhna",
+      "file": "dekhna.mp3",
+      "hi": "देखना",
+      "roman": "dekhna",
+      "category": "verbs"
+    },
+    {
+      "id": "dekhti",
+      "file": "dekhti.mp3",
+      "hi": "देखती",
+      "roman": "dekhti",
+      "category": "verbs"
+    },
+    {
+      "id": "sun",
+      "file": "sun.mp3",
+      "hi": "सुन",
+      "roman": "sun",
+      "category": "verbs"
+    },
+    {
+      "id": "sunna",
+      "file": "sunna.mp3",
+      "hi": "सुनना",
+      "roman": "sunna",
+      "category": "verbs"
+    },
+    {
+      "id": "bol",
+      "file": "bol.mp3",
+      "hi": "बोल",
+      "roman": "bol",
+      "category": "verbs"
+    },
+    {
+      "id": "bolna",
+      "file": "bolna.mp3",
+      "hi": "बोलना",
+      "roman": "bolna",
+      "category": "verbs"
+    },
+    {
+      "id": "bola",
+      "file": "bola.mp3",
+      "hi": "बोला",
+      "roman": "bola",
+      "category": "verbs"
+    },
+    {
+      "id": "boli",
+      "file": "boli.mp3",
+      "hi": "बोली",
+      "roman": "boli",
+      "category": "verbs"
+    },
+    {
+      "id": "kehna",
+      "file": "kehna.mp3",
+      "hi": "कहना",
+      "roman": "kehna",
+      "category": "verbs"
+    },
+    {
+      "id": "kaha",
+      "file": "kaha.mp3",
+      "hi": "कहा",
+      "roman": "kaha",
+      "category": "verbs"
+    },
+    {
+      "id": "batana",
+      "file": "batana.mp3",
+      "hi": "बताना",
+      "roman": "batana",
+      "category": "verbs"
+    },
+    {
+      "id": "batati",
+      "file": "batati.mp3",
+      "hi": "बताती",
+      "roman": "batati",
+      "category": "verbs"
+    },
+    {
+      "id": "bata",
+      "file": "bata.mp3",
+      "hi": "बता",
+      "roman": "bata",
+      "category": "verbs"
+    },
+    {
+      "id": "pooch",
+      "file": "pooch.mp3",
+      "hi": "पूछ",
+      "roman": "pooch",
+      "category": "verbs"
+    },
+    {
+      "id": "poochhna",
+      "file": "poochhna.mp3",
+      "hi": "पूछना",
+      "roman": "poochhna",
+      "category": "verbs"
+    },
+    {
+      "id": "padhna",
+      "file": "padhna.mp3",
+      "hi": "पढ़ना",
+      "roman": "padhna",
+      "category": "verbs"
+    },
+    {
+      "id": "padh",
+      "file": "padh.mp3",
+      "hi": "पढ़",
+      "roman": "padh",
+      "category": "verbs"
+    },
+    {
+      "id": "likhna",
+      "file": "likhna.mp3",
+      "hi": "लिखना",
+      "roman": "likhna",
+      "category": "verbs"
+    },
+    {
+      "id": "likh",
+      "file": "likh.mp3",
+      "hi": "लिख",
+      "roman": "likh",
+      "category": "verbs"
+    },
+    {
+      "id": "likho",
+      "file": "likho.mp3",
+      "hi": "लिखो",
+      "roman": "likho",
+      "category": "verbs"
+    },
+    {
+      "id": "samajhna",
+      "file": "samajhna.mp3",
+      "hi": "समझना",
+      "roman": "samajhna",
+      "category": "verbs"
+    },
+    {
+      "id": "samajh",
+      "file": "samajh.mp3",
+      "hi": "समझ",
+      "roman": "samajh",
+      "category": "verbs"
+    },
+    {
+      "id": "sochna",
+      "file": "sochna.mp3",
+      "hi": "सोचना",
+      "roman": "sochna",
+      "category": "verbs"
+    },
+    {
+      "id": "soch",
+      "file": "soch.mp3",
+      "hi": "सोच",
+      "roman": "soch",
+      "category": "verbs"
+    },
+    {
+      "id": "yaad",
+      "file": "yaad.mp3",
+      "hi": "याद",
+      "roman": "yaad",
+      "category": "verbs"
+    },
+    {
+      "id": "bhool",
+      "file": "bhool.mp3",
+      "hi": "भूल",
+      "roman": "bhool",
+      "category": "verbs"
+    },
+    {
+      "id": "jaanna",
+      "file": "jaanna.mp3",
+      "hi": "जानना",
+      "roman": "jaanna",
+      "category": "verbs"
+    },
+    {
+      "id": "jaanti",
+      "file": "jaanti.mp3",
+      "hi": "जानती",
+      "roman": "jaanti",
+      "category": "verbs"
+    },
+    {
+      "id": "jaanta",
+      "file": "jaanta.mp3",
+      "hi": "जानता",
+      "roman": "jaanta",
+      "category": "verbs"
+    },
+    {
+      "id": "dena",
+      "file": "dena.mp3",
+      "hi": "देना",
+      "roman": "dena",
+      "category": "verbs"
+    },
+    {
+      "id": "do",
+      "file": "do.mp3",
+      "hi": "दो",
+      "roman": "do",
+      "category": "verbs"
+    },
+    {
+      "id": "de",
+      "file": "de.mp3",
+      "hi": "दे",
+      "roman": "de",
+      "category": "verbs"
+    },
+    {
+      "id": "dijiye",
+      "file": "dijiye.mp3",
+      "hi": "दीजिए",
+      "roman": "dijiye",
+      "category": "verbs"
+    },
+    {
+      "id": "lena",
+      "file": "lena.mp3",
+      "hi": "लेना",
+      "roman": "lena",
+      "category": "verbs"
+    },
+    {
+      "id": "lo",
+      "file": "lo.mp3",
+      "hi": "लो",
+      "roman": "lo",
+      "category": "verbs"
+    },
+    {
+      "id": "le",
+      "file": "le.mp3",
+      "hi": "ले",
+      "roman": "le",
+      "category": "verbs"
+    },
+    {
+      "id": "lijiye",
+      "file": "lijiye.mp3",
+      "hi": "लीजिए",
+      "roman": "lijiye",
+      "category": "verbs"
+    },
+    {
+      "id": "rakhna",
+      "file": "rakhna.mp3",
+      "hi": "रखना",
+      "roman": "rakhna",
+      "category": "verbs"
+    },
+    {
+      "id": "rakho",
+      "file": "rakho.mp3",
+      "hi": "रखो",
+      "roman": "rakho",
+      "category": "verbs"
+    },
+    {
+      "id": "milna",
+      "file": "milna.mp3",
+      "hi": "मिलना",
+      "roman": "milna",
+      "category": "verbs"
+    },
+    {
+      "id": "mila",
+      "file": "mila.mp3",
+      "hi": "मिला",
+      "roman": "mila",
+      "category": "verbs"
+    },
+    {
+      "id": "mili",
+      "file": "mili.mp3",
+      "hi": "मिली",
+      "roman": "mili",
+      "category": "verbs"
+    },
+    {
+      "id": "banana",
+      "file": "banana.mp3",
+      "hi": "बनाना",
+      "roman": "banana",
+      "category": "verbs"
+    },
+    {
+      "id": "banao",
+      "file": "banao.mp3",
+      "hi": "बनाओ",
+      "roman": "banao",
+      "category": "verbs"
+    },
+    {
+      "id": "bana",
+      "file": "bana.mp3",
+      "hi": "बना",
+      "roman": "bana",
+      "category": "verbs"
+    },
+    {
+      "id": "kholna",
+      "file": "kholna.mp3",
+      "hi": "खोलना",
+      "roman": "kholna",
+      "category": "verbs"
+    },
+    {
+      "id": "khol",
+      "file": "khol.mp3",
+      "hi": "खोल",
+      "roman": "khol",
+      "category": "verbs"
+    },
+    {
+      "id": "kholo",
+      "file": "kholo.mp3",
+      "hi": "खोलो",
+      "roman": "kholo",
+      "category": "verbs"
+    },
+    {
+      "id": "khol_rahi",
+      "file": "khol_rahi.mp3",
+      "hi": "खोल रही",
+      "roman": "khol rahi",
+      "category": "verbs"
+    },
+    {
+      "id": "band",
+      "file": "band.mp3",
+      "hi": "बंद",
+      "roman": "band",
+      "category": "verbs"
+    },
+    {
+      "id": "chalao",
+      "file": "chalao.mp3",
+      "hi": "चलाओ",
+      "roman": "chalao",
+      "category": "verbs"
+    },
+    {
+      "id": "chala",
+      "file": "chala.mp3",
+      "hi": "चला",
+      "roman": "chala",
+      "category": "verbs"
+    },
+    {
+      "id": "roko",
+      "file": "roko.mp3",
+      "hi": "रोको",
+      "roman": "roko",
+      "category": "verbs"
+    },
+    {
+      "id": "rukna",
+      "file": "rukna.mp3",
+      "hi": "रुकना",
+      "roman": "rukna",
+      "category": "verbs"
+    },
+    {
+      "id": "shuru",
+      "file": "shuru.mp3",
+      "hi": "शुरू",
+      "roman": "shuru",
+      "category": "verbs"
+    },
+    {
+      "id": "khatam",
+      "file": "khatam.mp3",
+      "hi": "खत्म",
+      "roman": "khatam",
+      "category": "verbs"
+    },
+    {
+      "id": "bhejna",
+      "file": "bhejna.mp3",
+      "hi": "भेजना",
+      "roman": "bhejna",
+      "category": "verbs"
+    },
+    {
+      "id": "bhejo",
+      "file": "bhejo.mp3",
+      "hi": "भेजो",
+      "roman": "bhejo",
+      "category": "verbs"
+    },
+    {
+      "id": "lana",
+      "file": "lana.mp3",
+      "hi": "लाना",
+      "roman": "lana",
+      "category": "verbs"
+    },
+    {
+      "id": "lao",
+      "file": "lao.mp3",
+      "hi": "लाओ",
+      "roman": "lao",
+      "category": "verbs"
+    },
+    {
+      "id": "dhoondhna",
+      "file": "dhoondhna.mp3",
+      "hi": "ढूंढना",
+      "roman": "dhoondhna",
+      "category": "verbs"
+    },
+    {
+      "id": "dhoondh",
+      "file": "dhoondh.mp3",
+      "hi": "ढूंढ",
+      "roman": "dhoondh",
+      "category": "verbs"
+    },
+    {
+      "id": "badalna",
+      "file": "badalna.mp3",
+      "hi": "बदलना",
+      "roman": "badalna",
+      "category": "verbs"
+    },
+    {
+      "id": "badlo",
+      "file": "badlo.mp3",
+      "hi": "बदलो",
+      "roman": "badlo",
+      "category": "verbs"
+    },
+    {
+      "id": "lagana",
+      "file": "lagana.mp3",
+      "hi": "लगाना",
+      "roman": "lagana",
+      "category": "verbs"
+    },
+    {
+      "id": "lagao",
+      "file": "lagao.mp3",
+      "hi": "लगाओ",
+      "roman": "lagao",
+      "category": "verbs"
+    },
+    {
+      "id": "lagta",
+      "file": "lagta.mp3",
+      "hi": "लगता",
+      "roman": "lagta",
+      "category": "verbs"
+    },
+    {
+      "id": "lagti",
+      "file": "lagti.mp3",
+      "hi": "लगती",
+      "roman": "lagti",
+      "category": "verbs"
+    },
+    {
+      "id": "hatao",
+      "file": "hatao.mp3",
+      "hi": "हटाओ",
+      "roman": "hatao",
+      "category": "verbs"
+    },
+    {
+      "id": "mitao",
+      "file": "mitao.mp3",
+      "hi": "मिटाओ",
+      "roman": "mitao",
+      "category": "verbs"
+    },
+    {
+      "id": "pakdo",
+      "file": "pakdo.mp3",
+      "hi": "पकड़ो",
+      "roman": "pakdo",
+      "category": "verbs"
+    },
+    {
+      "id": "chhodo",
+      "file": "chhodo.mp3",
+      "hi": "छोड़ो",
+      "roman": "chhodo",
+      "category": "verbs"
+    },
+    {
+      "id": "intezar",
+      "file": "intezar.mp3",
+      "hi": "इंतज़ार",
+      "roman": "intezar",
+      "category": "verbs"
+    },
+    {
+      "id": "madad",
+      "file": "madad.mp3",
+      "hi": "मदद",
+      "roman": "madad",
+      "category": "verbs"
+    },
+    {
+      "id": "koshish",
+      "file": "koshish.mp3",
+      "hi": "कोशिश",
+      "roman": "koshish",
+      "category": "verbs"
+    },
+    {
+      "id": "chahta",
+      "file": "chahta.mp3",
+      "hi": "चाहता",
+      "roman": "chahta",
+      "category": "verbs"
+    },
+    {
+      "id": "chahti",
+      "file": "chahti.mp3",
+      "hi": "चाहती",
+      "roman": "chahti",
+      "category": "verbs"
+    },
+    {
+      "id": "pasand",
+      "file": "pasand.mp3",
+      "hi": "पसंद",
+      "roman": "pasand",
+      "category": "verbs"
+    },
+    {
+      "id": "pyar",
+      "file": "pyar.mp3",
+      "hi": "प्यार",
+      "roman": "pyar",
+      "category": "verbs"
+    },
+    {
+      "id": "hasna",
+      "file": "hasna.mp3",
+      "hi": "हंसना",
+      "roman": "hasna",
+      "category": "verbs"
+    },
+    {
+      "id": "rona",
+      "file": "rona.mp3",
+      "hi": "रोना",
+      "roman": "rona",
+      "category": "verbs"
+    },
+    {
+      "id": "khelna",
+      "file": "khelna.mp3",
+      "hi": "खेलना",
+      "roman": "khelna",
+      "category": "verbs"
+    },
+    {
+      "id": "khelo",
+      "file": "khelo.mp3",
+      "hi": "खेलो",
+      "roman": "khelo",
+      "category": "verbs"
+    },
+    {
+      "id": "kaam_kar",
+      "file": "kaam_kar.mp3",
+      "hi": "काम करना",
+      "roman": "kaam karna",
+      "category": "verbs"
+    },
+    {
+      "id": "aaram",
+      "file": "aaram.mp3",
+      "hi": "आराम",
+      "roman": "aaram",
+      "category": "verbs"
+    },
+    {
+      "id": "khareedna",
+      "file": "khareedna.mp3",
+      "hi": "खरीदना",
+      "roman": "khareedna",
+      "category": "verbs"
+    },
+    {
+      "id": "dikhana",
+      "file": "dikhana.mp3",
+      "hi": "दिखाना",
+      "roman": "dikhana",
+      "category": "verbs"
+    },
+    {
+      "id": "dikhao",
+      "file": "dikhao.mp3",
+      "hi": "दिखाओ",
+      "roman": "dikhao",
+      "category": "verbs"
+    },
+    {
+      "id": "bulao",
+      "file": "bulao.mp3",
+      "hi": "बुलाओ",
+      "roman": "bulao",
+      "category": "verbs"
+    },
+    {
+      "id": "pahunchna",
+      "file": "pahunchna.mp3",
+      "hi": "पहुंचना",
+      "roman": "pahunchna",
+      "category": "verbs"
+    },
+    {
+      "id": "check_kar",
+      "file": "check_kar.mp3",
+      "hi": "चेक",
+      "roman": "check",
+      "category": "verbs"
+    },
+    {
+      "id": "wait",
+      "file": "wait.mp3",
+      "hi": "वेट",
+      "roman": "wait",
+      "category": "verbs"
+    },
+    {
+      "id": "save_kar",
+      "file": "save_kar.mp3",
+      "hi": "सेव",
+      "roman": "save",
+      "category": "verbs"
+    },
+    {
+      "id": "delete_kar",
+      "file": "delete_kar.mp3",
+      "hi": "डिलीट",
+      "roman": "delete",
+      "category": "verbs"
+    },
+    {
+      "id": "copy_kar",
+      "file": "copy_kar.mp3",
+      "hi": "कॉपी",
+      "roman": "copy",
+      "category": "verbs"
+    },
+    {
+      "id": "paste_kar",
+      "file": "paste_kar.mp3",
+      "hi": "पेस्ट",
+      "roman": "paste",
+      "category": "verbs"
+    },
+    {
+      "id": "play_kar",
+      "file": "play_kar.mp3",
+      "hi": "प्ले",
+      "roman": "play",
+      "category": "verbs"
+    },
+    {
+      "id": "pause_kar",
+      "file": "pause_kar.mp3",
+      "hi": "पॉज़",
+      "roman": "pause",
+      "category": "verbs"
+    },
+    {
+      "id": "stop_kar",
+      "file": "stop_kar.mp3",
+      "hi": "स्टॉप",
+      "roman": "stop",
+      "category": "verbs"
+    },
+    {
+      "id": "start_kar",
+      "file": "start_kar.mp3",
+      "hi": "स्टार्ट",
+      "roman": "start",
+      "category": "verbs"
+    },
+    {
+      "id": "close_kar",
+      "file": "close_kar.mp3",
+      "hi": "क्लोज़",
+      "roman": "close",
+      "category": "verbs"
+    },
+    {
+      "id": "open_kar",
+      "file": "open_kar.mp3",
+      "hi": "ओपन",
+      "roman": "open",
+      "category": "verbs"
+    },
+    {
+      "id": "search_kar",
+      "file": "search_kar.mp3",
+      "hi": "सर्च",
+      "roman": "search",
+      "category": "verbs"
+    },
+    {
+      "id": "scroll_kar",
+      "file": "scroll_kar.mp3",
+      "hi": "स्क्रॉल",
+      "roman": "scroll",
+      "category": "verbs"
+    },
+    {
+      "id": "refresh_kar",
+      "file": "refresh_kar.mp3",
+      "hi": "रिफ्रेश",
+      "roman": "refresh",
+      "category": "verbs"
+    },
+    {
+      "id": "restart_kar",
+      "file": "restart_kar.mp3",
+      "hi": "रीस्टार्ट",
+      "roman": "restart",
+      "category": "verbs"
+    },
+    {
+      "id": "shutdown_kar",
+      "file": "shutdown_kar.mp3",
+      "hi": "शटडाउन",
+      "roman": "shutdown",
+      "category": "verbs"
+    },
+    {
+      "id": "mute_kar",
+      "file": "mute_kar.mp3",
+      "hi": "म्यूट",
+      "roman": "mute",
+      "category": "verbs"
+    },
+    {
+      "id": "unmute_kar",
+      "file": "unmute_kar.mp3",
+      "hi": "अनम्यूट",
+      "roman": "unmute",
+      "category": "verbs"
+    },
+    {
+      "id": "abhi",
+      "file": "abhi.mp3",
+      "hi": "अभी",
+      "roman": "abhi",
+      "category": "time"
+    },
+    {
+      "id": "ab",
+      "file": "ab.mp3",
+      "hi": "अब",
+      "roman": "ab",
+      "category": "time"
+    },
+    {
+      "id": "aaj",
+      "file": "aaj.mp3",
+      "hi": "आज",
+      "roman": "aaj",
+      "category": "time"
+    },
+    {
+      "id": "kal",
+      "file": "kal.mp3",
+      "hi": "कल",
+      "roman": "kal",
+      "category": "time"
+    },
+    {
+      "id": "parso",
+      "file": "parso.mp3",
+      "hi": "परसों",
+      "roman": "parso",
+      "category": "time"
+    },
+    {
+      "id": "subah",
+      "file": "subah.mp3",
+      "hi": "सुबह",
+      "roman": "subah",
+      "category": "time"
+    },
+    {
+      "id": "dopahar",
+      "file": "dopahar.mp3",
+      "hi": "दोपहर",
+      "roman": "dopahar",
+      "category": "time"
+    },
+    {
+      "id": "shaam",
+      "file": "shaam.mp3",
+      "hi": "शाम",
+      "roman": "shaam",
+      "category": "time"
+    },
+    {
+      "id": "raat",
+      "file": "raat.mp3",
+      "hi": "रात",
+      "roman": "raat",
+      "category": "time"
+    },
+    {
+      "id": "din",
+      "file": "din.mp3",
+      "hi": "दिन",
+      "roman": "din",
+      "category": "time"
+    },
+    {
+      "id": "hafta",
+      "file": "hafta.mp3",
+      "hi": "हफ्ता",
+      "roman": "hafta",
+      "category": "time"
+    },
+    {
+      "id": "mahina",
+      "file": "mahina.mp3",
+      "hi": "महीना",
+      "roman": "mahina",
+      "category": "time"
+    },
+    {
+      "id": "saal",
+      "file": "saal.mp3",
+      "hi": "साल",
+      "roman": "saal",
+      "category": "time"
+    },
+    {
+      "id": "samay",
+      "file": "samay.mp3",
+      "hi": "समय",
+      "roman": "samay",
+      "category": "time"
+    },
+    {
+      "id": "waqt",
+      "file": "waqt.mp3",
+      "hi": "वक्त",
+      "roman": "waqt",
+      "category": "time"
+    },
+    {
+      "id": "baje",
+      "file": "baje.mp3",
+      "hi": "बजे",
+      "roman": "baje",
+      "category": "time"
+    },
+    {
+      "id": "ghanta",
+      "file": "ghanta.mp3",
+      "hi": "घंटा",
+      "roman": "ghanta",
+      "category": "time"
+    },
+    {
+      "id": "ghante",
+      "file": "ghante.mp3",
+      "hi": "घंटे",
+      "roman": "ghante",
+      "category": "time"
+    },
+    {
+      "id": "minute",
+      "file": "minute.mp3",
+      "hi": "मिनट",
+      "roman": "minute",
+      "category": "time"
+    },
+    {
+      "id": "second",
+      "file": "second.mp3",
+      "hi": "सेकंड",
+      "roman": "second",
+      "category": "time"
+    },
+    {
+      "id": "turant",
+      "file": "turant.mp3",
+      "hi": "तुरंत",
+      "roman": "turant",
+      "category": "time"
+    },
+    {
+      "id": "jaldi",
+      "file": "jaldi.mp3",
+      "hi": "जल्दी",
+      "roman": "jaldi",
+      "category": "time"
+    },
+    {
+      "id": "der",
+      "file": "der.mp3",
+      "hi": "देर",
+      "roman": "der",
+      "category": "time"
+    },
+    {
+      "id": "hamesha",
+      "file": "hamesha.mp3",
+      "hi": "हमेशा",
+      "roman": "hamesha",
+      "category": "time"
+    },
+    {
+      "id": "kabhi",
+      "file": "kabhi.mp3",
+      "hi": "कभी",
+      "roman": "kabhi",
+      "category": "time"
+    },
+    {
+      "id": "roz",
+      "file": "roz.mp3",
+      "hi": "रोज़",
+      "roman": "roz",
+      "category": "time"
+    },
+    {
+      "id": "dubara",
+      "file": "dubara.mp3",
+      "hi": "दुबारा",
+      "roman": "dubara",
+      "category": "time"
+    },
+    {
+      "id": "aksar",
+      "file": "aksar.mp3",
+      "hi": "अक्सर",
+      "roman": "aksar",
+      "category": "time"
+    },
+    {
+      "id": "somwar",
+      "file": "somwar.mp3",
+      "hi": "सोमवार",
+      "roman": "somwar",
+      "category": "time"
+    },
+    {
+      "id": "mangalwar",
+      "file": "mangalwar.mp3",
+      "hi": "मंगलवार",
+      "roman": "mangalwar",
+      "category": "time"
+    },
+    {
+      "id": "budhwar",
+      "file": "budhwar.mp3",
+      "hi": "बुधवार",
+      "roman": "budhwar",
+      "category": "time"
+    },
+    {
+      "id": "guruwar",
+      "file": "guruwar.mp3",
+      "hi": "गुरुवार",
+      "roman": "guruwar",
+      "category": "time"
+    },
+    {
+      "id": "shukrawar",
+      "file": "shukrawar.mp3",
+      "hi": "शुक्रवार",
+      "roman": "shukrawar",
+      "category": "time"
+    },
+    {
+      "id": "shaniwar",
+      "file": "shaniwar.mp3",
+      "hi": "शनिवार",
+      "roman": "shaniwar",
+      "category": "time"
+    },
+    {
+      "id": "raviwar",
+      "file": "raviwar.mp3",
+      "hi": "रविवार",
+      "roman": "raviwar",
+      "category": "time"
+    },
+    {
+      "id": "num_0",
+      "file": "num_0.mp3",
+      "hi": "शून्य",
+      "roman": "zero",
+      "category": "numbers"
+    },
+    {
+      "id": "num_1",
+      "file": "num_1.mp3",
+      "hi": "एक",
+      "roman": "ek",
+      "category": "numbers"
+    },
+    {
+      "id": "num_3",
+      "file": "num_3.mp3",
+      "hi": "तीन",
+      "roman": "teen",
+      "category": "numbers"
+    },
+    {
+      "id": "num_4",
+      "file": "num_4.mp3",
+      "hi": "चार",
+      "roman": "chaar",
+      "category": "numbers"
+    },
+    {
+      "id": "num_5",
+      "file": "num_5.mp3",
+      "hi": "पांच",
+      "roman": "paanch",
+      "category": "numbers"
+    },
+    {
+      "id": "num_6",
+      "file": "num_6.mp3",
+      "hi": "छह",
+      "roman": "chhah",
+      "category": "numbers"
+    },
+    {
+      "id": "num_7",
+      "file": "num_7.mp3",
+      "hi": "सात",
+      "roman": "saat",
+      "category": "numbers"
+    },
+    {
+      "id": "num_8",
+      "file": "num_8.mp3",
+      "hi": "आठ",
+      "roman": "aath",
+      "category": "numbers"
+    },
+    {
+      "id": "num_9",
+      "file": "num_9.mp3",
+      "hi": "नौ",
+      "roman": "nau",
+      "category": "numbers"
+    },
+    {
+      "id": "num_10",
+      "file": "num_10.mp3",
+      "hi": "दस",
+      "roman": "das",
+      "category": "numbers"
+    },
+    {
+      "id": "num_11",
+      "file": "num_11.mp3",
+      "hi": "ग्यारह",
+      "roman": "gyarah",
+      "category": "numbers"
+    },
+    {
+      "id": "num_12",
+      "file": "num_12.mp3",
+      "hi": "बारह",
+      "roman": "barah",
+      "category": "numbers"
+    },
+    {
+      "id": "num_13",
+      "file": "num_13.mp3",
+      "hi": "तेरह",
+      "roman": "terah",
+      "category": "numbers"
+    },
+    {
+      "id": "num_14",
+      "file": "num_14.mp3",
+      "hi": "चौदह",
+      "roman": "chaudah",
+      "category": "numbers"
+    },
+    {
+      "id": "num_15",
+      "file": "num_15.mp3",
+      "hi": "पंद्रह",
+      "roman": "pandrah",
+      "category": "numbers"
+    },
+    {
+      "id": "num_16",
+      "file": "num_16.mp3",
+      "hi": "सोलह",
+      "roman": "solah",
+      "category": "numbers"
+    },
+    {
+      "id": "num_17",
+      "file": "num_17.mp3",
+      "hi": "सत्रह",
+      "roman": "satrah",
+      "category": "numbers"
+    },
+    {
+      "id": "num_18",
+      "file": "num_18.mp3",
+      "hi": "अठारह",
+      "roman": "atharah",
+      "category": "numbers"
+    },
+    {
+      "id": "num_19",
+      "file": "num_19.mp3",
+      "hi": "उन्नीस",
+      "roman": "unnees",
+      "category": "numbers"
+    },
+    {
+      "id": "num_20",
+      "file": "num_20.mp3",
+      "hi": "बीस",
+      "roman": "bees",
+      "category": "numbers"
+    },
+    {
+      "id": "num_25",
+      "file": "num_25.mp3",
+      "hi": "पच्चीस",
+      "roman": "pachchees",
+      "category": "numbers"
+    },
+    {
+      "id": "num_30",
+      "file": "num_30.mp3",
+      "hi": "तीस",
+      "roman": "tees",
+      "category": "numbers"
+    },
+    {
+      "id": "num_40",
+      "file": "num_40.mp3",
+      "hi": "चालीस",
+      "roman": "chalees",
+      "category": "numbers"
+    },
+    {
+      "id": "num_45",
+      "file": "num_45.mp3",
+      "hi": "पैंतालीस",
+      "roman": "paintalees",
+      "category": "numbers"
+    },
+    {
+      "id": "num_50",
+      "file": "num_50.mp3",
+      "hi": "पचास",
+      "roman": "pachas",
+      "category": "numbers"
+    },
+    {
+      "id": "num_60",
+      "file": "num_60.mp3",
+      "hi": "साठ",
+      "roman": "saath",
+      "category": "numbers"
+    },
+    {
+      "id": "num_70",
+      "file": "num_70.mp3",
+      "hi": "सत्तर",
+      "roman": "sattar",
+      "category": "numbers"
+    },
+    {
+      "id": "num_80",
+      "file": "num_80.mp3",
+      "hi": "अस्सी",
+      "roman": "assi",
+      "category": "numbers"
+    },
+    {
+      "id": "num_90",
+      "file": "num_90.mp3",
+      "hi": "नब्बे",
+      "roman": "nabbe",
+      "category": "numbers"
+    },
+    {
+      "id": "num_100",
+      "file": "num_100.mp3",
+      "hi": "सौ",
+      "roman": "sau",
+      "category": "numbers"
+    },
+    {
+      "id": "num_1000",
+      "file": "num_1000.mp3",
+      "hi": "हज़ार",
+      "roman": "hazaar",
+      "category": "numbers"
+    },
+    {
+      "id": "aadha",
+      "file": "aadha.mp3",
+      "hi": "आधा",
+      "roman": "aadha",
+      "category": "numbers"
+    },
+    {
+      "id": "dedh",
+      "file": "dedh.mp3",
+      "hi": "डेढ़",
+      "roman": "dedh",
+      "category": "numbers"
+    },
+    {
+      "id": "dhai",
+      "file": "dhai.mp3",
+      "hi": "ढाई",
+      "roman": "dhai",
+      "category": "numbers"
+    },
+    {
+      "id": "pehla",
+      "file": "pehla.mp3",
+      "hi": "पहला",
+      "roman": "pehla",
+      "category": "numbers"
+    },
+    {
+      "id": "doosra",
+      "file": "doosra.mp3",
+      "hi": "दूसरा",
+      "roman": "doosra",
+      "category": "numbers"
+    },
+    {
+      "id": "teesra",
+      "file": "teesra.mp3",
+      "hi": "तीसरा",
+      "roman": "teesra",
+      "category": "numbers"
+    },
+    {
+      "id": "aakhiri",
+      "file": "aakhiri.mp3",
+      "hi": "आखिरी",
+      "roman": "aakhiri",
+      "category": "numbers"
+    },
+    {
+      "id": "bada",
+      "file": "bada.mp3",
+      "hi": "बड़ा",
+      "roman": "bada",
+      "category": "adjectives"
+    },
+    {
+      "id": "badi",
+      "file": "badi.mp3",
+      "hi": "बड़ी",
+      "roman": "badi",
+      "category": "adjectives"
+    },
+    {
+      "id": "chhota",
+      "file": "chhota.mp3",
+      "hi": "छोटा",
+      "roman": "chhota",
+      "category": "adjectives"
+    },
+    {
+      "id": "chhoti",
+      "file": "chhoti.mp3",
+      "hi": "छोटी",
+      "roman": "chhoti",
+      "category": "adjectives"
+    },
+    {
+      "id": "naya",
+      "file": "naya.mp3",
+      "hi": "नया",
+      "roman": "naya",
+      "category": "adjectives"
+    },
+    {
+      "id": "nayi",
+      "file": "nayi.mp3",
+      "hi": "नयी",
+      "roman": "nayi",
+      "category": "adjectives"
+    },
+    {
+      "id": "purana",
+      "file": "purana.mp3",
+      "hi": "पुराना",
+      "roman": "purana",
+      "category": "adjectives"
+    },
+    {
+      "id": "sundar",
+      "file": "sundar.mp3",
+      "hi": "सुंदर",
+      "roman": "sundar",
+      "category": "adjectives"
+    },
+    {
+      "id": "pyara",
+      "file": "pyara.mp3",
+      "hi": "प्यारा",
+      "roman": "pyara",
+      "category": "adjectives"
+    },
+    {
+      "id": "pyari",
+      "file": "pyari.mp3",
+      "hi": "प्यारी",
+      "roman": "pyari",
+      "category": "adjectives"
+    },
+    {
+      "id": "bura",
+      "file": "bura.mp3",
+      "hi": "बुरा",
+      "roman": "bura",
+      "category": "adjectives"
+    },
+    {
+      "id": "kharab",
+      "file": "kharab.mp3",
+      "hi": "खराब",
+      "roman": "kharab",
+      "category": "adjectives"
+    },
+    {
+      "id": "aasan",
+      "file": "aasan.mp3",
+      "hi": "आसान",
+      "roman": "aasan",
+      "category": "adjectives"
+    },
+    {
+      "id": "mushkil",
+      "file": "mushkil.mp3",
+      "hi": "मुश्किल",
+      "roman": "mushkil",
+      "category": "adjectives"
+    },
+    {
+      "id": "zaroori",
+      "file": "zaroori.mp3",
+      "hi": "ज़रूरी",
+      "roman": "zaroori",
+      "category": "adjectives"
+    },
+    {
+      "id": "tez",
+      "file": "tez.mp3",
+      "hi": "तेज़",
+      "roman": "tez",
+      "category": "adjectives"
+    },
+    {
+      "id": "dheere",
+      "file": "dheere.mp3",
+      "hi": "धीरे",
+      "roman": "dheere",
+      "category": "adjectives"
+    },
+    {
+      "id": "garam",
+      "file": "garam.mp3",
+      "hi": "गरम",
+      "roman": "garam",
+      "category": "adjectives"
+    },
+    {
+      "id": "thanda",
+      "file": "thanda.mp3",
+      "hi": "ठंडा",
+      "roman": "thanda",
+      "category": "adjectives"
+    },
+    {
+      "id": "saaf",
+      "file": "saaf.mp3",
+      "hi": "साफ",
+      "roman": "saaf",
+      "category": "adjectives"
+    },
+    {
+      "id": "ganda",
+      "file": "ganda.mp3",
+      "hi": "गंदा",
+      "roman": "ganda",
+      "category": "adjectives"
+    },
+    {
+      "id": "lamba",
+      "file": "lamba.mp3",
+      "hi": "लम्बा",
+      "roman": "lamba",
+      "category": "adjectives"
+    },
+    {
+      "id": "mehnga",
+      "file": "mehnga.mp3",
+      "hi": "महंगा",
+      "roman": "mehnga",
+      "category": "adjectives"
+    },
+    {
+      "id": "sasta",
+      "file": "sasta.mp3",
+      "hi": "सस्ता",
+      "roman": "sasta",
+      "category": "adjectives"
+    },
+    {
+      "id": "bhaari",
+      "file": "bhaari.mp3",
+      "hi": "भारी",
+      "roman": "bhaari",
+      "category": "adjectives"
+    },
+    {
+      "id": "halka",
+      "file": "halka.mp3",
+      "hi": "हल्का",
+      "roman": "halka",
+      "category": "adjectives"
+    },
+    {
+      "id": "poora",
+      "file": "poora.mp3",
+      "hi": "पूरा",
+      "roman": "poora",
+      "category": "adjectives"
+    },
+    {
+      "id": "khali",
+      "file": "khali.mp3",
+      "hi": "खाली",
+      "roman": "khali",
+      "category": "adjectives"
+    },
+    {
+      "id": "bhara",
+      "file": "bhara.mp3",
+      "hi": "भरा",
+      "roman": "bhara",
+      "category": "adjectives"
+    },
+    {
+      "id": "khula",
+      "file": "khula.mp3",
+      "hi": "खुला",
+      "roman": "khula",
+      "category": "adjectives"
+    },
+    {
+      "id": "seedha",
+      "file": "seedha.mp3",
+      "hi": "सीधा",
+      "roman": "seedha",
+      "category": "adjectives"
+    },
+    {
+      "id": "ulta",
+      "file": "ulta.mp3",
+      "hi": "उल्टा",
+      "roman": "ulta",
+      "category": "adjectives"
+    },
+    {
+      "id": "asli",
+      "file": "asli.mp3",
+      "hi": "असली",
+      "roman": "asli",
+      "category": "adjectives"
+    },
+    {
+      "id": "khaas",
+      "file": "khaas.mp3",
+      "hi": "खास",
+      "roman": "khaas",
+      "category": "adjectives"
+    },
+    {
+      "id": "taiyar",
+      "file": "taiyar.mp3",
+      "hi": "तैयार",
+      "roman": "taiyar",
+      "category": "adjectives"
+    },
+    {
+      "id": "busy",
+      "file": "busy.mp3",
+      "hi": "बिज़ी",
+      "roman": "busy",
+      "category": "adjectives"
+    },
+    {
+      "id": "free",
+      "file": "free.mp3",
+      "hi": "फ्री",
+      "roman": "free",
+      "category": "adjectives"
+    },
+    {
+      "id": "khush",
+      "file": "khush.mp3",
+      "hi": "खुश",
+      "roman": "khush",
+      "category": "emotions"
+    },
+    {
+      "id": "udas",
+      "file": "udas.mp3",
+      "hi": "उदास",
+      "roman": "udas",
+      "category": "emotions"
+    },
+    {
+      "id": "gussa",
+      "file": "gussa.mp3",
+      "hi": "गुस्सा",
+      "roman": "gussa",
+      "category": "emotions"
+    },
+    {
+      "id": "thaka",
+      "file": "thaka.mp3",
+      "hi": "थका",
+      "roman": "thaka",
+      "category": "emotions"
+    },
+    {
+      "id": "thaki",
+      "file": "thaki.mp3",
+      "hi": "थकी",
+      "roman": "thaki",
+      "category": "emotions"
+    },
+    {
+      "id": "bhookh",
+      "file": "bhookh.mp3",
+      "hi": "भूख",
+      "roman": "bhookh",
+      "category": "emotions"
+    },
+    {
+      "id": "pyaas",
+      "file": "pyaas.mp3",
+      "hi": "प्यास",
+      "roman": "pyaas",
+      "category": "emotions"
+    },
+    {
+      "id": "neend",
+      "file": "neend.mp3",
+      "hi": "नींद",
+      "roman": "neend",
+      "category": "emotions"
+    },
+    {
+      "id": "dard",
+      "file": "dard.mp3",
+      "hi": "दर्द",
+      "roman": "dard",
+      "category": "emotions"
+    },
+    {
+      "id": "darr",
+      "file": "darr.mp3",
+      "hi": "डर",
+      "roman": "darr",
+      "category": "emotions"
+    },
+    {
+      "id": "chinta",
+      "file": "chinta.mp3",
+      "hi": "चिंता",
+      "roman": "chinta",
+      "category": "emotions"
+    },
+    {
+      "id": "maza",
+      "file": "maza.mp3",
+      "hi": "मज़ा",
+      "roman": "maza",
+      "category": "emotions"
+    },
+    {
+      "id": "shanti",
+      "file": "shanti.mp3",
+      "hi": "शांति",
+      "roman": "shanti",
+      "category": "emotions"
+    },
+    {
+      "id": "sehat",
+      "file": "sehat.mp3",
+      "hi": "सेहत",
+      "roman": "sehat",
+      "category": "emotions"
+    },
+    {
+      "id": "tabiyat",
+      "file": "tabiyat.mp3",
+      "hi": "तबीयत",
+      "roman": "tabiyat",
+      "category": "emotions"
+    },
+    {
+      "id": "ghar",
+      "file": "ghar.mp3",
+      "hi": "घर",
+      "roman": "ghar",
+      "category": "daily_life"
+    },
+    {
+      "id": "kamra",
+      "file": "kamra.mp3",
+      "hi": "कमरा",
+      "roman": "kamra",
+      "category": "daily_life"
+    },
+    {
+      "id": "office",
+      "file": "office.mp3",
+      "hi": "ऑफिस",
+      "roman": "office",
+      "category": "daily_life"
+    },
+    {
+      "id": "school",
+      "file": "school.mp3",
+      "hi": "स्कूल",
+      "roman": "school",
+      "category": "daily_life"
+    },
+    {
+      "id": "college",
+      "file": "college.mp3",
+      "hi": "कॉलेज",
+      "roman": "college",
+      "category": "daily_life"
+    },
+    {
+      "id": "bazaar",
+      "file": "bazaar.mp3",
+      "hi": "बाज़ार",
+      "roman": "bazaar",
+      "category": "daily_life"
+    },
+    {
+      "id": "dukaan",
+      "file": "dukaan.mp3",
+      "hi": "दुकान",
+      "roman": "dukaan",
+      "category": "daily_life"
+    },
+    {
+      "id": "paani",
+      "file": "paani.mp3",
+      "hi": "पानी",
+      "roman": "paani",
+      "category": "food_life"
+    },
+    {
+      "id": "chai",
+      "file": "chai.mp3",
+      "hi": "चाय",
+      "roman": "chai",
+      "category": "food_life"
+    },
+    {
+      "id": "coffee",
+      "file": "coffee.mp3",
+      "hi": "कॉफी",
+      "roman": "coffee",
+      "category": "food_life"
+    },
+    {
+      "id": "doodh",
+      "file": "doodh.mp3",
+      "hi": "दूध",
+      "roman": "doodh",
+      "category": "food_life"
+    },
+    {
+      "id": "roti",
+      "file": "roti.mp3",
+      "hi": "रोटी",
+      "roman": "roti",
+      "category": "food_life"
+    },
+    {
+      "id": "chawal",
+      "file": "chawal.mp3",
+      "hi": "चावल",
+      "roman": "chawal",
+      "category": "food_life"
+    },
+    {
+      "id": "daal",
+      "file": "daal.mp3",
+      "hi": "दाल",
+      "roman": "daal",
+      "category": "food_life"
+    },
+    {
+      "id": "sabzi",
+      "file": "sabzi.mp3",
+      "hi": "सब्ज़ी",
+      "roman": "sabzi",
+      "category": "food_life"
+    },
+    {
+      "id": "nashta",
+      "file": "nashta.mp3",
+      "hi": "नाश्ता",
+      "roman": "nashta",
+      "category": "food_life"
+    },
+    {
+      "id": "lunch",
+      "file": "lunch.mp3",
+      "hi": "लंच",
+      "roman": "lunch",
+      "category": "food_life"
+    },
+    {
+      "id": "dinner",
+      "file": "dinner.mp3",
+      "hi": "डिनर",
+      "roman": "dinner",
+      "category": "food_life"
+    },
+    {
+      "id": "fal",
+      "file": "fal.mp3",
+      "hi": "फल",
+      "roman": "fal",
+      "category": "food_life"
+    },
+    {
+      "id": "mithai",
+      "file": "mithai.mp3",
+      "hi": "मिठाई",
+      "roman": "mithai",
+      "category": "food_life"
+    },
+    {
+      "id": "namak",
+      "file": "namak.mp3",
+      "hi": "नमक",
+      "roman": "namak",
+      "category": "food_life"
+    },
+    {
+      "id": "cheeni",
+      "file": "cheeni.mp3",
+      "hi": "चीनी",
+      "roman": "cheeni",
+      "category": "food_life"
+    },
+    {
+      "id": "dawai",
+      "file": "dawai.mp3",
+      "hi": "दवाई",
+      "roman": "dawai",
+      "category": "food_life"
+    },
+    {
+      "id": "dost",
+      "file": "dost.mp3",
+      "hi": "दोस्त",
+      "roman": "dost",
+      "category": "people"
+    },
+    {
+      "id": "bhai",
+      "file": "bhai.mp3",
+      "hi": "भाई",
+      "roman": "bhai",
+      "category": "people"
+    },
+    {
+      "id": "behen",
+      "file": "behen.mp3",
+      "hi": "बहन",
+      "roman": "behen",
+      "category": "people"
+    },
+    {
+      "id": "maa",
+      "file": "maa.mp3",
+      "hi": "मां",
+      "roman": "maa",
+      "category": "people"
+    },
+    {
+      "id": "papa",
+      "file": "papa.mp3",
+      "hi": "पापा",
+      "roman": "papa",
+      "category": "people"
+    },
+    {
+      "id": "parivar",
+      "file": "parivar.mp3",
+      "hi": "परिवार",
+      "roman": "parivar",
+      "category": "people"
+    },
+    {
+      "id": "log",
+      "file": "log.mp3",
+      "hi": "लोग",
+      "roman": "log",
+      "category": "people"
+    },
+    {
+      "id": "aadmi",
+      "file": "aadmi.mp3",
+      "hi": "आदमी",
+      "roman": "aadmi",
+      "category": "people"
+    },
+    {
+      "id": "aurat",
+      "file": "aurat.mp3",
+      "hi": "औरत",
+      "roman": "aurat",
+      "category": "people"
+    },
+    {
+      "id": "bacha",
+      "file": "bacha.mp3",
+      "hi": "बच्चा",
+      "roman": "bacha",
+      "category": "people"
+    },
+    {
+      "id": "naam",
+      "file": "naam.mp3",
+      "hi": "नाम",
+      "roman": "naam",
+      "category": "daily_life"
+    },
+    {
+      "id": "kaam",
+      "file": "kaam.mp3",
+      "hi": "काम",
+      "roman": "kaam",
+      "category": "daily_life"
+    },
+    {
+      "id": "baat",
+      "file": "baat.mp3",
+      "hi": "बात",
+      "roman": "baat",
+      "category": "daily_life"
+    },
+    {
+      "id": "cheez",
+      "file": "cheez.mp3",
+      "hi": "चीज़",
+      "roman": "cheez",
+      "category": "daily_life"
+    },
+    {
+      "id": "jagah",
+      "file": "jagah.mp3",
+      "hi": "जगह",
+      "roman": "jagah",
+      "category": "daily_life"
+    },
+    {
+      "id": "raasta",
+      "file": "raasta.mp3",
+      "hi": "रास्ता",
+      "roman": "raasta",
+      "category": "daily_life"
+    },
+    {
+      "id": "paisa",
+      "file": "paisa.mp3",
+      "hi": "पैसा",
+      "roman": "paisa",
+      "category": "daily_life"
+    },
+    {
+      "id": "paise",
+      "file": "paise.mp3",
+      "hi": "पैसे",
+      "roman": "paise",
+      "category": "daily_life"
+    },
+    {
+      "id": "rupye",
+      "file": "rupye.mp3",
+      "hi": "रुपये",
+      "roman": "rupye",
+      "category": "daily_life"
+    },
+    {
+      "id": "kitaab",
+      "file": "kitaab.mp3",
+      "hi": "किताब",
+      "roman": "kitaab",
+      "category": "daily_life"
+    },
+    {
+      "id": "khabar",
+      "file": "khabar.mp3",
+      "hi": "खबर",
+      "roman": "khabar",
+      "category": "daily_life"
+    },
+    {
+      "id": "mausam",
+      "file": "mausam.mp3",
+      "hi": "मौसम",
+      "roman": "mausam",
+      "category": "daily_life"
+    },
+    {
+      "id": "baarish",
+      "file": "baarish.mp3",
+      "hi": "बारिश",
+      "roman": "baarish",
+      "category": "daily_life"
+    },
+    {
+      "id": "dhoop",
+      "file": "dhoop.mp3",
+      "hi": "धूप",
+      "roman": "dhoop",
+      "category": "daily_life"
+    },
+    {
+      "id": "sardi",
+      "file": "sardi.mp3",
+      "hi": "सर्दी",
+      "roman": "sardi",
+      "category": "daily_life"
+    },
+    {
+      "id": "garmi",
+      "file": "garmi.mp3",
+      "hi": "गर्मी",
+      "roman": "garmi",
+      "category": "daily_life"
+    },
+    {
+      "id": "hawa",
+      "file": "hawa.mp3",
+      "hi": "हवा",
+      "roman": "hawa",
+      "category": "daily_life"
+    },
+    {
+      "id": "barf",
+      "file": "barf.mp3",
+      "hi": "बर्फ",
+      "roman": "barf",
+      "category": "daily_life"
+    },
+    {
+      "id": "kapde",
+      "file": "kapde.mp3",
+      "hi": "कपड़े",
+      "roman": "kapde",
+      "category": "daily_life"
+    },
+    {
+      "id": "darwaza",
+      "file": "darwaza.mp3",
+      "hi": "दरवाज़ा",
+      "roman": "darwaza",
+      "category": "daily_life"
+    },
+    {
+      "id": "khidki",
+      "file": "khidki.mp3",
+      "hi": "खिड़की",
+      "roman": "khidki",
+      "category": "daily_life"
+    },
+    {
+      "id": "bistar",
+      "file": "bistar.mp3",
+      "hi": "बिस्तर",
+      "roman": "bistar",
+      "category": "daily_life"
+    },
+    {
+      "id": "gaadi",
+      "file": "gaadi.mp3",
+      "hi": "गाड़ी",
+      "roman": "gaadi",
+      "category": "daily_life"
+    },
+    {
+      "id": "dil",
+      "file": "dil.mp3",
+      "hi": "दिल",
+      "roman": "dil",
+      "category": "daily_life"
+    },
+    {
+      "id": "dimag",
+      "file": "dimag.mp3",
+      "hi": "दिमाग",
+      "roman": "dimag",
+      "category": "daily_life"
+    },
+    {
+      "id": "haath",
+      "file": "haath.mp3",
+      "hi": "हाथ",
+      "roman": "haath",
+      "category": "daily_life"
+    },
+    {
+      "id": "aankh",
+      "file": "aankh.mp3",
+      "hi": "आंख",
+      "roman": "aankh",
+      "category": "daily_life"
+    },
+    {
+      "id": "sar",
+      "file": "sar.mp3",
+      "hi": "सर",
+      "roman": "sar",
+      "category": "daily_life"
+    },
+    {
+      "id": "aawaz",
+      "file": "aawaz.mp3",
+      "hi": "आवाज़",
+      "roman": "aawaz",
+      "category": "daily_life"
+    },
+    {
+      "id": "zindagi",
+      "file": "zindagi.mp3",
+      "hi": "ज़िंदगी",
+      "roman": "zindagi",
+      "category": "daily_life"
+    },
+    {
+      "id": "sapna",
+      "file": "sapna.mp3",
+      "hi": "सपना",
+      "roman": "sapna",
+      "category": "daily_life"
+    },
+    {
+      "id": "duniya",
+      "file": "duniya.mp3",
+      "hi": "दुनिया",
+      "roman": "duniya",
+      "category": "daily_life"
+    },
+    {
+      "id": "matlab",
+      "file": "matlab.mp3",
+      "hi": "मतलब",
+      "roman": "matlab",
+      "category": "daily_life"
+    },
+    {
+      "id": "wajah",
+      "file": "wajah.mp3",
+      "hi": "वजह",
+      "roman": "wajah",
+      "category": "daily_life"
+    },
+    {
+      "id": "tarika",
+      "file": "tarika.mp3",
+      "hi": "तरीका",
+      "roman": "tarika",
+      "category": "daily_life"
+    },
+    {
+      "id": "sawaal",
+      "file": "sawaal.mp3",
+      "hi": "सवाल",
+      "roman": "sawaal",
+      "category": "daily_life"
+    },
+    {
+      "id": "jawaab",
+      "file": "jawaab.mp3",
+      "hi": "जवाब",
+      "roman": "jawaab",
+      "category": "daily_life"
+    },
+    {
+      "id": "shabd",
+      "file": "shabd.mp3",
+      "hi": "शब्द",
+      "roman": "shabd",
+      "category": "daily_life"
+    },
+    {
+      "id": "kahani",
+      "file": "kahani.mp3",
+      "hi": "कहानी",
+      "roman": "kahani",
+      "category": "daily_life"
+    },
+    {
+      "id": "gaana",
+      "file": "gaana.mp3",
+      "hi": "गाना",
+      "roman": "gaana",
+      "category": "daily_life"
+    },
+    {
+      "id": "geet",
+      "file": "geet.mp3",
+      "hi": "गीत",
+      "roman": "geet",
+      "category": "daily_life"
+    },
+    {
+      "id": "sangeet",
+      "file": "sangeet.mp3",
+      "hi": "संगीत",
+      "roman": "sangeet",
+      "category": "daily_life"
+    },
+    {
+      "id": "tasveer",
+      "file": "tasveer.mp3",
+      "hi": "तस्वीर",
+      "roman": "tasveer",
+      "category": "daily_life"
+    },
+    {
+      "id": "computer",
+      "file": "computer.mp3",
+      "hi": "कंप्यूटर",
+      "roman": "computer",
+      "category": "tech"
+    },
+    {
+      "id": "laptop",
+      "file": "laptop.mp3",
+      "hi": "लैपटॉप",
+      "roman": "laptop",
+      "category": "tech"
+    },
+    {
+      "id": "phone",
+      "file": "phone.mp3",
+      "hi": "फोन",
+      "roman": "phone",
+      "category": "tech"
+    },
+    {
+      "id": "internet",
+      "file": "internet.mp3",
+      "hi": "इंटरनेट",
+      "roman": "internet",
+      "category": "tech"
+    },
+    {
+      "id": "wifi",
+      "file": "wifi.mp3",
+      "hi": "वाईफाई",
+      "roman": "wifi",
+      "category": "tech"
+    },
+    {
+      "id": "battery",
+      "file": "battery.mp3",
+      "hi": "बैटरी",
+      "roman": "battery",
+      "category": "tech"
+    },
+    {
+      "id": "screen",
+      "file": "screen.mp3",
+      "hi": "स्क्रीन",
+      "roman": "screen",
+      "category": "tech"
+    },
+    {
+      "id": "screenshot",
+      "file": "screenshot.mp3",
+      "hi": "स्क्रीनशॉट",
+      "roman": "screenshot",
+      "category": "tech"
+    },
+    {
+      "id": "volume",
+      "file": "volume.mp3",
+      "hi": "वॉल्यूम",
+      "roman": "volume",
+      "category": "tech"
+    },
+    {
+      "id": "mic",
+      "file": "mic.mp3",
+      "hi": "माइक",
+      "roman": "mic",
+      "category": "tech"
+    },
+    {
+      "id": "speaker",
+      "file": "speaker.mp3",
+      "hi": "स्पीकर",
+      "roman": "speaker",
+      "category": "tech"
+    },
+    {
+      "id": "chrome",
+      "file": "chrome.mp3",
+      "hi": "क्रोम",
+      "roman": "chrome",
+      "category": "tech"
+    },
+    {
+      "id": "youtube",
+      "file": "youtube.mp3",
+      "hi": "यूट्यूब",
+      "roman": "youtube",
+      "category": "tech"
+    },
+    {
+      "id": "google",
+      "file": "google.mp3",
+      "hi": "गूगल",
+      "roman": "google",
+      "category": "tech"
+    },
+    {
+      "id": "notepad",
+      "file": "notepad.mp3",
+      "hi": "नोटपैड",
+      "roman": "notepad",
+      "category": "tech"
+    },
+    {
+      "id": "calculator",
+      "file": "calculator.mp3",
+      "hi": "कैलकुलेटर",
+      "roman": "calculator",
+      "category": "tech"
+    },
+    {
+      "id": "folder",
+      "file": "folder.mp3",
+      "hi": "फोल्डर",
+      "roman": "folder",
+      "category": "tech"
+    },
+    {
+      "id": "downloads",
+      "file": "downloads.mp3",
+      "hi": "डाउनलोड्स",
+      "roman": "downloads",
+      "category": "tech"
+    },
+    {
+      "id": "file",
+      "file": "file.mp3",
+      "hi": "फाइल",
+      "roman": "file",
+      "category": "tech"
+    },
+    {
+      "id": "app",
+      "file": "app.mp3",
+      "hi": "ऐप",
+      "roman": "app",
+      "category": "tech"
+    },
+    {
+      "id": "window",
+      "file": "window.mp3",
+      "hi": "विंडो",
+      "roman": "window",
+      "category": "tech"
+    },
+    {
+      "id": "video",
+      "file": "video.mp3",
+      "hi": "वीडियो",
+      "roman": "video",
+      "category": "tech"
+    },
+    {
+      "id": "music",
+      "file": "music.mp3",
+      "hi": "म्यूज़िक",
+      "roman": "music",
+      "category": "tech"
+    },
+    {
+      "id": "song",
+      "file": "song.mp3",
+      "hi": "सॉन्ग",
+      "roman": "song",
+      "category": "tech"
+    },
+    {
+      "id": "message",
+      "file": "message.mp3",
+      "hi": "मैसेज",
+      "roman": "message",
+      "category": "tech"
+    },
+    {
+      "id": "email",
+      "file": "email.mp3",
+      "hi": "ईमेल",
+      "roman": "email",
+      "category": "tech"
+    },
+    {
+      "id": "code",
+      "file": "code.mp3",
+      "hi": "कोड",
+      "roman": "code",
+      "category": "tech"
+    },
+    {
+      "id": "settings",
+      "file": "settings.mp3",
+      "hi": "सेटिंग्स",
+      "roman": "settings",
+      "category": "tech"
+    },
+    {
+      "id": "alarm",
+      "file": "alarm.mp3",
+      "hi": "अलार्म",
+      "roman": "alarm",
+      "category": "tech"
+    },
+    {
+      "id": "reminder",
+      "file": "reminder.mp3",
+      "hi": "रिमाइंडर",
+      "roman": "reminder",
+      "category": "tech"
+    },
+    {
+      "id": "timer",
+      "file": "timer.mp3",
+      "hi": "टाइमर",
+      "roman": "timer",
+      "category": "tech"
+    },
+    {
+      "id": "password",
+      "file": "password.mp3",
+      "hi": "पासवर्ड",
+      "roman": "password",
+      "category": "tech"
+    },
+    {
+      "id": "update",
+      "file": "update.mp3",
+      "hi": "अपडेट",
+      "roman": "update",
+      "category": "tech"
+    },
+    {
+      "id": "error",
+      "file": "error.mp3",
+      "hi": "एरर",
+      "roman": "error",
+      "category": "tech"
+    },
+    {
+      "id": "payment",
+      "file": "payment.mp3",
+      "hi": "पेमेंट",
+      "roman": "payment",
+      "category": "tech"
+    },
+    {
+      "id": "order",
+      "file": "order.mp3",
+      "hi": "ऑर्डर",
+      "roman": "order",
+      "category": "tech"
+    },
+    {
+      "id": "confirm",
+      "file": "confirm.mp3",
+      "hi": "कन्फर्म",
+      "roman": "confirm",
+      "category": "tech"
+    },
+    {
+      "id": "lucky",
+      "file": "lucky.mp3",
+      "hi": "लकी",
+      "roman": "lucky",
+      "category": "people"
+    },
+    {
+      "id": "tomesh",
+      "file": "tomesh.mp3",
+      "hi": "टोमेश",
+      "roman": "tomesh",
+      "category": "people"
+    },
+    {
+      "id": "ph_good_morning",
+      "file": "ph_good_morning.mp3",
+      "hi": "गुड मॉर्निंग लकी! आज का दिन अच्छा रहे।",
+      "roman": "good morning lucky",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_good_afternoon",
+      "file": "ph_good_afternoon.mp3",
+      "hi": "गुड आफ्टरनून! दोपहर का खाना खा लिया?",
+      "roman": "good afternoon khana kha liya",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_good_evening",
+      "file": "ph_good_evening.mp3",
+      "hi": "गुड इवनिंग! शाम कैसी रही?",
+      "roman": "good evening shaam kaisi rahi",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_good_night",
+      "file": "ph_good_night.mp3",
+      "hi": "गुड नाइट! अच्छे से सो जाइए।",
+      "roman": "good night acche se so jaiye",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_dinner_check",
+      "file": "ph_dinner_check.mp3",
+      "hi": "क्या आपने डिनर कर लिया?",
+      "roman": "kya aapne dinner kar liya",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_lunch_check",
+      "file": "ph_lunch_check.mp3",
+      "hi": "लंच का समय हो गया है, कुछ खा लीजिए।",
+      "roman": "lunch ka samay ho gaya hai",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_water_break",
+      "file": "ph_water_break.mp3",
+      "hi": "थोड़ा पानी पी लीजिए, सेहत के लिए अच्छा है।",
+      "roman": "thoda paani pi lijiye",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_rest_break",
+      "file": "ph_rest_break.mp3",
+      "hi": "आप काफी देर से काम कर रहे हैं, थोड़ा आराम कर लीजिए।",
+      "roman": "aap kaafi der se kaam kar rahe hain thoda aaram kar lijiye",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_eyes_break",
+      "file": "ph_eyes_break.mp3",
+      "hi": "आंखों को थोड़ा आराम दीजिए, दो मिनट स्क्रीन से दूर देखिए।",
+      "roman": "aankhon ko thoda aaram dijiye",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_listening",
+      "file": "ph_listening.mp3",
+      "hi": "हां जी बोलिए, मैं सुन रही हूं।",
+      "roman": "haan ji boliye main sun rahi hoon",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_didnt_hear",
+      "file": "ph_didnt_hear.mp3",
+      "hi": "माफ कीजिए, मुझे ठीक से सुनाई नहीं दिया।",
+      "roman": "maaf kijiye mujhe theek se sunai nahi diya",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_checking",
+      "file": "ph_checking.mp3",
+      "hi": "रुकिए, मैं अभी चेक करती हूं।",
+      "roman": "rukiye main abhi check karti hoon",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_working",
+      "file": "ph_working.mp3",
+      "hi": "ठीक है, मैं अभी कर देती हूं।",
+      "roman": "theek hai main abhi kar deti hoon",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_done",
+      "file": "ph_done.mp3",
+      "hi": "हो गया! और कुछ मदद चाहिए?",
+      "roman": "ho gaya aur kuch madad chahiye",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_chrome_open",
+      "file": "ph_chrome_open.mp3",
+      "hi": "क्रोम खोल रही हूं।",
+      "roman": "chrome khol rahi hoon",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_notepad_open",
+      "file": "ph_notepad_open.mp3",
+      "hi": "नोटपैड खोल रही हूं।",
+      "roman": "notepad khol rahi hoon",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_downloads_open",
+      "file": "ph_downloads_open.mp3",
+      "hi": "डाउनलोड्स फोल्डर खोल रही हूं।",
+      "roman": "downloads folder khol rahi hoon",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_music_play",
+      "file": "ph_music_play.mp3",
+      "hi": "गाना चला रही हूं।",
+      "roman": "gaana chala rahi hoon",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_tab_closed",
+      "file": "ph_tab_closed.mp3",
+      "hi": "टैब बंद कर दिया है।",
+      "roman": "tab band kar diya hai",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_vol_up",
+      "file": "ph_vol_up.mp3",
+      "hi": "वॉल्यूम बढ़ा दिया है।",
+      "roman": "volume badha diya hai",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_vol_down",
+      "file": "ph_vol_down.mp3",
+      "hi": "वॉल्यूम कम कर दिया है।",
+      "roman": "volume kam kar diya hai",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_muted",
+      "file": "ph_muted.mp3",
+      "hi": "आवाज़ म्यूट कर दी है।",
+      "roman": "aawaz mute kar di hai",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_screenshot",
+      "file": "ph_screenshot.mp3",
+      "hi": "स्क्रीनशॉट सेव कर लिया है।",
+      "roman": "screenshot save kar liya hai",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_reminder_set",
+      "file": "ph_reminder_set.mp3",
+      "hi": "ठीक है, मैंने आपका रिमाइंडर सेट कर दिया है।",
+      "roman": "theek hai maine aapka reminder set kar diya hai",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_shutdown_soon",
+      "file": "ph_shutdown_soon.mp3",
+      "hi": "ठीक है, आपका कंप्यूटर जल्द ही शटडाउन हो जाएगा।",
+      "roman": "theek hai aapka computer jald hi shutdown ho jayega",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_remembered",
+      "file": "ph_remembered.mp3",
+      "hi": "जी, मैंने यह बात याद रख ली है।",
+      "roman": "ji maine yeh baat yaad rakh li hai",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_mic_muted",
+      "file": "ph_mic_muted.mp3",
+      "hi": "आपका माइक म्यूट है, कृपया पहले उसे ऑन कीजिए।",
+      "roman": "aapka mic mute hai",
+      "category": "phrases"
+    },
+    {
+      "id": "ph_welcome",
+      "file": "ph_welcome.mp3",
+      "hi": "कोई बात नहीं, मैं हमेशा आपकी मदद के लिए हूं।",
+      "roman": "koi baat nahi main hamesha aapki madad ke liye hoon",
+      "category": "phrases"
+    }
+  ]
+}
