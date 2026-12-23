@@ -195,7 +195,7 @@ void MainWindow::create_child_controls() {
         hwnd_, reinterpret_cast<HMENU>(static_cast<INT_PTR>(ID_COMPOSER_EDIT)), GetModuleHandleW(nullptr), nullptr
     );
     SendMessageW(edit_composer_, WM_SETFONT, reinterpret_cast<WPARAM>(font_composer_), TRUE);
-    SendMessageW(edit_composer_, EM_SETCUEBANNER, FALSE, reinterpret_cast<LPARAM>(L"Message Zephyr AI..."));
+    SendMessageW(edit_composer_, EM_SETCUEBANNER, FALSE, reinterpret_cast<LPARAM>(L"Ask Siku in Hindi or English..."));
     SetWindowSubclass(edit_composer_, composer_proc_static, 1, reinterpret_cast<DWORD_PTR>(this));
 
     edit_search_ = CreateWindowExW(
@@ -233,18 +233,18 @@ void MainWindow::update_layout(float w, float h) {
     float main_x = sb_w;
     float main_w = client_w_ - sb_w;
 
-    // Sidebar controls
+    // Sidebar controls (brand header row -> New Chat button -> Search -> List)
     if (show_sidebar) {
-        btn_new_chat_ = { 12.0f, 12.0f, sb_w - 50.0f, 44.0f };
-        btn_sidebar_toggle_ = { sb_w - 44.0f, 12.0f, sb_w - 10.0f, 44.0f };
+        btn_sidebar_toggle_ = { sb_w - 44.0f, 10.0f, sb_w - 10.0f, 42.0f };
+        btn_new_chat_ = { 12.0f, 50.0f, sb_w - 12.0f, 84.0f };
         btn_theme_ = { 12.0f, client_h_ - 46.0f, 46.0f, client_h_ - 12.0f };
         btn_settings_ = { 52.0f, client_h_ - 46.0f, sb_w - 12.0f, client_h_ - 12.0f };
-        sidebar_list_rect_ = { 0.0f, 94.0f, sb_w, client_h_ - 54.0f };
+        sidebar_list_rect_ = { 0.0f, 134.0f, sb_w, client_h_ - 54.0f };
 
         if (edit_search_) {
             ShowWindow(edit_search_, SW_SHOW);
             SetWindowPos(edit_search_, nullptr,
-                         dip_to_px(38.0f), dip_to_px(59.0f),
+                         dip_to_px(38.0f), dip_to_px(99.0f),
                          dip_to_px(sb_w - 56.0f), dip_to_px(22.0f),
                          SWP_NOZORDER);
         }
@@ -390,15 +390,11 @@ void MainWindow::draw_sidebar(const Theme& t, float h) {
     brush_->SetColor(t.border);
     rt_->DrawLine({ sidebar_w_, 0 }, { sidebar_w_, h }, brush_, 1.0f);
 
-    // New Chat button
-    brush_->SetColor(hover_new_chat_ ? t.bg_hover : t.bg_elevated);
-    rt_->FillRoundedRectangle(D2D1::RoundedRect(btn_new_chat_, 8.0f, 8.0f), brush_);
-    brush_->SetColor(t.border);
-    rt_->DrawRoundedRectangle(D2D1::RoundedRect(btn_new_chat_, 8.0f, 8.0f), brush_, 1.0f);
+    // Siku Snowflake Brand Header Row
+    icons::draw_zephyr_logo(rt_, brush_, t.accent, t.accent_alt, 27.0f, 26.0f, 10.5f);
     brush_->SetColor(t.text_primary);
-    icons::draw_plus(rt_, brush_, btn_new_chat_.left + 16.0f, (btn_new_chat_.top + btn_new_chat_.bottom) * 0.5f, 5.5f);
     if (fmt_ui_bold_) {
-        rt_->DrawText(L"New Chat", 8, fmt_ui_bold_, { btn_new_chat_.left + 30.0f, btn_new_chat_.top, btn_new_chat_.right - 8.0f, btn_new_chat_.bottom }, brush_);
+        rt_->DrawText(L"Siku", 4, fmt_ui_bold_, { 46.0f, 10.0f, 140.0f, 42.0f }, brush_);
     }
 
     // Collapse sidebar icon button
@@ -410,14 +406,28 @@ void MainWindow::draw_sidebar(const Theme& t, float h) {
     icons::draw_sidebar_toggle(rt_, brush_, (btn_sidebar_toggle_.left + btn_sidebar_toggle_.right) * 0.5f,
                                (btn_sidebar_toggle_.top + btn_sidebar_toggle_.bottom) * 0.5f, 7.5f);
 
-    // Search box pill
-    D2D1_RECT_F sbox = { 12.0f, 54.0f, sidebar_w_ - 12.0f, 86.0f };
+    // Primary frost-pink tinted New Chat button
+    brush_->SetColor(hover_new_chat_
+        ? D2D1::ColorF(t.accent.r, t.accent.g, t.accent.b, t.is_dark ? 0.28f : 0.20f)
+        : D2D1::ColorF(t.accent.r, t.accent.g, t.accent.b, t.is_dark ? 0.16f : 0.11f));
+    rt_->FillRoundedRectangle(D2D1::RoundedRect(btn_new_chat_, 10.0f, 10.0f), brush_);
+    brush_->SetColor(hover_new_chat_ ? t.accent : D2D1::ColorF(t.accent.r, t.accent.g, t.accent.b, 0.45f));
+    rt_->DrawRoundedRectangle(D2D1::RoundedRect(btn_new_chat_, 10.0f, 10.0f), brush_, 1.0f);
+    brush_->SetColor(t.accent);
+    icons::draw_plus(rt_, brush_, btn_new_chat_.left + 18.0f, (btn_new_chat_.top + btn_new_chat_.bottom) * 0.5f, 5.5f, 1.8f);
+    brush_->SetColor(t.text_primary);
+    if (fmt_ui_bold_) {
+        rt_->DrawText(L"New Chat", 8, fmt_ui_bold_, { btn_new_chat_.left + 34.0f, btn_new_chat_.top, btn_new_chat_.right - 8.0f, btn_new_chat_.bottom }, brush_);
+    }
+
+    // Search box pill with focus ring
+    D2D1_RECT_F sbox = { 12.0f, 94.0f, sidebar_w_ - 12.0f, 126.0f };
     brush_->SetColor(hex_color(t.is_dark ? 0x1B1426 : 0xFFFFFF));
-    rt_->FillRoundedRectangle(D2D1::RoundedRect(sbox, 8.0f, 8.0f), brush_);
-    brush_->SetColor(t.border);
-    rt_->DrawRoundedRectangle(D2D1::RoundedRect(sbox, 8.0f, 8.0f), brush_, 1.0f);
-    brush_->SetColor(t.text_muted);
-    icons::draw_search(rt_, brush_, 26.0f, 70.0f, 5.5f);
+    rt_->FillRoundedRectangle(D2D1::RoundedRect(sbox, 9.0f, 9.0f), brush_);
+    brush_->SetColor(search_focused_ ? t.border_focus : t.border);
+    rt_->DrawRoundedRectangle(D2D1::RoundedRect(sbox, 9.0f, 9.0f), brush_, search_focused_ ? 1.4f : 1.0f);
+    brush_->SetColor(search_focused_ ? t.accent : t.text_muted);
+    icons::draw_search(rt_, brush_, 26.0f, 110.0f, 5.5f);
 
     // Conversation list (grouped by date)
     sidebar_hits_.clear();
@@ -453,6 +463,11 @@ void MainWindow::draw_sidebar(const Theme& t, float h) {
             if (active || hovered) {
                 brush_->SetColor(active ? t.bg_active_item : t.bg_hover);
                 rt_->FillRoundedRectangle(D2D1::RoundedRect(row, 8.0f, 8.0f), brush_);
+                if (active) {
+                    // Crisp left frost-pink accent indicator bar
+                    brush_->SetColor(t.accent);
+                    rt_->FillRoundedRectangle(D2D1::RoundedRect({ row.left + 2.0f, row.top + 7.0f, row.left + 5.0f, row.bottom - 7.0f }, 1.5f, 1.5f), brush_);
+                }
             }
             std::wstring wtitle = utf8_to_wide(cs.title);
             brush_->SetColor(active ? t.text_primary : t.text_secondary);
@@ -513,7 +528,13 @@ void MainWindow::draw_sidebar(const Theme& t, float h) {
     }
 }
 
-void MainWindow::draw_header(const Theme& t, float /*main_x*/, float /*main_w*/) {
+void MainWindow::draw_header(const Theme& t, float main_x, float main_w) {
+    // Crisp subtle top bar divider
+    brush_->SetColor(D2D1::ColorF(t.bg_sidebar.r, t.bg_sidebar.g, t.bg_sidebar.b, 0.35f));
+    rt_->FillRectangle({ main_x, 0.0f, main_x + main_w, header_h_ }, brush_);
+    brush_->SetColor(D2D1::ColorF(t.border.r, t.border.g, t.border.b, t.is_dark ? 0.55f : 0.70f));
+    rt_->DrawLine({ main_x, header_h_ - 0.5f }, { main_x + main_w, header_h_ - 0.5f }, brush_, 1.0f);
+
     bool show_sidebar = app_.settings().sidebar_open && client_w_ >= 640.0f;
     if (!show_sidebar) {
         if (hover_sidebar_toggle_) {
@@ -548,17 +569,22 @@ void MainWindow::draw_header(const Theme& t, float /*main_x*/, float /*main_w*/)
         icons::draw_gear(rt_, brush_, (btn_settings_.left + btn_settings_.right) * 0.5f, (btn_settings_.top + btn_settings_.bottom) * 0.5f, 6.5f);
     }
 
-    // Active model selector pill
-    if (hover_model_pill_) {
-        brush_->SetColor(t.bg_hover);
-        rt_->FillRoundedRectangle(D2D1::RoundedRect(btn_model_pill_, 8.0f, 8.0f), brush_);
-    }
+    // Elevated active model selector pill with live status dot & chevron
+    brush_->SetColor(hover_model_pill_ ? t.bg_hover : t.bg_elevated);
+    rt_->FillRoundedRectangle(D2D1::RoundedRect(btn_model_pill_, 15.0f, 15.0f), brush_);
+    brush_->SetColor(hover_model_pill_ ? t.accent : t.border);
+    rt_->DrawRoundedRectangle(D2D1::RoundedRect(btn_model_pill_, 15.0f, 15.0f), brush_, 1.0f);
+    // Tiny live status dot (green if local llama active, pink otherwise)
+    brush_->SetColor(app_.local_llama().is_running() ? hex_color(0x22C55E) : t.accent);
+    rt_->FillEllipse(D2D1::Ellipse({ btn_model_pill_.left + 14.0f, (btn_model_pill_.top + btn_model_pill_.bottom) * 0.5f }, 3.4f, 3.4f), brush_);
     std::wstring label = utf8_to_wide(app_.active_model_name());
     brush_->SetColor(t.text_primary);
     if (fmt_ui_bold_) {
         rt_->DrawText(label.c_str(), static_cast<UINT32>(label.size()), fmt_ui_bold_,
-                     { btn_model_pill_.left + 10.0f, btn_model_pill_.top, btn_model_pill_.right - 10.0f, btn_model_pill_.bottom }, brush_);
+                     { btn_model_pill_.left + 25.0f, btn_model_pill_.top, btn_model_pill_.right - 26.0f, btn_model_pill_.bottom }, brush_);
     }
+    brush_->SetColor(t.text_muted);
+    icons::draw_chevron_down(rt_, brush_, btn_model_pill_.right - 14.0f, (btn_model_pill_.top + btn_model_pill_.bottom) * 0.5f, 4.0f, 1.4f);
 
     // Header right: Speaker TTS toggle button
     if (hover_tts_) {
@@ -607,13 +633,21 @@ void MainWindow::draw_header(const Theme& t, float /*main_x*/, float /*main_w*/)
 }
 
 void MainWindow::draw_composer(const Theme& t, float /*main_x*/, float /*main_w*/, float h) {
+    // Soft layered elevation shadow under composer pill (0 KB extra RAM)
+    brush_->SetColor(D2D1::ColorF(0.0f, 0.0f, 0.0f, t.is_dark ? 0.28f : 0.06f));
+    rt_->FillRoundedRectangle(D2D1::RoundedRect({ composer_rect_.left, composer_rect_.top + 3.0f, composer_rect_.right, composer_rect_.bottom + 3.0f }, 22.0f, 22.0f), brush_);
+    brush_->SetColor(D2D1::ColorF(t.accent.r, t.accent.g, t.accent.b, composer_focused_ ? (t.is_dark ? 0.14f : 0.10f) : 0.0f));
+    if (composer_focused_) {
+        rt_->FillRoundedRectangle(D2D1::RoundedRect({ composer_rect_.left - 2.0f, composer_rect_.top - 2.0f, composer_rect_.right + 2.0f, composer_rect_.bottom + 2.0f }, 24.0f, 24.0f), brush_);
+    }
+
     // Rounded pill container around native EDIT control
     bool live_on = app_.is_live_voice();
     bool listening = app_.voice().is_listening();
     brush_->SetColor(t.bg_composer);
     rt_->FillRoundedRectangle(D2D1::RoundedRect(composer_rect_, 22.0f, 22.0f), brush_);
-    brush_->SetColor(listening ? t.collar_red : (live_on ? t.accent_alt : t.border));
-    rt_->DrawRoundedRectangle(D2D1::RoundedRect(composer_rect_, 22.0f, 22.0f), brush_, (listening || live_on) ? 1.8f : 1.0f);
+    brush_->SetColor(listening ? t.collar_red : (live_on ? t.accent_alt : (composer_focused_ ? t.border_focus : t.border)));
+    rt_->DrawRoundedRectangle(D2D1::RoundedRect(composer_rect_, 22.0f, 22.0f), brush_, (listening || live_on || composer_focused_) ? 1.6f : 1.0f);
 
     // Continuous LIVE Voice pill button (GPT Voice / hands-free loop!)
     brush_->SetColor(live_on ? t.collar_red : (hover_live_ ? t.bg_hover : t.bg_elevated));
@@ -662,7 +696,7 @@ void MainWindow::draw_composer(const Theme& t, float /*main_x*/, float /*main_w*
 
     // Tiny subtle footer hint
     if (fmt_small_) {
-        std::wstring hint = L"Enter send  ·  Ctrl+M mic  ·  Ctrl+Shift+M LIVE voice  ·  Ctrl+N new chat  ·  Ctrl+, settings";
+        std::wstring hint = L"Enter send  ·  Shift+Enter newline  ·  Ctrl+M mic  ·  Ctrl+Shift+M LIVE";
         brush_->SetColor(t.text_muted);
         fmt_small_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
         rt_->DrawText(hint.c_str(), static_cast<UINT32>(hint.size()), fmt_small_,
@@ -932,6 +966,10 @@ void MainWindow::handle_key_shortcut(WPARAM vk) {
 
 LRESULT CALLBACK MainWindow::composer_proc_static(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp, UINT_PTR, DWORD_PTR data) {
     auto* self = reinterpret_cast<MainWindow*>(data);
+    if (msg == WM_SETFOCUS || msg == WM_KILLFOCUS) {
+        self->composer_focused_ = (msg == WM_SETFOCUS);
+        InvalidateRect(self->hwnd_, nullptr, FALSE);
+    }
     if (msg == WM_PAINT) {
         LRESULT r = DefSubclassProc(hwnd, msg, wp, lp);
         if (GetWindowTextLengthW(hwnd) == 0) {
@@ -939,11 +977,11 @@ LRESULT CALLBACK MainWindow::composer_proc_static(HWND hwnd, UINT msg, WPARAM wp
             if (hdc) {
                 HFONT old_font = static_cast<HFONT>(SelectObject(hdc, self->font_composer_));
                 SetBkMode(hdc, TRANSPARENT);
-                SetTextColor(hdc, self->theme_.is_dark ? RGB(0x8E, 0x8E, 0x8E) : RGB(0x76, 0x76, 0x80));
+                SetTextColor(hdc, self->theme_.is_dark ? RGB(0xA4, 0x8C, 0xB2) : RGB(0x98, 0x6F, 0x8D));
                 RECT rc{};
                 GetClientRect(hwnd, &rc);
                 rc.left += 2;
-                DrawTextW(hdc, L"Ask Siku anything... (or press Ctrl+M)", -1, &rc, DT_LEFT | DT_TOP | DT_NOPREFIX);
+                DrawTextW(hdc, L"Ask Siku in Hindi or English... (Ctrl+M)", -1, &rc, DT_LEFT | DT_TOP | DT_NOPREFIX);
                 SelectObject(hdc, old_font);
                 ReleaseDC(hwnd, hdc);
             }
@@ -978,6 +1016,10 @@ LRESULT CALLBACK MainWindow::composer_proc_static(HWND hwnd, UINT msg, WPARAM wp
 
 LRESULT CALLBACK MainWindow::search_proc_static(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp, UINT_PTR, DWORD_PTR data) {
     auto* self = reinterpret_cast<MainWindow*>(data);
+    if (msg == WM_SETFOCUS || msg == WM_KILLFOCUS) {
+        self->search_focused_ = (msg == WM_SETFOCUS);
+        InvalidateRect(self->hwnd_, nullptr, FALSE);
+    }
     if (msg == WM_KEYUP || msg == WM_CHAR || msg == WM_PASTE) {
         LRESULT r = DefSubclassProc(hwnd, msg, wp, lp);
         std::string q = get_edit_utf8(hwnd);

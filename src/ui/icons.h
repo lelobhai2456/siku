@@ -142,20 +142,72 @@ inline void draw_snowflake(ID2D1RenderTarget* rt, ID2D1Brush* b, float cx, float
 }
 
 inline void draw_zephyr_logo(ID2D1RenderTarget* rt, ID2D1SolidColorBrush* b, D2D1_COLOR_F accent, D2D1_COLOR_F ice, float cx, float cy, float r) {
-    // Soft winter-pink frost halo
-    b->SetColor(D2D1::ColorF(accent.r, accent.g, accent.b, 0.22f));
-    rt->FillEllipse(D2D1::Ellipse({ cx, cy }, r * 1.48f, r * 1.48f), b);
+    // Layered winter-pink & ice-blue frost halos (pure vector, 0 KB RAM)
+    if (r >= 16.0f) {
+        b->SetColor(D2D1::ColorF(accent.r, accent.g, accent.b, 0.12f));
+        rt->FillEllipse(D2D1::Ellipse({ cx, cy }, r * 1.66f, r * 1.66f), b);
+        b->SetColor(D2D1::ColorF(ice.r, ice.g, ice.b, 0.18f));
+        rt->FillEllipse(D2D1::Ellipse({ cx, cy }, r * 1.32f, r * 1.32f), b);
+        b->SetColor(D2D1::ColorF(accent.r, accent.g, accent.b, 0.30f));
+        rt->DrawEllipse(D2D1::Ellipse({ cx, cy }, r * 1.32f, r * 1.32f), b, 1.0f);
+    } else {
+        b->SetColor(D2D1::ColorF(accent.r, accent.g, accent.b, 0.16f));
+        rt->FillEllipse(D2D1::Ellipse({ cx, cy }, r * 1.28f, r * 1.28f), b);
+    }
     // Core pink frost disc
     b->SetColor(accent);
     rt->FillEllipse(D2D1::Ellipse({ cx, cy }, r, r), b);
     // Crisp white 6-point snowflake inside
     b->SetColor(D2D1::ColorF(D2D1::ColorF::White));
-    draw_snowflake(rt, b, cx, cy, r * 0.68f, 2.0f);
+    draw_snowflake(rt, b, cx, cy, r * 0.66f, std::max(1.2f, r * 0.08f));
     // Delicate ice-blue winter sparkles around emblem
-    b->SetColor(ice);
-    draw_sparkle(rt, b, cx + r * 1.32f, cy - r * 0.92f, r * 0.28f, 1.4f);
-    b->SetColor(D2D1::ColorF(accent.r, accent.g, accent.b, 0.85f));
-    draw_sparkle(rt, b, cx - r * 1.30f, cy + r * 0.74f, r * 0.22f, 1.2f);
+    if (r >= 16.0f) {
+        b->SetColor(ice);
+        draw_sparkle(rt, b, cx + r * 1.30f, cy - r * 0.90f, r * 0.26f, 1.4f);
+        b->SetColor(D2D1::ColorF(accent.r, accent.g, accent.b, 0.85f));
+        draw_sparkle(rt, b, cx - r * 1.26f, cy + r * 0.74f, r * 0.20f, 1.2f);
+    }
+}
+
+inline void draw_chevron_down(ID2D1RenderTarget* rt, ID2D1Brush* b, float cx, float cy, float r, float w = 1.4f) {
+    rt->DrawLine({ cx - r, cy - r * 0.45f }, { cx, cy + r * 0.45f }, b, w);
+    rt->DrawLine({ cx, cy + r * 0.45f }, { cx + r, cy - r * 0.45f }, b, w);
+}
+
+inline void draw_music_note(ID2D1RenderTarget* rt, ID2D1Brush* b, float cx, float cy, float r, float w = 1.4f) {
+    rt->DrawLine({ cx - r * 0.2f, cy + r * 0.48f }, { cx - r * 0.2f, cy - r * 0.70f }, b, w);
+    rt->DrawLine({ cx - r * 0.2f, cy - r * 0.70f }, { cx + r * 0.62f, cy - r * 0.48f }, b, w);
+    rt->DrawLine({ cx + r * 0.62f, cy - r * 0.48f }, { cx + r * 0.62f, cy + r * 0.28f }, b, w);
+    rt->FillEllipse(D2D1::Ellipse({ cx - r * 0.44f, cy + r * 0.50f }, r * 0.28f, r * 0.22f), b);
+    rt->FillEllipse(D2D1::Ellipse({ cx + r * 0.38f, cy + r * 0.30f }, r * 0.28f, r * 0.22f), b);
+}
+
+inline void draw_code_brackets(ID2D1RenderTarget* rt, ID2D1Brush* b, float cx, float cy, float r, float w = 1.4f) {
+    // <
+    rt->DrawLine({ cx - r * 0.40f, cy - r * 0.46f }, { cx - r * 0.88f, cy }, b, w);
+    rt->DrawLine({ cx - r * 0.88f, cy }, { cx - r * 0.40f, cy + r * 0.46f }, b, w);
+    // >
+    rt->DrawLine({ cx + r * 0.40f, cy - r * 0.46f }, { cx + r * 0.88f, cy }, b, w);
+    rt->DrawLine({ cx + r * 0.88f, cy }, { cx + r * 0.40f, cy + r * 0.46f }, b, w);
+    // /
+    rt->DrawLine({ cx + r * 0.14f, cy - r * 0.58f }, { cx - r * 0.14f, cy + r * 0.58f }, b, w);
+}
+
+inline void draw_tab_icon(ID2D1RenderTarget* rt, ID2D1Brush* b, float cx, float cy, float r, float w = 1.3f) {
+    rt->DrawRoundedRectangle(D2D1::RoundedRect({ cx - r * 0.85f, cy - r * 0.62f, cx + r * 0.85f, cy + r * 0.68f }, 2.0f, 2.0f), b, w);
+    rt->DrawLine({ cx - r * 0.85f, cy - r * 0.20f }, { cx + r * 0.85f, cy - r * 0.20f }, b, w);
+    // Tiny X on tab corner
+    float xc = cx + r * 0.42f, yc = cy + r * 0.24f, xr = r * 0.20f;
+    rt->DrawLine({ xc - xr, yc - xr }, { xc + xr, yc + xr }, b, w * 0.9f);
+    rt->DrawLine({ xc + xr, yc - xr }, { xc - xr, yc + xr }, b, w * 0.9f);
+}
+
+inline void draw_bookmark_heart(ID2D1RenderTarget* rt, ID2D1Brush* b, float cx, float cy, float r, float w = 1.3f) {
+    rt->DrawLine({ cx - r * 0.52f, cy - r * 0.68f }, { cx + r * 0.52f, cy - r * 0.68f }, b, w);
+    rt->DrawLine({ cx + r * 0.52f, cy - r * 0.68f }, { cx + r * 0.52f, cy + r * 0.72f }, b, w);
+    rt->DrawLine({ cx + r * 0.52f, cy + r * 0.72f }, { cx, cy + r * 0.30f }, b, w);
+    rt->DrawLine({ cx, cy + r * 0.30f }, { cx - r * 0.52f, cy + r * 0.72f }, b, w);
+    rt->DrawLine({ cx - r * 0.52f, cy + r * 0.72f }, { cx - r * 0.52f, cy - r * 0.68f }, b, w);
 }
 
 inline void draw_search(ID2D1RenderTarget* rt, ID2D1Brush* b, float cx, float cy, float r, float w = 1.4f) {

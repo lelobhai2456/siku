@@ -208,7 +208,8 @@ void ChatView::ensure_text_formats(float scale) {
                               DWRITE_FONT_STRETCH_NORMAL, 15.0f * scale, L"en-us", &fmt_body_);
     if (fmt_body_) {
         fmt_body_->SetWordWrapping(DWRITE_WORD_WRAPPING_WRAP);
-        fmt_body_->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, 22.5f * scale, 17.5f * scale);
+        // Slightly taller line height so Hindi Devanagari matras never clip
+        fmt_body_->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, 23.5f * scale, 18.0f * scale);
     }
 
     dwrite_->CreateTextFormat(mono, nullptr, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_STYLE_NORMAL,
@@ -312,8 +313,11 @@ void ChatView::layout_message(
     }
 
     float y = 0.0f;
-    const float code_hdr_h = 30.0f;
-    const float code_pad = 12.0f;
+    const float code_hdr_h = 32.0f;
+    const float code_pad = 14.0f;
+    if (!is_user) {
+        y = 26.0f; // space for crisp Siku avatar + label header
+    }
 
     for (auto& blk : parsed) {
         RenderedBlock rb;
@@ -507,61 +511,82 @@ void ChatView::draw(
         max_scroll_y = 0.0f;
         scroll_y = 0.0f;
         starter_chips_.clear();
-        float cy = viewport.top + vh * 0.32f;
         float cx = viewport.left + vw * 0.5f;
+        // Dynamically center entire welcome block so all 4 starter cards fit cleanly even on compact windows
+        const bool compact = (vh < 460.0f);
+        const float logo_r = compact ? 22.0f : 26.0f;
+        const float chip_h = compact ? 58.0f : 64.0f;
+        const float chip_gap = compact ? 10.0f : 12.0f;
+        const float total_block_h = (logo_r * 2.0f + 16.0f) + 56.0f + 36.0f + 18.0f + (chip_h * 2.0f + chip_gap);
+        float top_y = viewport.top + std::max(14.0f, (vh - total_block_h) * 0.46f);
+        float logo_cy = top_y + logo_r * 1.1f;
 
         // Delicate static winter snowflakes & frosty pink sparkles (0 timers, 0% idle CPU!)
         brush->SetColor(D2D1::ColorF(theme.accent_alt.r, theme.accent_alt.g, theme.accent_alt.b, theme.is_dark ? 0.20f : 0.30f));
         icons::draw_snowflake(rt, brush, viewport.left + vw * 0.13f, viewport.top + vh * 0.20f, 15.0f, 1.3f);
         icons::draw_snowflake(rt, brush, viewport.left + vw * 0.87f, viewport.top + vh * 0.22f, 18.0f, 1.3f);
-        icons::draw_snowflake(rt, brush, viewport.left + vw * 0.20f, viewport.top + vh * 0.72f, 12.0f, 1.2f);
-        icons::draw_snowflake(rt, brush, viewport.left + vw * 0.82f, viewport.top + vh * 0.68f, 14.0f, 1.2f);
+        icons::draw_snowflake(rt, brush, viewport.left + vw * 0.11f, viewport.top + vh * 0.72f, 12.0f, 1.2f);
+        icons::draw_snowflake(rt, brush, viewport.left + vw * 0.90f, viewport.top + vh * 0.68f, 14.0f, 1.2f);
         brush->SetColor(D2D1::ColorF(theme.accent.r, theme.accent.g, theme.accent.b, theme.is_dark ? 0.32f : 0.26f));
-        icons::draw_snowflake(rt, brush, viewport.left + vw * 0.26f, viewport.top + vh * 0.34f, 8.0f, 1.0f);
-        icons::draw_snowflake(rt, brush, viewport.left + vw * 0.74f, viewport.top + vh * 0.36f, 9.0f, 1.0f);
-        icons::draw_sparkle(rt, brush, viewport.left + vw * 0.18f, viewport.top + vh * 0.48f, 5.0f, 1.1f);
-        icons::draw_sparkle(rt, brush, viewport.left + vw * 0.84f, viewport.top + vh * 0.44f, 6.0f, 1.2f);
+        icons::draw_snowflake(rt, brush, viewport.left + vw * 0.15f, viewport.top + vh * 0.36f, 8.0f, 1.0f);
+        icons::draw_snowflake(rt, brush, viewport.left + vw * 0.85f, viewport.top + vh * 0.38f, 9.0f, 1.0f);
+        icons::draw_sparkle(rt, brush, viewport.left + vw * 0.10f, viewport.top + vh * 0.50f, 5.0f, 1.1f);
+        icons::draw_sparkle(rt, brush, viewport.left + vw * 0.91f, viewport.top + vh * 0.48f, 6.0f, 1.2f);
 
         // Soft ambient snow dots
         brush->SetColor(D2D1::ColorF(theme.accent_alt.r, theme.accent_alt.g, theme.accent_alt.b, theme.is_dark ? 0.26f : 0.40f));
         rt->FillEllipse(D2D1::Ellipse({ viewport.left + vw * 0.30f, viewport.top + vh * 0.14f }, 2.5f, 2.5f), brush);
         rt->FillEllipse(D2D1::Ellipse({ viewport.left + vw * 0.66f, viewport.top + vh * 0.12f }, 3.0f, 3.0f), brush);
-        rt->FillEllipse(D2D1::Ellipse({ viewport.left + vw * 0.90f, viewport.top + vh * 0.56f }, 2.2f, 2.2f), brush);
-        rt->FillEllipse(D2D1::Ellipse({ viewport.left + vw * 0.09f, viewport.top + vh * 0.62f }, 2.8f, 2.8f), brush);
+        rt->FillEllipse(D2D1::Ellipse({ viewport.left + vw * 0.92f, viewport.top + vh * 0.56f }, 2.2f, 2.2f), brush);
+        rt->FillEllipse(D2D1::Ellipse({ viewport.left + vw * 0.08f, viewport.top + vh * 0.62f }, 2.8f, 2.8f), brush);
 
         // Siku Winter Snowflake emblem
-        icons::draw_zephyr_logo(rt, brush, theme.accent, theme.accent_alt, cx, cy - 58.0f, 26.0f);
+        icons::draw_zephyr_logo(rt, brush, theme.accent, theme.accent_alt, cx, logo_cy, logo_r);
 
-        // Greeting
+        // Greeting + concise bilingual subtitle
+        float cy = logo_cy + logo_r * 1.48f;
         std::wstring title = L"Hi! I'm Siku";
         brush->SetColor(theme.text_primary);
         if (fmt_welcome_) {
             rt->DrawText(title.c_str(), static_cast<UINT32>(title.size()), fmt_welcome_,
-                         { viewport.left + 20.0f, cy - 8.0f, viewport.right - 20.0f, cy + 36.0f }, brush);
+                         { viewport.left + 20.0f, cy, viewport.right - 20.0f, cy + 34.0f }, brush);
+        }
+        std::wstring subtitle = L"Talk in Hindi or English  ·  Control your PC hands-free";
+        brush->SetColor(theme.text_muted);
+        if (fmt_small_) {
+            fmt_small_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            rt->DrawText(subtitle.c_str(), static_cast<UINT32>(subtitle.size()), fmt_small_,
+                         { viewport.left + 20.0f, cy + 34.0f, viewport.right - 20.0f, cy + 52.0f }, brush);
+            fmt_small_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
         }
 
-        // Active status + Memory count pill
+        // Active status + Memory count pill (tightly fitted to text width!)
         std::string mem_part = memory_count > 0 ? ("  ·  " + std::to_string(memory_count) + " memories") : "";
         std::wstring badge = has_api_key_or_local
-            ? utf8_to_wide("Sonia Voice  ·  " + active_model_label + mem_part)
+            ? utf8_to_wide("Hindi + Sonia  ·  " + active_model_label + mem_part)
             : L"Configure API Key or Local Model in Settings";
-        float est_w = static_cast<float>(badge.size()) * 7.2f + 42.0f;
-        float pill_w = std::min(content_w, std::max(has_api_key_or_local ? 300.0f : 340.0f, est_w));
-        setup_pill_rect_ = { cx - pill_w * 0.5f, cy + 38.0f, cx + pill_w * 0.5f, cy + 68.0f };
+        float est_w = static_cast<float>(badge.size()) * 6.3f + 46.0f;
+        float pill_w = std::min(content_w, std::max(240.0f, est_w));
+        float pill_y = cy + 60.0f;
+        setup_pill_rect_ = { cx - pill_w * 0.5f, pill_y, cx + pill_w * 0.5f, pill_y + 28.0f };
         brush->SetColor(hover_setup_pill_ ? theme.bg_hover : theme.bg_elevated);
-        rt->FillRoundedRectangle(D2D1::RoundedRect(setup_pill_rect_, 15.0f, 15.0f), brush);
+        rt->FillRoundedRectangle(D2D1::RoundedRect(setup_pill_rect_, 14.0f, 14.0f), brush);
         brush->SetColor(has_api_key_or_local ? theme.border : theme.accent);
-        rt->DrawRoundedRectangle(D2D1::RoundedRect(setup_pill_rect_, 15.0f, 15.0f), brush, 1.2f);
+        rt->DrawRoundedRectangle(D2D1::RoundedRect(setup_pill_rect_, 14.0f, 14.0f), brush, 1.1f);
+        // Live tiny status dot inside pill
+        brush->SetColor(has_api_key_or_local ? hex_color(0x22C55E) : theme.accent);
+        rt->FillEllipse(D2D1::Ellipse({ setup_pill_rect_.left + 15.0f, (setup_pill_rect_.top + setup_pill_rect_.bottom) * 0.5f }, 3.4f, 3.4f), brush);
         brush->SetColor(has_api_key_or_local ? theme.text_secondary : theme.accent);
         if (fmt_small_) {
             fmt_small_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
             fmt_small_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
-            rt->DrawText(badge.c_str(), static_cast<UINT32>(badge.size()), fmt_small_, setup_pill_rect_, brush);
+            rt->DrawText(badge.c_str(), static_cast<UINT32>(badge.size()), fmt_small_,
+                         { setup_pill_rect_.left + 22.0f, setup_pill_rect_.top, setup_pill_rect_.right - 10.0f, setup_pill_rect_.bottom }, brush);
             fmt_small_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
             fmt_small_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
         }
 
-        // Sleek 2x2 quick action starter chips
+        // Sleek 2x2 quick action starter chips with distinct tinted icon badges
         struct Starter { const char* label; const char* sub; const char* prompt; };
         static const Starter kStarters[] = {
             { "Close Tab",            "Browser control",   "close tab" },
@@ -569,12 +594,10 @@ void ChatView::draw(
             { "Code in Notepad",      "AI writes & opens", "open notepad and write code for fibonacci in python" },
             { "My Memories & PC",     "Show saved facts",  "show memories" },
         };
-        float chip_gap = 12.0f;
-        float grid_w = std::min(content_w, 560.0f);
+        float grid_w = std::min(content_w, 576.0f);
         float chip_w = (grid_w - chip_gap) * 0.5f;
-        float chip_h = 62.0f;
         float grid_x = cx - grid_w * 0.5f;
-        float grid_y = cy + 92.0f;
+        float grid_y = pill_y + 48.0f;
 
         for (int i = 0; i < 4; ++i) {
             int r = i / 2, col = i % 2;
@@ -587,26 +610,38 @@ void ChatView::draw(
             starter_chips_.push_back({ rc, kStarters[i].prompt, i });
 
             bool is_hov = (hover_chip_ == i);
+            // Soft zero-cost drop shadow
+            brush->SetColor(D2D1::ColorF(0.0f, 0.0f, 0.0f, theme.is_dark ? 0.22f : 0.05f));
+            rt->FillRoundedRectangle(D2D1::RoundedRect({ rc.left, rc.top + 2.0f, rc.right, rc.bottom + 2.0f }, 14.0f, 14.0f), brush);
             brush->SetColor(is_hov ? theme.bg_hover : theme.bg_elevated);
             rt->FillRoundedRectangle(D2D1::RoundedRect(rc, 14.0f, 14.0f), brush);
             brush->SetColor(is_hov ? theme.accent : theme.border);
-            rt->DrawRoundedRectangle(D2D1::RoundedRect(rc, 14.0f, 14.0f), brush, is_hov ? 1.6f : 1.0f);
+            rt->DrawRoundedRectangle(D2D1::RoundedRect(rc, 14.0f, 14.0f), brush, is_hov ? 1.5f : 1.0f);
 
-            // Cute tiny frost sparkle dot on left of card
-            brush->SetColor(i % 2 == 0 ? theme.accent : theme.accent_alt);
-            icons::draw_snowflake(rt, brush, rc.left + 22.0f, (rc.top + rc.bottom) * 0.5f, 6.5f, 1.2f);
+            // Soft tinted square icon badge
+            D2D1_COLOR_F ic_col = (i % 2 == 0) ? theme.accent : theme.accent_alt;
+            D2D1_RECT_F badge_rc = { rc.left + 13.0f, (rc.top + rc.bottom) * 0.5f - 17.0f, rc.left + 47.0f, (rc.top + rc.bottom) * 0.5f + 17.0f };
+            brush->SetColor(D2D1::ColorF(ic_col.r, ic_col.g, ic_col.b, theme.is_dark ? 0.16f : 0.13f));
+            rt->FillRoundedRectangle(D2D1::RoundedRect(badge_rc, 9.0f, 9.0f), brush);
+            brush->SetColor(ic_col);
+            float icx = (badge_rc.left + badge_rc.right) * 0.5f;
+            float icy = (badge_rc.top + badge_rc.bottom) * 0.5f;
+            if (i == 0) icons::draw_tab_icon(rt, brush, icx, icy, 8.2f, 1.3f);
+            else if (i == 1) icons::draw_music_note(rt, brush, icx, icy, 8.0f, 1.4f);
+            else if (i == 2) icons::draw_code_brackets(rt, brush, icx, icy, 8.0f, 1.4f);
+            else icons::draw_bookmark_heart(rt, brush, icx, icy, 8.0f, 1.3f);
 
             std::wstring lbl = utf8_to_wide(kStarters[i].label);
             std::wstring sub = utf8_to_wide(kStarters[i].sub);
             brush->SetColor(theme.text_primary);
             if (fmt_chip_) {
                 rt->DrawText(lbl.c_str(), static_cast<UINT32>(lbl.size()), fmt_chip_,
-                             { rc.left + 40.0f, rc.top + 12.0f, rc.right - 12.0f, rc.top + 34.0f }, brush);
+                             { rc.left + 58.0f, rc.top + 14.0f, rc.right - 12.0f, rc.top + 36.0f }, brush);
             }
             brush->SetColor(theme.text_muted);
             if (fmt_small_) {
                 rt->DrawText(sub.c_str(), static_cast<UINT32>(sub.size()), fmt_small_,
-                             { rc.left + 40.0f, rc.top + 33.0f, rc.right - 12.0f, rc.bottom - 8.0f }, brush);
+                             { rc.left + 58.0f, rc.top + 35.0f, rc.right - 12.0f, rc.bottom - 10.0f }, brush);
             }
         }
 
@@ -683,8 +718,13 @@ void ChatView::draw(
             float bx = content_x + content_w - bubble_w;
             D2D1_RECT_F bubble = { bx, msg_top, bx + bubble_w, msg_top + c.height };
 
+            // Soft drop shadow + bordered pink winter bubble
+            brush->SetColor(D2D1::ColorF(0.0f, 0.0f, 0.0f, theme.is_dark ? 0.24f : 0.05f));
+            rt->FillRoundedRectangle(D2D1::RoundedRect({ bubble.left, bubble.top + 2.0f, bubble.right, bubble.bottom + 2.0f }, 18.0f, 18.0f), brush);
             brush->SetColor(theme.bg_user_bubble);
             rt->FillRoundedRectangle(D2D1::RoundedRect(bubble, 18.0f, 18.0f), brush);
+            brush->SetColor(D2D1::ColorF(theme.accent.r, theme.accent.g, theme.accent.b, theme.is_dark ? 0.28f : 0.24f));
+            rt->DrawRoundedRectangle(D2D1::RoundedRect(bubble, 18.0f, 18.0f), brush, 1.0f);
 
             for (size_t bi = 0; bi < c.blocks.size(); ++bi) {
                 const auto& rb = c.blocks[bi];
@@ -721,10 +761,17 @@ void ChatView::draw(
                 else icons::draw_copy(rt, brush, icx, icy, 5.5f);
             }
         } else {
-            // Assistant message (clean full-width layout like ChatGPT)
+            // Assistant message (clean full-width layout with Siku vector avatar + label)
             float ax = content_x;
+            icons::draw_zephyr_logo(rt, brush, theme.accent, theme.accent_alt, ax + 10.0f, msg_top + 10.0f, 9.0f);
+            brush->SetColor(theme.text_secondary);
+            if (fmt_small_) {
+                fmt_small_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                rt->DrawText(L"Siku", 4, fmt_small_, { ax + 26.0f, msg_top, ax + 140.0f, msg_top + 20.0f }, brush);
+                fmt_small_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+            }
             if (msg.is_error) {
-                D2D1_RECT_F err_rc = { ax - 10.0f, msg_top - 4.0f, ax + content_w + 10.0f, msg_top + c.height - 20.0f };
+                D2D1_RECT_F err_rc = { ax - 10.0f, msg_top + 22.0f, ax + content_w + 10.0f, msg_top + c.height - 20.0f };
                 brush->SetColor(theme.bg_error);
                 rt->FillRoundedRectangle(D2D1::RoundedRect(err_rc, 10.0f, 10.0f), brush);
             }
@@ -741,23 +788,25 @@ void ChatView::draw(
 
                 if (rb.block.type == md::BlockType::CodeBlock) {
                     D2D1_RECT_F card = { ax, by, ax + content_w, by + rb.height };
-                    D2D1_RECT_F hdr  = { ax, by, ax + content_w, by + 30.0f };
+                    D2D1_RECT_F hdr  = { ax, by, ax + content_w, by + 32.0f };
 
                     brush->SetColor(theme.bg_code);
                     rt->FillRoundedRectangle(D2D1::RoundedRect(card, 10.0f, 10.0f), brush);
                     brush->SetColor(theme.bg_code_header);
                     rt->FillRoundedRectangle(D2D1::RoundedRect(hdr, 10.0f, 10.0f), brush);
-                    rt->FillRectangle({ ax, by + 18.0f, ax + content_w, by + 30.0f }, brush);
+                    rt->FillRectangle({ ax, by + 18.0f, ax + content_w, by + 32.0f }, brush);
                     brush->SetColor(theme.border);
                     rt->DrawRoundedRectangle(D2D1::RoundedRect(card, 10.0f, 10.0f), brush, 1.0f);
 
-                    // Language label
+                    // Pink accent dot + Language label
+                    brush->SetColor(theme.accent);
+                    rt->FillEllipse(D2D1::Ellipse({ ax + 14.0f, by + 16.0f }, 3.2f, 3.2f), brush);
                     std::wstring lang = utf8_to_wide(rb.block.language.empty() ? "code" : rb.block.language);
                     brush->SetColor(theme.text_muted);
                     if (fmt_small_) {
                         fmt_small_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
                         rt->DrawText(lang.c_str(), static_cast<UINT32>(lang.size()), fmt_small_,
-                                     { ax + 12.0f, by, ax + 180.0f, by + 30.0f }, brush);
+                                     { ax + 24.0f, by, ax + 180.0f, by + 32.0f }, brush);
                         fmt_small_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
                     }
 
