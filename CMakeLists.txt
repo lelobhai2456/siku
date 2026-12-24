@@ -115,6 +115,8 @@ endif()
 add_executable(ZephyrSetup WIN32
     installer/Setup.cpp
 )
+set_target_properties(ZephyrAI PROPERTIES OUTPUT_NAME "Siku")
+set_target_properties(ZephyrSetup PROPERTIES OUTPUT_NAME "SikuSetup")
 target_link_libraries(ZephyrSetup PRIVATE
     shell32
     ole32

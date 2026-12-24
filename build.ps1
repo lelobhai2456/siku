@@ -18,7 +18,7 @@ if (-not (Test-Path $vcvars)) {
     throw "MSVC vcvars64.bat not found."
 }
 
-Write-Host "Building Zephyr AI ($Config) using MSVC Build Tools..." -ForegroundColor Cyan
+Write-Host "Building Siku ($Config) using MSVC Build Tools..." -ForegroundColor Cyan
 
 $cmdLine = "`"$vcvars`" && cmake -S `"$Root`" -B `"$BuildDir`" -G `"NMake Makefiles`" -DCMAKE_BUILD_TYPE=$Config && cmake --build `"$BuildDir`""
 cmd /c $cmdLine
