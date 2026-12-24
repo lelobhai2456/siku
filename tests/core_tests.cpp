@@ -438,7 +438,7 @@ static void test_hindi_voice_pack() {
 
     std::vector<voice::HindiPhraseEntry> entries;
     bool loaded = voice::load_hindi_phrases_json(L"D:\\idk\\assets\\hindi_phrases.json", entries);
-    CHECK(loaded && entries.size() == 169, "Load real 169-entry hindi_phrases.json");
+    CHECK(loaded && entries.size() == 240, "Load real 240-entry hindi_phrases.json");
 
     if (loaded) {
         CHECK(voice::match_hindi_phrase_file("मैं सीकू हूं, आप कैसे हो?", entries) == "intro_siku.mp3",
@@ -453,6 +453,12 @@ static void test_hindi_voice_pack() {
               "Trigger match: open chrome");
         CHECK(voice::match_hindi_phrase_file("Turned volume up.", entries) == "vol_up.mp3",
               "Trigger match: volume up");
+        CHECK(voice::match_hindi_phrase_file("Opened WhatsApp.", entries) == "app_whatsapp.mp3",
+              "Batch 3 trigger match: open whatsapp");
+        CHECK(voice::match_hindi_phrase_file("Opened VS Code.", entries) == "app_vscode.mp3",
+              "Batch 3 trigger match: open vscode");
+        CHECK(voice::match_hindi_phrase_file("kya haal hain sab badhiya chal raha hai", entries) == "q_kya_haal.mp3",
+              "Batch 3 Hinglish match: q_kya_haal");
         CHECK(voice::match_hindi_phrase_file("This is a completely unrelated long technical explanation about quantum computing and compiler optimization passes inside LLVM.", entries).empty(),
               "No false-positive match on unrelated long English text");
     }

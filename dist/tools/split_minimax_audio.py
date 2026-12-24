@@ -7,9 +7,10 @@ Usage:
   Full file (all 169 phrases):
     python tools/split_minimax_audio.py path/to/minimax_full.mp3
 
-  Or two batches (matches hindi_phrases_batch1.txt & batch2.txt):
-    python tools/split_minimax_audio.py path/to/batch1.mp3 --batch 1
-    python tools/split_minimax_audio.py path/to/batch2.mp3 --batch 2
+  Or three batches (matches hindi_phrases_batch1.txt, batch2.txt & batch3.txt):
+    python tools/split_minimax_audio.py path/to/batch1.wav --batch 1
+    python tools/split_minimax_audio.py path/to/batch2.wav --batch 2
+    python tools/split_minimax_audio.py path/to/batch3.wav --batch 3
 
 Optional flags:
   --out DIR            Output folder (default: d:/idk/local_ai/voices/siku_hindi)
@@ -137,7 +138,7 @@ def main():
     parser.add_argument("audio", help="Input MP3/WAV file downloaded from MiniMax Audio")
     parser.add_argument("--json", default=r"d:\idk\assets\hindi_phrases.json", help="Phrase manifest JSON")
     parser.add_argument("--out", default=r"d:\idk\local_ai\voices\siku_hindi", help="Output folder")
-    parser.add_argument("--batch", type=int, choices=[0, 1, 2], default=0, help="0=all, 1=batch1, 2=batch2")
+    parser.add_argument("--batch", type=int, choices=[0, 1, 2, 3], default=0, help="0=all, 1=batch1, 2=batch2, 3=batch3")
     parser.add_argument("--min-silence", type=float, default=1.2, help="Min silence gap (seconds)")
     parser.add_argument("--threshold", type=float, default=-38.0, help="Silence threshold (dBFS)")
     parser.add_argument("--pad-ms", type=int, default=80, help="Keep padding around each clip (ms)")
@@ -150,12 +151,14 @@ def main():
 
     data = json.loads(Path(args.json).read_text(encoding="utf-8"))
     phrases = data["phrases"]
+    split_idx = data["meta"].get("batch_split_index", 84)
+    b3_idx = data["meta"].get("batch3_start_index", len(phrases))
     if args.batch == 1:
-        split_idx = data["meta"].get("batch_split_index", len(phrases) // 2)
         phrases = phrases[:split_idx]
     elif args.batch == 2:
-        split_idx = data["meta"].get("batch_split_index", len(phrases) // 2)
-        phrases = phrases[split_idx:]
+        phrases = phrases[split_idx:b3_idx]
+    elif args.batch == 3:
+        phrases = phrases[b3_idx:]
 
     expected = len(phrases)
     print(f"Decoding {args.audio} (expecting {expected} clips)...")
